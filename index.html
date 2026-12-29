@@ -3,108 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GD sports | ລາຍການຮັບອອກແບບ ແລະ ພິມລາຍເສື້ອກິລາ</title>
+  <title>GD sports</title>
   <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --accent: #ef4444;
-      --accent-2: #38bdf8;
-      --border: rgba(255,255,255,0.12);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Noto Sans Lao", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-    .topbar {
-      background: #111827;
-      color: #fde68a;
-      text-align: center;
-      padding: 8px 12px;
-      font-size: 13px;
-      border-bottom: 1px solid var(--border);
-    }
-    header, .controls, main, .samples-section, footer {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-    header { margin-top: 18px; margin-bottom: 10px; }
-    .brand { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .logo {
-      width: 42px; height: 42px; border-radius: 10px;
-      background: var(--accent); display: grid; place-items: center; font-weight: 800;
-    }
-    .badge {
-      background: rgba(56,189,248,0.16); color: var(--accent-2);
-      padding: 3px 10px; border-radius: 999px; font-size: 12px;
-    }
-    .controls { margin: 14px auto; display: grid; gap: 10px; }
-    input[type="search"] {
-      width: 100%; padding: 12px 14px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 15px;
-    }
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
-    .filter-btn {
-      border: 1px solid var(--border); background: var(--card); color: var(--text);
-      padding: 7px 14px; border-radius: 999px; cursor: pointer; font-size: 13px;
-    }
-    .filter-btn.active { background: var(--accent); border-color: var(--accent); }
-    main, .samples-section { margin-top: 18px; margin-bottom: 32px; }
-    .section-head {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 14px; gap: 10px; flex-wrap: wrap;
-    }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
-    .sample-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      overflow: hidden; display: flex; flex-direction: column;
-    }
-    .card img { width: 100%; height: 185px; object-fit: cover; background: #0b1220; cursor: zoom-in; }
-    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .tags { display: flex; gap: 6px; flex-wrap: wrap; font-size: 11px; }
-    .tag { background: rgba(255,255,255,0.08); padding: 2px 8px; border-radius: 6px; color: var(--muted); }
-    .price-row {
-      margin-top: auto; display: flex; justify-content: space-between; align-items: center;
-      padding-top: 10px; border-top: 1px solid var(--border);
-    }
-    .price { font-size: 18px; font-weight: 700; color: #fde68a; }
-    .btn {
-      background: var(--accent-2); color: #0f172a; border: none;
-      padding: 8px 12px; border-radius: 8px; font-weight: 700; cursor: pointer;
-    }
-    footer {
-      margin-bottom: 40px; padding-top: 18px; padding-bottom: 18px;
-      border-top: 1px solid var(--border); display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;
-      color: var(--muted); font-size: 14px;
-    }
-    dialog {
-      width: min(860px, 96vw); border: 1px solid var(--border); border-radius: 14px;
-      background: var(--card); color: var(--text); padding: 18px;
-    }
-    dialog::backdrop { background: rgba(0,0,0,0.72); }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 13px; margin-bottom: 4px; color: var(--muted); }
-    .field select, .field input, .field textarea {
-      width: 100%; padding: 9px 10px; border-radius: 8px;
-      border: 1px solid var(--border); background: #0f172a; color: var(--text); font-family: inherit;
-    }
-    .row-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
-    .size-groups { display: grid; gap: 12px; margin-bottom: 12px; }
-    .size-group {
-      background: #0f172a; border: 1px solid var(--border); border-radius: 12px; padding: 12px;
-    }
-    .size-group-top {
-      display: grid; grid-template-columns: 1.4fr 1fr 1fr auto; gap: 8px; margin-bottom: 10px; align-items: center;
-    }
-    @media (max-width: 640px) { .size-group-top { grid-template-columns: 1fr 1fr; } }
-    .size-group-top input, .size-group-top select {
-      width: 10
+    body { margin:0; font-family:system-ui,sans-serif; background:#0f172a; color:#f8fafc; padding:16px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; }
+    .card { background:#1e293b; border-radius:12px; overflow:hidden; }
+    .card img { width:100%; height:160px; object-fit:cover; display:block; background:#020617; }
+    .card div { padding:12px; }
+  </style>
+</head>
+<body>
+  <h2>GD sports (Test Render)</h2>
+  <div id="grid" class="grid"></div>
+  <script>
+    const items = [
+      ["GD0001", "118,000 ₭", "./13b8897e-af08-430f-b4f0-8490d2e03897.jpg"],
+      ["GD0002-08", "138,000 ₭", "./a8429d33-d2f8-485b-943b-74cda8bc407f.jpg"],
+      ["GD0009-10", "158,000 ₭", "./3c213527-c6b8-4fdb-bd89-7a5a81cafb52.jpg"]
+    ];
+    document.getElementById("grid").innerHTML = items.map(([n,p,img]) =>
+      `<div class="card"><img src="${img}" alt="${n}"><div><strong>${n}</strong><div>${p}</div></div></div>`
+    ).join("");
+  </script>
+</body>
+</html>
