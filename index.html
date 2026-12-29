@@ -89,7 +89,7 @@
       color: var(--muted); font-size: 14px;
     }
     dialog {
-      width: min(760px, 96vw); border: 1px solid var(--border); border-radius: 14px;
+      width: min(780px, 96vw); border: 1px solid var(--border); border-radius: 14px;
       background: var(--card); color: var(--text); padding: 18px;
     }
     dialog::backdrop { background: rgba(0,0,0,0.72); }
@@ -114,7 +114,7 @@
     }
     .size-table-wrap { overflow-x: auto; }
     .size-table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: center; }
-    .size-table th, .size-table td { border: 1px solid var(--border); padding: 5px 4px; min-width: 58px; }
+    .size-table th, .size-table td { border: 1px solid var(--border); padding: 5px 4px; min-width: 62px; }
     .size-table th { background: #1e293b; color: #fde68a; }
     .qty-cell { display: flex; align-items: center; justify-content: center; gap: 2px; }
     .qty-btn {
@@ -122,7 +122,7 @@
       background: #1e293b; color: var(--text); cursor: pointer; font-weight: 700; line-height: 1;
     }
     .qty-input {
-      width: 34px; text-align: center; padding: 3px 2px; border-radius: 4px;
+      width: 36px; text-align: center; padding: 3px 2px; border-radius: 4px;
       border: 1px solid var(--border); background: #020617; color: var(--text); font-size: 12px;
     }
     .size-group-footer {
@@ -148,7 +148,6 @@
     }
     #previewImg { width: 100%; max-height: 72vh; object-fit: contain; border-radius: 10px; background: #0b1220; }
 
-    /* Payment dialog inspired by BCEL One / OnePay transfer slip */
     .pay-head {
       background: #2b6cb0; color: #fff; margin: -18px -18px 14px; padding: 12px 18px;
       border-radius: 14px 14px 0 0; display: flex; justify-content: space-between; align-items: center;
@@ -162,7 +161,7 @@
       border: 1px solid rgba(245,158,11,0.35); padding: 4px 12px; border-radius: 999px; font-weight: 700;
     }
     .qr-box {
-      width: 220px; max-width: 100%; margin: 12px auto; padding: 10px;
+      width: 260px; max-width: 100%; margin: 12px auto; padding: 10px;
       background: #dc2626; border-radius: 12px; color: #fff;
     }
     .qr-box img { width: 100%; border-radius: 8px; background: #fff; display: block; }
@@ -171,7 +170,7 @@
     }
     .pay-meta-row { display: flex; justify-content: space-between; padding: 4px 0; gap: 12px; }
     .slip-preview {
-      margin-top: 10px; max-height: 190px; width: 100%; object-fit: contain;
+      margin-top: 10px; max-height: 200px; width: 100%; object-fit: contain;
       border-radius: 8px; border: 1px solid var(--border); background: #0b1220; display: none;
     }
     .pay-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
@@ -291,15 +290,15 @@
       <div style="font-size:12px;color:var(--muted);margin-top:6px;">ສົ່ງໃບໂອນເງິນກ່ອນໝົດເວລາ</div>
 
       <div class="qr-box">
-        <div style="font-size:12px;font-weight:700;margin-bottom:6px;">GD SPORTS • ONE PAY QR</div>
+        <div style="font-size:12px;font-weight:700;margin-bottom:6px;">BCEL ONE PAY • LAO QR</div>
         <img id="qrImage" src="./qr-gd-sports.jpg" alt="QR โอนเงิน GD sports" />
-        <div style="font-size:11px;margin-top:6px;">ສະແກນ QR ແລ້ວແນບສະລິບ</div>
+        <div style="font-size:11px;margin-top:6px;">GDSportsເສື້ອກິລາພິມລາຍ (Somchan Silisouk)</div>
       </div>
 
       <div class="pay-meta">
-        <div class="pay-meta-row"><span>ທະນາຄານ</span><strong id="payBankText">BCEL</strong></div>
-        <div class="pay-meta-row"><span>ຊື່ບັນຊີ</span><strong id="payAccountNameText">GD SPORTS</strong></div>
-        <div class="pay-meta-row"><span>ເລກບັນຊີ</span><strong id="payAccountNoText">-</strong></div>
+        <div class="pay-meta-row"><span>ທະນາຄານ</span><strong id="payBankText">BCEL (OnePay)</strong></div>
+        <div class="pay-meta-row"><span>ຊື່ບັນຊີ</span><strong id="payAccountNameText">GDSportsເສື້ອກິລາພິມລາຍ (Somchan Silisouk)</strong></div>
+        <div class="pay-meta-row"><span>ປະເພດ</span><strong id="payAccountNoText">OnePay Lao QR (ສະແກນ QR)</strong></div>
         <div class="pay-meta-row"><span>ຕິດຕໍ່</span><strong id="payWhatsappText">+856 20 54 722 229</strong></div>
       </div>
 
@@ -332,307 +331,13 @@
     try {
       const SHOP_CONFIG = { currency: "₭", locale: "en-US", whatsapp: "+856 20 54 722 229" };
       const PAYMENT_CONFIG = {
-        bank: "BCEL",
-        accountName: "GD SPORTS",
-        accountNo: "010-12-xx-xxxxxx-x",
+        bank: "BCEL (OnePay)",
+        accountName: "GDSportsເສື້ອກິລາພິມລາຍ (Somchan Silisouk)",
+        accountNo: "OnePay Lao QR (ສະແກນ QR)",
         qrImg: "./qr-gd-sports.jpg",
         depositRate: 0.5
       };
       const FALLBACK_IMG = "./13b8897e-af08-430f-b4f0-8490d2e03897.jpg";
       const SIZES = ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL"];
       const COLLAR_FEES = { "ຄໍທຳມະດາ": 0, "ຄໍໂປໂລ": 10000, "ຄໍຈີນ": 10000 };
-      const SLEEVE_FEES = { "ແຂນສັ້ນ": 0, "ແຂນຍາວ": 20000 };
-      const CATEGORIES = ["ທັງໝົດ", "ທຳມະດາ", "Player", "Office", "Premium", "ໂລ່ງ"];
-      const PRODUCTS = [
-        { id: 1, name: "GD0001 • ຜ້າໄມໂຄທຳມະດາ", category: "ທຳມະດາ", price: 118000, tags: ["GD0001", "10 ແຖມ 2"], desc: "ຜ້າໄມໂຄທຳມະດາ ລາຄາປະຢັດ.", img: "./13b8897e-af08-430f-b4f0-8490d2e03897.jpg" },
-        { id: 2, name: "GD0002–08 • Player (7 ລາຍຫຼັກ)", category: "Player", price: 138000, tags: ["GD0002–0008", "10 ແຖມ 2"], desc: "ໄມໂຄໜາ, ສາຍຝົນ, ດາວກະຈາຍ, ສີ່ຫຼ່ຽມ, ຮັງເຜິ້ງ, ເມັດເຂົ້າສານ.", img: "./a8429d33-d2f8-485b-943b-74cda8bc407f.jpg" },
-        { id: 3, name: "Player ລາຍໃໝ່ (6 ລາຍ)", category: "Player", price: 138000, tags: ["ໃໝ່", "10 ແຖມ 1"], desc: "ລາຍ Player ຊຸດໃໝ່.", img: "./7ea0e3eb-4943-49b5-a30f-c73165935256.jpg" },
-        { id: 4, name: "GD0009–10 • Office", category: "Office", price: 158000, tags: ["GD0009–0010", "10 ແຖມ 1"], desc: "ຜ້າໄມໂຄໜັກ ແລະ ຕາຕະລາງເງົາ.", img: "./3c213527-c6b8-4fdb-bd89-7a5a81cafb52.jpg" },
-        { id: 5, name: "GD0011–14 • Premium", category: "Premium", price: 158000, tags: ["GD0011–0014", "10 ແຖມ 1"], desc: "ລາຍ Premium ພິເສດ.", img: "./e30eab0b-7cff-4c32-8d3c-6cee9dd2df4f.jpg" },
-        { id: 6, name: "GD0015 • ໂລ່ງມີລາຍ", category: "ໂລ່ງ", price: 95000, tags: ["GD0015"], desc: "ໂລ່ງກິລາເກຣດ Player ແບບມີລາຍ.", img: "./256f43e5-dec9-4032-ad93-199f3d160ab6.jpg" },
-        { id: 7, name: "GD0016 • ໂລ່ງພື້ນຖານ", category: "ໂລ່ງ", price: 65000, tags: ["GD0016"], desc: "ໂລ່ງກິລາເກຣດ Player ລາຄາເລີ່ມຕົ້ນ.", img: "./d4ac7745-727d-4cd3-b86a-529f575dc1c4.jpg" }
-      ];
-      const SAMPLE_MEDIA = [
-        { title: "ຄໍໂປໂລ & ຄໍຈີນ (+10,000 ₭)", note: "ຕົວຢ່າງຊົງຄໍ", img: "./ceb86ec1-c009-4984-836c-d692db6e4556.jpg" },
-        { title: "ຄໍທຳມະດາ (ບໍ່ເພີ່ມ)", note: "ຕົວຢ່າງຊົງຄໍ", img: "./629928fa-793d-41ed-8d1d-ddd775af4584.jpg" },
-        { title: "QDV416 ລາຍສີ່ຫຼ່ຽມ", note: "144 GM/YD", img: "./256f43e5-dec9-4032-ad93-199f3d160ab6.jpg" },
-        { title: "QAQ894", note: "148 GM/M2", img: "./a8429d33-d2f8-485b-943b-74cda8bc407f.jpg" },
-        { title: "1396 ໄມໂຄໜາ", note: "165 GM/M2", img: "./d4ac7745-727d-4cd3-b86a-529f575dc1c4.jpg" }
-      ];
-
-      let activeCategory = "ທັງໝົດ";
-      let currentProduct = null;
-      let orderGroups = [];
-      let nextGroupId = 1;
-      let slipFileName = "";
-      let timerInterval = null;
-      let remainingSeconds = 600;
-
-      const formatMoney = (n) => `${SHOP_CONFIG.currency}${Number(n).toLocaleString(SHOP_CONFIG.locale)}`;
-      const filterBar = document.getElementById("filterBar");
-      const searchInput = document.getElementById("searchInput");
-      const productGrid = document.getElementById("productGrid");
-      const sampleGrid = document.getElementById("sampleGrid");
-      const countLabel = document.getElementById("countLabel");
-      const dialog = document.getElementById("specDialog");
-      const payDialog = document.getElementById("payDialog");
-      const previewDialog = document.getElementById("previewDialog");
-      const groupsContainer = document.getElementById("sizeGroupsContainer");
-
-      const makeEmptyCounts = () => Object.fromEntries(SIZES.map((s) => [s, 0]));
-      const createGroup = (label = "", collar = "ຄໍທຳມະດາ", sleeve = "ແຂນສັ້ນ") => ({
-        id: nextGroupId++, label, collar, sleeve, counts: makeEmptyCounts()
-      });
-
-      const bindFallback = (img) => {
-        img.onerror = () => {
-          if (img.dataset.fb) return;
-          img.dataset.fb = "1";
-          img.src = FALLBACK_IMG;
-        };
-      };
-      const openPreview = (title, src) => {
-        document.getElementById("previewTitle").textContent = title;
-        const img = document.getElementById("previewImg");
-        img.src = src;
-        bindFallback(img);
-        previewDialog.showModal();
-      };
-      const renderFilters = () => {
-        filterBar.innerHTML = CATEGORIES.map((c) => `<button class="filter-btn ${c === activeCategory ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
-        filterBar.querySelectorAll("button").forEach((b) => { b.onclick = () => { activeCategory = b.dataset.cat; renderFilters(); renderProducts(); }; });
-      };
-      const renderProducts = () => {
-        const q = searchInput.value.trim().toLowerCase();
-        const list = PRODUCTS.filter((p) => (activeCategory === "ທັງໝົດ" || p.category === activeCategory) && (!q || `${p.name} ${p.desc} ${p.tags.join(" ")}`.toLowerCase().includes(q)));
-        countLabel.textContent = `${list.length} ລາຍການ`;
-        productGrid.innerHTML = list.map((p) => `
-          <article class="card">
-            <img src="${p.img}" alt="${p.name}" loading="lazy" data-title="${p.name}" />
-            <div class="card-body">
-              <div class="tags">${p.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
-              <h3 style="margin:0;font-size:17px;">${p.name}</h3>
-              <p style="margin:0;color:var(--muted);font-size:13px;">${p.desc}</p>
-              <div class="price-row">
-                <div><div style="font-size:11px;color:var(--muted);">ເລີ່ມຕົ້ນ</div><div class="price">${formatMoney(p.price)}</div></div>
-                <button class="btn" onclick="openSpec(${p.id})">ເລືອກສະເປກ</button>
-              </div>
-            </div>
-          </article>
-        `).join("");
-        productGrid.querySelectorAll("img").forEach((img) => { bindFallback(img); img.onclick = () => openPreview(img.dataset.title, img.currentSrc || img.src); });
-      };
-      const renderSamples = () => {
-        sampleGrid.innerHTML = SAMPLE_MEDIA.map((s) => `
-          <article class="card">
-            <img src="${s.img}" alt="${s.title}" loading="lazy" data-title="${s.title}" style="height:150px;" />
-            <div class="card-body"><strong style="font-size:14px;">${s.title}</strong><span style="color:var(--muted);font-size:12px;">${s.note}</span></div>
-          </article>
-        `).join("");
-        sampleGrid.querySelectorAll("img").forEach((img) => { bindFallback(img); img.onclick = () => openPreview(img.dataset.title, img.currentSrc || img.src); });
-      };
-
-      const groupQty = (g) => SIZES.reduce((sum, s) => sum + (Number(g.counts[s]) || 0), 0);
-      const groupUnitPrice = (g) => (currentProduct ? currentProduct.price : 0) + (COLLAR_FEES[g.collar] || 0) + (SLEEVE_FEES[g.sleeve] || 0);
-
-      const getTotals = () => {
-        let totalQty = 0;
-        let totalAmount = 0;
-        const lines = orderGroups.map((g, idx) => {
-          const qty = groupQty(g);
-          const subtotal = qty * groupUnitPrice(g);
-          totalQty += qty;
-          totalAmount += subtotal;
-          const sizeText = SIZES.filter((s) => g.counts[s] > 0).map((s) => `${s}=${g.counts[s]}`).join(", ") || "0";
-          const label = g.label.trim() || `ແຖວ ${idx + 1}`;
-          return `- ${label} (${g.collar}, ${g.sleeve}): [${sizeText}] = ${qty} ໂຕ (${formatMoney(subtotal)})`;
-        });
-        return { totalQty, totalAmount, lines };
-      };
-
-      const renderGroups = () => {
-        groupsContainer.innerHTML = orderGroups.map((g, idx) => {
-          const qty = groupQty(g);
-          const subtotal = qty * groupUnitPrice(g);
-          return `
-            <div class="size-group" data-gid="${g.id}">
-              <div class="size-group-top">
-                <input type="text" class="group-label" value="${g.label}" placeholder="ສີ/ແບບ ເຊັ່ນ: ສີຂາວແຂນສັ້ນ" />
-                <select class="group-collar">
-                  <option value="ຄໍທຳມະດາ" ${g.collar === "ຄໍທຳມະດາ" ? "selected" : ""}>ຄໍທຳມະດາ (+0)</option>
-                  <option value="ຄໍໂປໂລ" ${g.collar === "ຄໍໂປໂລ" ? "selected" : ""}>ຄໍໂປໂລ (+10,000)</option>
-                  <option value="ຄໍຈີນ" ${g.collar === "ຄໍຈີນ" ? "selected" : ""}>ຄໍຈີນ (+10,000)</option>
-                </select>
-                <select class="group-sleeve">
-                  <option value="ແຂນສັ້ນ" ${g.sleeve === "ແຂນສັ້ນ" ? "selected" : ""}>ແຂນສັ້ນ (+0)</option>
-                  <option value="ແຂນຍາວ" ${g.sleeve === "ແຂນຍາວ" ? "selected" : ""}>ແຂນຍາວ (+20,000)</option>
-                </select>
-                ${orderGroups.length > 1 ? `<button type="button" class="btn-danger remove-group-btn">ລົບ</button>` : `<span></span>`}
-              </div>
-              <div class="size-table-wrap">
-                <table class="size-table">
-                  <thead><tr>${SIZES.map((s) => `<th>${s}</th>`).join("")}</tr></thead>
-                  <tbody>
-                    <tr>
-                      ${SIZES.map((s) => `
-                        <td>
-                          <div class="qty-cell">
-                            <button type="button" class="qty-btn dec-btn" data-size="${s}">-</button>
-                            <input type="number" min="0" class="qty-input" data-size="${s}" value="${g.counts[s]}" />
-                            <button type="button" class="qty-btn inc-btn" data-size="${s}">+</button>
-                          </div>
-                        </td>
-                      `).join("")}
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <div class="size-group-footer">
-                <span>ແຖວ ${idx + 1}: <strong>${qty} ໂຕ</strong> (ຕໍ່ໂຕ ${formatMoney(groupUnitPrice(g))})</span>
-                <span>ຍອດແຖວ: <strong style="color:#fde68a;">${formatMoney(subtotal)}</strong></span>
-              </div>
-            </div>
-          `;
-        }).join("");
-
-        groupsContainer.querySelectorAll(".size-group").forEach((el) => {
-          const gid = Number(el.dataset.gid);
-          const group = orderGroups.find((item) => item.id === gid);
-          if (!group) return;
-          el.querySelector(".group-label").addEventListener("input", (e) => { group.label = e.target.value; updateSummaryOnly(); });
-          el.querySelector(".group-collar").addEventListener("change", (e) => { group.collar = e.target.value; renderGroups(); updateSummaryOnly(); });
-          el.querySelector(".group-sleeve").addEventListener("change", (e) => { group.sleeve = e.target.value; renderGroups(); updateSummaryOnly(); });
-          const removeBtn = el.querySelector(".remove-group-btn");
-          if (removeBtn) {
-            removeBtn.onclick = () => {
-              orderGroups = orderGroups.filter((item) => item.id !== gid);
-              renderGroups(); updateSummaryOnly();
-            };
-          }
-          el.querySelectorAll(".dec-btn").forEach((btn) => {
-            btn.onclick = () => { const sz = btn.dataset.size; group.counts[sz] = Math.max(0, (Number(group.counts[sz]) || 0) - 1); renderGroups(); updateSummaryOnly(); };
-          });
-          el.querySelectorAll(".inc-btn").forEach((btn) => {
-            btn.onclick = () => { const sz = btn.dataset.size; group.counts[sz] = (Number(group.counts[sz]) || 0) + 1; renderGroups(); updateSummaryOnly(); };
-          });
-          el.querySelectorAll(".qty-input").forEach((inp) => {
-            inp.addEventListener("input", () => { const sz = inp.dataset.size; group.counts[sz] = Math.max(0, parseInt(inp.value, 10) || 0); updateSummaryOnly(); });
-          });
-        });
-      };
-
-      const buildSummary = () => {
-        if (!currentProduct) return "";
-        const customer = document.getElementById("customerInput").value.trim() || "-";
-        const fabric = document.getElementById("fabricSelect").value;
-        const roster = document.getElementById("rosterInput").value.trim() || "-";
-        const { totalQty, totalAmount, lines } = getTotals();
-        const mode = document.getElementById("payModeSelect")?.value || "deposit";
-        const transferAmount = mode === "full" ? totalAmount : Math.round(totalAmount * PAYMENT_CONFIG.depositRate);
-        const phone = document.getElementById("buyerPhoneInput")?.value.trim() || "-";
-        return [
-          `ແບບ: ${currentProduct.name}`,
-          `ຜ້າ: ${fabric}`,
-          `ຊື່ທີມ/ລູກຄ້າ: ${customer}`,
-          `ເບີຜູ້ສັ່ງ: ${phone}`,
-          `ລາຍລະອຽດໄຊສ໌:`,
-          ...lines,
-          `ລວມທັງໝົດ: ${totalQty} ໂຕ | ${formatMoney(totalAmount)}`,
-          `ການຈ່າຍ: ${mode === "full" ? "ຊຳລະເຕັມ 100%" : "ມັດຈຳ 50%"} (${formatMoney(transferAmount)})`,
-          `ໃບໂອນ: ${slipFileName || "ຍັງບໍ່ໄດ້ແນບ"}`,
-          `ລາຍຊື່-ເບີ/ໝາຍເຫດ: ${roster}`,
-          `WhatsApp: ${SHOP_CONFIG.whatsapp}`
-        ].join("\n");
-      };
-
-      const updatePayView = () => {
-        const { totalAmount } = getTotals();
-        const mode = document.getElementById("payModeSelect").value;
-        const amount = mode === "full" ? totalAmount : Math.round(totalAmount * PAYMENT_CONFIG.depositRate);
-        document.getElementById("payAmountText").textContent = formatMoney(amount);
-        document.getElementById("payBankText").textContent = PAYMENT_CONFIG.bank;
-        document.getElementById("payAccountNameText").textContent = PAYMENT_CONFIG.accountName;
-        document.getElementById("payAccountNoText").textContent = PAYMENT_CONFIG.accountNo;
-        document.getElementById("payWhatsappText").textContent = SHOP_CONFIG.whatsapp;
-      };
-
-      const startTimer = () => {
-        clearInterval(timerInterval);
-        remainingSeconds = 600;
-        const renderTimer = () => {
-          const m = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
-          const s = String(remainingSeconds % 60).padStart(2, "0");
-          document.getElementById("payTimerText").textContent = `${m} : ${s}`;
-          if (remainingSeconds > 0) remainingSeconds -= 1;
-        };
-        renderTimer();
-        timerInterval = setInterval(renderTimer, 1000);
-      };
-
-      const updateSummaryOnly = () => {
-        document.getElementById("summaryBox").textContent = buildSummary();
-        updatePayView();
-      };
-
-      window.openSpec = (id) => {
-        currentProduct = PRODUCTS.find((p) => p.id === id);
-        if (!currentProduct) return;
-        document.getElementById("dialogTitle").textContent = currentProduct.name;
-        document.getElementById("customerInput").value = "";
-        document.getElementById("rosterInput").value = "";
-        orderGroups = [createGroup("ຊຸດຫຼັກ", "ຄໍທຳມະດາ", "ແຂນສັ້ນ")];
-        renderGroups();
-        updateSummaryOnly();
-        dialog.showModal();
-      };
-
-      document.getElementById("addGroupBtn").onclick = () => {
-        orderGroups.push(createGroup("", "ຄໍໂປໂລ", "ແຂນຍາວ"));
-        renderGroups(); updateSummaryOnly();
-      };
-
-      ["fabricSelect", "customerInput", "rosterInput", "payModeSelect", "buyerPhoneInput"].forEach((id) => {
-        document.getElementById(id).addEventListener("input", updateSummaryOnly);
-      });
-
-      document.getElementById("openPayBtn").onclick = () => {
-        updatePayView();
-        startTimer();
-        payDialog.showModal();
-      };
-      document.getElementById("backToSpecBtn").onclick = () => payDialog.close();
-      document.getElementById("closePayBtn").onclick = () => payDialog.close();
-      document.getElementById("closeDialogBtn").onclick = () => dialog.close();
-      document.getElementById("closePreviewBtn").onclick = () => previewDialog.close();
-
-      const handleSlipChange = (file) => {
-        if (!file) return;
-        slipFileName = file.name;
-        const preview = document.getElementById("slipPreview");
-        preview.src = URL.createObjectURL(file);
-        preview.style.display = "block";
-        document.getElementById("slipStatusText").textContent = `ແນບແລ້ວ: ${file.name}`;
-        updateSummaryOnly();
-      };
-
-      document.getElementById("takeSlipPhotoBtn").onclick = () => document.getElementById("slipCameraInput").click();
-      document.getElementById("attachSlipBtn").onclick = () => document.getElementById("slipFileInput").click();
-      document.getElementById("slipCameraInput").onchange = (e) => handleSlipChange(e.target.files?.[0]);
-      document.getElementById("slipFileInput").onchange = (e) => handleSlipChange(e.target.files?.[0]);
-
-      document.getElementById("copyPaySummaryBtn").onclick = async () => {
-        await navigator.clipboard.writeText(buildSummary());
-        const btn = document.getElementById("copyPaySummaryBtn");
-        btn.textContent = "ຄັດລອກແລ້ວ ✓";
-        setTimeout(() => { btn.textContent = "ຄັດລອກລາຍລະອຽດ + ຍອດໂອນ"; }, 1500);
-      };
-
-      document.getElementById("qrImage").src = PAYMENT_CONFIG.qrImg;
-      searchInput.addEventListener("input", renderProducts);
-      renderFilters(); renderProducts(); renderSamples();
-    } catch (e) {
-      document.getElementById("productGrid").innerHTML = `<div style="color:#fca5a5;">Script error: ${e.message}</div>`;
-    }
-  </script>
-</body>
-</html>
+      const
