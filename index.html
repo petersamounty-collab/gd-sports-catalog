@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GD sports | แค็ตตาล็อกรับออกแบบและพิมพ์ลายเสื้อกีฬา</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #f1f5f9;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sport: {
+                            dark: '#0f172a',
+                            darker: '#020617',
+                            accent: '#ef4444',
+                            accentHover: '#dc2626',
+                            orange: '#f97316',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="text-slate-800 antialiased pb-32">
+
+    <!-- ==========================================
+         1. ส่วนหัว (Header) สไตล์ Sporty Modern
+         ========================================== -->
+    <header class="sticky top-0 z-30 bg-sport-dark text-white shadow-lg border-b border-slate-800">
+        <div class="bg-gradient-to-r from-sport-accent via-sport-orange to-sport-accent text-white text-[11px] sm:text-xs font-medium py-1.5 px-4 text-center">
+            <span id="shop-notice-bar">🔥 รับผลิตไม่มีขั้นต่ำ (1 ตัวก็ทำได้) • ออกแบบฟรีเมื่อสั่งครบ 10 ตัว • ผลิตด่วน 5-7 วันทำการ</span>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-4 pt-3.5 pb-3">
+            <div class="flex items-center justify-between gap-3 mb-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sport-accent to-sport-orange flex items-center justify-center shadow-md shadow-sport-accent/30 shrink-0 font-extrabold text-lg tracking-tighter italic border border-white/20">
+                        GD
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 id="shop-name" class="text-xl font-extrabold tracking-tight italic text-white leading-none">GD sports</h1>
+                            <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-semibold">เปิดรับออเดอร์</span>
+                        </div>
+                        <p id="shop-tagline" class="text-xs text-slate-300 mt-1">รับออกแบบและพิมพ์ลายเสื้อกีฬาครบวงจร (Sublimation / DTF)</p>
+                    </div>
+                </div>
+                <button onclick="openInfoModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 transition shrink-0" title="ข้อมูลร้านและเงื่อนไขการผลิต">
+                    <i data-lucide="info" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- ช่องค้นหา -->
+            <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input 
+                    type="text" 
+                    id="search-input" 
+                    placeholder="ค้นหาประเภทเสื้อ, ชนิดผ้า, งานสกรีน..." 
+                    class="w-full pl-10 pr-9 py-2.5 bg-slate-800/90 hover:bg-slate-800 focus:bg-slate-900 text-white placeholder-slate-400 border border-slate-700 focus:border-sport-accent rounded-xl text-sm outline-none transition-all"
+                >
+                <button id="clear-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- แถบหมวดหมู่ -->
+        <div class="max-w-4xl mx-auto px-4 pb-3">
+            <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+                <!-- สร้างด้วย JS -->
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         2. พื้นที่แสดงรายการสินค้า (Items Grid)
+         ========================================== -->
+    <main class="max-w-4xl mx-auto px-4 py-5">
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+                <span class="w-1.5 h-5 bg-sport-accent rounded-full"></span>
+                <h2 id="current-category-title" class="text-base sm:text-lg font-bold text-slate-900">สินค้าและบริการทั้งหมด</h2>
+            </div>
+            <span id="item-count" class="text-xs font-medium text-slate-500 bg-white px-2.5 py-1 rounded-full border border-slate-200">0 รายการ</span>
+        </div>
+
+        <div id="items-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- สร้างด้วย JS -->
+        </div>
+
+        <div id="empty-state" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-slate-200/80">
+            <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-3 text-slate-400">
+                <i data-lucide="shirt" class="w-8 h-8"></i>
+            </div>
+            <p class="text-slate-800 font-semibold mb-1">ไม่พบรายการที่ค้นหา</p>
+            <p class="text-slate-500 text-sm">ลองค้นหาด้วยคำอื่น หรือเลือกดูหมวดหมู่ทั้งหมดนะครับ</p>
+        </div>
+
+        <!-- การ์ดข้อมูลร้านท้ายหน้า -->
+        <section class="mt-8 bg-sport-dark text-white rounded-3xl p-5 sm:p-6 shadow-md relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-sport-accent/20 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+                <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-sport-accent/20 text-sport-accent flex items-center justify-center shrink-0">
+                        <i data-lucide="layers" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-white">ขั้นต่ำการสั่งผลิต</p>
+                        <p id="footer-min-order" class="text-xs text-slate-300 mt-0.5">-</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-sport-orange/20 text-sport-orange flex items-center justify-center shrink-0">
+                        <i data-lucide="clock" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-white">ระยะเวลาผลิต</p>
+                        <p id="footer-lead-time" class="text-xs text-slate-300 mt-0.5">-</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-white">ช่องทางติดต่อ</p>
+                        <p id="footer-contact" class="text-xs text-slate-300 mt-0.5">-</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================
+         3. ป๊อปอัปปรับแต่งสเปกเสื้อ (Customization Modal)
+         ========================================== -->
+    <div id="item-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/75 backdrop-blur-xs animate-fade-in">
+        <div class="absolute inset-0" onclick="closeItemModal()"></div>
+        <div class="relative w-full max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[94vh] flex flex-col overflow-hidden animate-slide-up">
+            
+            <!-- ปุ่มปิด -->
+            <button onclick="closeItemModal()" class="absolute top-3.5 right-3.5 z-10 w-9 h-9 bg-slate-900/75 hover:bg-slate-900 text-white rounded-full shadow-lg flex items-center justify-center backdrop-blur-sm transition active:scale-95">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <!-- เนื้อหาที่เลื่อนได้ -->
+            <div class="overflow-y-auto flex-1">
+                <!-- รูปสินค้าด้านบน -->
+                <div class="w-full h-48 sm:h-56 bg-slate-900 relative">
+                    <img id="modal-image" src="" alt="รูปสินค้า" class="w-full h-full object-cover opacity-90" onerror="this.src='https://placehold.co/600x400/0f172a/ffffff?text=GD+sports'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
+                    <div id="modal-badge" class="hidden absolute top-3.5 left-4 px-2.5 py-1 rounded-lg bg-sport-accent text-white text-xs font-bold shadow"></div>
+                    <div class="absolute bottom-3 left-4 right-4 text-white flex items-end justify-between gap-2">
+                        <div>
+                            <p class="text-[11px] text-slate-300 font-medium mb-0.5">ปรับแต่งสเปกเสื้อตามใจชอบ</p>
+                            <h3 id="modal-title" class="text-lg sm:text-xl font-bold leading-tight drop-shadow">ชื่อรายการ</h3>
+                        </div>
+                        <span id="modal-base-price" class="text-base font-extrabold text-sport-orange bg-slate-900/90 border border-white/10 px-2.5 py-1 rounded-lg whitespace-nowrap">฿0</span>
+                    </div>
+                </div>
+
+                <!-- ฟอร์มเลือกสเปก -->
+                <div class="p-4 sm:p-5 space-y-5">
+                    <p id="modal-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+
+                    <!-- กลุ่มตัวเลือกเสื้อผ้า (ซ่อนได้ถ้าเป็นงานบริการอย่างเดียว) -->
+                    <div id="apparel-options-wrapper" class="space-y-5">
+                        
+                        <!-- 1. เลือกเนื้อผ้า (Fabric Type) -->
+                        <div class="border-t border-slate-100 pt-4">
+                            <h4 class="text-sm font-bold text-slate-900 mb-2.5 flex items-center justify-between">
+                                <span class="flex items-center gap-1.5">
+                                    <span class="w-5 h-5 rounded-md bg-sport-dark text-white text-[11px] flex items-center justify-center font-bold">1</span>
+                                    เนื้อผ้า (Fabric Type)
+                                </span>
+                                <span class="text-[11px] font-medium text-sport-accent">เลือก 1 แบบ</span>
+                            </h4>
+                            <div id="modal-fabric-list" class="grid grid-cols-1 gap-2">
+                                <!-- สร้างด้วย JS -->
+                            </div>
+                        </div>
+
+                        <!-- 2. เลือกรูปแบบคอเสื้อ (Collar Style) พร้อมไอคอน SVG -->
+                        <div class="border-t border-slate-100 pt-4">
+                            <h4 class="text-sm font-bold text-slate-900 mb-2.5 flex items-center justify-between">
+                                <span class="flex items-center gap-1.5">
+                                    <span class="w-5 h-5 rounded-md bg-sport-dark text-white text-[11px] flex items-center justify-center font-bold">2</span>
+                                    รูปแบบคอเสื้อ (Collar Style)
+                                </span>
+                                <span class="text-[11px] font-medium text-sport-accent">เลือก 1 แบบ</span>
+                            </h4>
+                            <div id="modal-collar-list" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                                <!-- สร้างด้วย JS -->
+                            </div>
+                        </div>
+
+                        <!-- 3. เลือกความยาวแขน (Sleeve Length) -->
+                        <div class="border-t border-slate-100 pt-4">
+                            <h4 class="text-sm font-bold text-slate-900 mb-2.5 flex items-center justify-between">
+                                <span class="flex items-center gap-1.5">
+                                    <span class="w-5 h-5 rounded-md bg-sport-dark text-white text-[11px] flex items-center justify-center font-bold">3</span>
+                                    ความยาวแขน (Sleeve Length)
+                                </span>
+                                <span class="text-[11px] font-medium text-sport-accent">เลือก 1 แบบ</span>
+                            </h4>
+                            <div id="modal-sleeve-list" class="grid grid-cols-3 gap-2">
+                                <!-- สร้างด้วย JS -->
+                            </div>
+                        </div>
+
+                        <!-- 4. เลือกทรงแขน (Sleeve Cut) -->
+                        <div class="border-t border-slate-100 pt-4">
+                            <h4 class="text-sm font-bold text-slate-900 mb-2.5 flex items-center justify-between">
+                                <span class="flex items-center gap-1.5">
+                                    <span class="w-5 h-5 rounded-md bg-sport-dark text-white text-[11px] flex items-center justify-center font-bold">4</span>
+                                    ทรงแขน (Sleeve Cut)
+                                </span>
+                                <span class="text-[11px] font-medium text-sport-accent">เลือก 1 แบบ</span>
+                            </h4>
+                            <div id="modal-sleeve-cut-list" class="grid grid-cols-2 gap-2">
+                                <!-- สร้างด้วย JS -->
+                            </div>
+                        </div>
+
+                        <!-- 5. เลือกไซซ์เสื้อ (Size) -->
+                        <div class="border-t border-slate-100 pt-4">
+                            <h4 class="text-sm font-bold text-slate-900 mb-2.5 flex items-center justify-between">
+                                <span class="flex items-center gap-1.5">
+                                    <span class="w-5 h-5 rounded-md bg-sport-dark text-white text-[11px] flex items-center justify-center font-bold">5</span>
+                                    ไซซ์เสื้อ (Size)
+                                </span>
+                                <span class="text-[11px] font-medium text-sport-accent">S - 5XL</span>
+                            </h4>
+                            <div id="modal-size-list" class="grid grid-cols-4 gap-2">
+                                <!-- สร้างด้วย JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6. ตัวเลือกเสริม / งานสกรีน (Add-ons) -->
+                    <div id="modal-addons-section" class="border-t border-slate-100 pt-4">
+                        <h4 class="text-sm font-bold text-slate-900 mb-2.5 flex items-center justify-between">
+                            <span class="flex items-center gap-1.5">
+                                <span class="w-5 h-5 rounded-md bg-sport-dark text-white text-[11px] flex items-center justify-center font-bold">6</span>
+                                งานเสริม / งานสกรีนเพิ่มเติม
+                            </span>
+                            <span class="text-[11px] font-normal text-slate-400">เลือกเพิ่มได้หลายข้อ</span>
+                        </h4>
+                        <div id="modal-addons-list" class="space-y-2">
+                            <!-- สร้างด้วย JS -->
+                        </div>
+                    </div>
+
+                    <!-- รายละเอียดเพิ่มเติม -->
+                    <div class="border-t border-slate-100 pt-4">
+                        <label for="modal-note" class="block text-sm font-bold text-slate-900 mb-1.5">
+                            รายละเอียดเพิ่มเติม <span class="text-xs font-normal text-slate-400">(ชื่อทีม, เบอร์, โทนสี)</span>
+                        </label>
+                        <textarea 
+                            id="modal-note" 
+                            rows="2"
+                            placeholder="เช่น ชื่อทีม GD FC, เบอร์ 10, โทนสีดำ-แดง หรือส่งโลโก้เพิ่มเติมในแชท..." 
+                            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-sport-accent outline-none transition-all resize-none"
+                        ></textarea>
+                    </div>
+
+                    <!-- กล่องสรุปสเปกแบบเรียลไทม์ (Live Summary Preview) -->
+                    <div class="bg-sport-dark text-white rounded-2xl p-4 border border-slate-800 shadow-inner">
+                        <div class="flex items-center justify-between mb-2 pb-2 border-b border-slate-700/80">
+                            <span class="text-xs font-bold text-sport-orange flex items-center gap-1.5">
+                                <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
+                                สรุปสเปกที่เลือก (Live Preview)
+                            </span>
+                            <span id="summary-unit-price" class="text-xs font-bold text-white bg-slate-800 px-2 py-0.5 rounded">ราคา ฿0 / ตัว</span>
+                        </div>
+                        <div id="live-summary-content" class="text-xs text-slate-300 space-y-1 leading-relaxed">
+                            <!-- อัปเดตแบบเรียลไทม์ด้วย JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- แถบด้านล่าง Modal -->
+            <div class="p-4 bg-white border-t border-slate-200 shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200">
+                        <button type="button" onclick="changeModalQty(-1)" class="w-9 h-9 rounded-lg bg-white text-slate-800 shadow-xs flex items-center justify-center hover:bg-slate-50 active:scale-95 transition">
+                            <i data-lucide="minus" class="w-4 h-4"></i>
+                        </button>
+                        <span id="modal-qty" class="w-10 text-center font-bold text-slate-900 text-sm">1</span>
+                        <button type="button" onclick="changeModalQty(1)" class="w-9 h-9 rounded-lg bg-white text-slate-800 shadow-xs flex items-center justify-center hover:bg-slate-50 active:scale-95 transition">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <button type="button" onclick="addToCartFromModal()" class="flex-1 bg-gradient-to-r from-sport-accent to-sport-orange hover:from-sport-accentHover hover:to-orange-600 text-white font-bold py-3 px-4 rounded-xl shadow-lg shadow-sport-accent/25 flex items-center justify-between active:scale-[0.98] transition-all">
+                        <span class="text-sm sm:text-base">เพิ่มลงรายการ</span>
+                        <span id="modal-total-price" class="font-extrabold text-sm sm:text-base">฿0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         4. แถบตะกร้าลอยด้านล่าง (Floating Cart Bar)
+         ========================================== -->
+    <div id="floating-cart-bar" class="hidden fixed bottom-4 inset-x-4 z-40 max-w-4xl mx-auto animate-slide-up">
+        <button onclick="openCartModal()" class="w-full bg-sport-dark hover:bg-slate-800 text-white rounded-2xl p-3.5 shadow-2xl shadow-slate-950/40 border border-slate-700 flex items-center justify-between transition-all active:scale-[0.99]">
+            <div class="flex items-center gap-3">
+                <div class="relative bg-gradient-to-br from-sport-accent to-sport-orange w-11 h-11 rounded-xl flex items-center justify-center font-bold text-sm shadow-md">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <span id="bar-item-count" class="absolute -top-1.5 -right-1.5 min-w-[22px] h-[22px] px-1 bg-white text-sport-dark rounded-full text-[11px] font-extrabold flex items-center justify-center shadow border border-slate-200">0</span>
+                </div>
+                <div class="text-left">
+                    <p class="text-[11px] text-slate-300 leading-tight">GD sports • รายการที่เลือก</p>
+                    <p class="text-sm font-bold text-white">ดูสรุปและคัดลอกส่งแชท</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <span id="bar-total-price" class="text-lg font-extrabold text-sport-orange">฿0</span>
+                <i data-lucide="chevron-up" class="w-5 h-5 text-slate-400"></i>
+            </div>
+        </button>
+    </div>
+
+    <!-- ป๊อปอัปสรุปตะกร้า (Cart Drawer / Modal) -->
+    <div id="cart-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/75 backdrop-blur-xs animate-fade-in">
+        <div class="absolute inset-0" onclick="closeCartModal()"></div>
+        <div class="relative w-full max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden animate-slide-up">
+            <div class="px-5 py-4 bg-sport-dark text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="clipboard-list" class="w-5 h-5 text-sport-orange"></i>
+                    <h3 class="text-base sm:text-lg font-bold">สรุปรายการสั่งผลิต</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="clearCart()" class="text-xs text-rose-400 hover:text-rose-300 font-medium px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 transition">
+                        ล้างทั้งหมด
+                    </button>
+                    <button onclick="closeCartModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center transition">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="cart-items-list" class="overflow-y-auto flex-1 p-5 space-y-4">
+                <!-- สร้างด้วย JS -->
+            </div>
+
+            <div class="px-5 pb-3 bg-white border-t border-slate-100 pt-3">
+                <label for="cart-team-note" class="block text-xs font-bold text-slate-700 mb-1">ชื่อทีม / หมายเหตุรวมทั้งออเดอร์ (ถ้ามี)</label>
+                <input type="text" id="cart-team-note" placeholder="เช่น ทีม GD FC, ต้องการรับงานก่อนวันที่..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm outline-none focus:bg-white focus:border-sport-accent transition">
+            </div>
+
+            <div class="p-5 bg-slate-50 border-t border-slate-200 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="font-semibold text-slate-600 text-sm">ยอดประเมินรวมทั้งหมด</span>
+                    <span id="cart-modal-total" class="text-2xl font-extrabold text-sport-accent">฿0</span>
+                </div>
+                <button onclick="copyOrderToClipboard()" class="w-full bg-gradient-to-r from-sport-accent to-sport-orange hover:from-sport-accentHover hover:to-orange-600 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-sport-accent/25 flex items-center justify-center gap-2 active:scale-[0.98] transition-all">
+                    <i data-lucide="copy" class="w-5 h-5"></i>
+                    <span>คัดลอกรายการส่งแชท</span>
+                </button>
+                <p class="text-[11px] text-center text-slate-500">นำไปวางในแชท LINE / Messenger / WhatsApp ส่งให้ทางร้าน GD sports คอนเฟิร์มราคาได้เลยครับ</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ป๊อปอัปข้อมูลร้าน (Info Modal) -->
+    <div id="info-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-xs animate-fade-in">
+        <div class="absolute inset-0" onclick="closeInfoModal()"></div>
+        <div class="relative w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden animate-slide-up">
+            <div class="bg-sport-dark text-white p-5 flex items-center justify-between">
+                <h3 class="font-bold text-lg italic">ข้อมูลร้าน GD sports</h3>
+                <button onclick="closeInfoModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-200 flex items-center justify-center">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4 text-sm text-slate-700">
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                    <p class="font-bold text-slate-900 mb-1">ขั้นต่ำการสั่งทำ</p>
+                    <p id="info-min-order" class="text-slate-600"></p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                    <p class="font-bold text-slate-900 mb-1">ระยะเวลาผลิตโดยประมาณ</p>
+                    <p id="info-lead-time" class="text-slate-600"></p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                    <p class="font-bold text-slate-900 mb-1">ช่องทางติดต่อสั่งซื้อ</p>
+                    <p id="info-contact" class="text-slate-600"></p>
+                </div>
+                <button onclick="closeInfoModal()" class="w-full py-2.5 rounded-xl bg-sport-dark text-white font-semibold hover:bg-slate-800 transition">
+                    ปิดหน้าต่าง
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- กล่องแจ้งเตือน (Toast) -->
+    <div id="toast" class="hidden fixed top-6 left-1/2 -translate-x-1/2 z-[60] bg-sport-dark text-white px-4 py-2.5 rounded-full shadow-2xl border border-slate-700 text-sm font-medium flex items-center gap-2 animate-fade-in whitespace-nowrap">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toast-message">ดำเนินการเรียบร้อย</span>
+    </div>
+
+    <!-- ==========================================
+         ส่วนสคริปต์และข้อมูล (แก้ไขราคา/ชื่อได้ที่นี่!)
+         ========================================== -->
+    <script>
+        /**
+         * 1. ตั้งค่าข้อมูลร้านค้า (SHOP_CONFIG)
+         */
+        const SHOP_CONFIG = {
+            name: "GD sports",
+            tagline: "รับออกแบบและพิมพ์ลายเสื้อกีฬาครบวงจร (Sublimation / DTF)",
+            currency: "฿", // เปลี่ยนเป็น "₭" หรือ "บาท" ได้ทันที
+            noticeBar: "🔥 รับผลิตไม่มีขั้นต่ำ (1 ตัวก็ทำได้) • ออกแบบฟรีเมื่อสั่งครบ 10 ตัว • ผลิตด่วน 5-7 วันทำการ",
+            minOrderText: "ไม่มีขั้นต่ำ 1 ตัวก็สั่งทำได้ (สั่งทีม 10 ตัวขึ้นไปฟรีค่าออกแบบ)",
+            leadTimeText: "ประมาณ 5 - 7 วันทำการหลังคอนเฟิร์มแบบและยอดโอน",
+            contactText: "Facebook: GD sports / LINE: @gdsports / โทร: 08x-xxx-xxxx"
+        };
+
+        /**
+         * 2. หมวดหมู่สินค้า (CATEGORIES)
+         */
+        const CATEGORIES = [
+            { id: 'all', name: 'ทั้งหมด' },
+            { id: 'football', name: 'เสื้อบอล' },
+            { id: 'sport', name: 'เสื้อแบดมินตัน/กีฬา' },
+            { id: 'polo', name: 'เสื้อโปโล/ทีมงาน' },
+            { id: 'running', name: 'เสื้อวิ่ง' }
+        ];
+
+        /**
+         * 3. ตัวเลือกเนื้อผ้า (FABRICS)
+         */
+        const FABRICS = [
+            { id: 'micro', name: 'ผ้าไมโครเรียบ (Micro Smooth)', desc: 'นุ่มลื่น เบาสบาย ไม่ร้อน ระบายเหงื่อได้ดี', price: 0 },
+            { id: 'star', name: 'ผ้าดาวกระจาย (Star Mesh)', desc: 'ผิวมีรูเล็กๆ ระบายอากาศดี แห้งไว', price: 0 },
+            { id: 'rice', name: 'ผ้าเม็ดข้าวสาร (Rice Mesh)', desc: 'ยอดนิยมสำหรับเสื้อบอล ยืดหยุ่น ทรงสวย', price: 20 },
+            { id: 'airmesh', name: 'ผ้าแอร์เมชพรีเมียม (Air Mesh)', desc: 'ระบายอากาศสูงเป็นพิเศษ เกรดนักกีฬาอาชีพ', price: 40 },
+            { id: 'spandex', name: 'ผ้าสปอร์ตสเปนเด็กซ์ (Spandex)', desc: 'ยืดหยุ่นสูงสุด กระชับสัดส่วน สัมผัสหรู', price: 60 }
+        ];
+
+        /**
+         * 4. ตัวเลือกรูปแบบคอเสื้อ (COLLARS) พร้อม SVG พรีวิว
+         */
+        const COLLARS = [
+            {
+                id: 'crew',
+                name: 'คอกลม (Crew Neck)',
+                price: 0,
+                svg: `<svg viewBox="0 0 60 44" class="w-10 h-8 mx-auto"><path d="M12 6 L4 16 L12 20 L12 40 L48 40 L48 20 L56 16 L48 6 L38 6 Q30 17 22 6 Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>`
+            },
+            {
+                id: 'vneck',
+                name: 'คอวี (V-Neck)',
+                price: 0,
+                svg: `<svg viewBox="0 0 60 44" class="w-10 h-8 mx-auto"><path d="M12 6 L4 16 L12 20 L12 40 L48 40 L48 20 L56 16 L48 6 L38 6 L30 21 L22 6 Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>`
+            },
+            {
+                id: 'voverlap',
+                name: 'คอวีซ้อน / คอวีทับ',
+                price: 15,
+                svg: `<svg viewBox="0 0 60 44" class="w-10 h-8 mx-auto"><path d="M12 6 L4 16 L12 20 L12 40 L48 40 L48 20 L56 16 L48 6 L38 6 L30 22 L22 6 Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M25 11 L32 22 M35 11 L28 22" stroke="currentColor" stroke-width="2"/></svg>`
+            },
+            {
+                id: 'mandarin',
+                name: 'คอจีน (Mandarin)',
+                price: 20,
+                svg: `<svg viewBox="0 0 60 44" class="w-10 h-8 mx-auto"><path d="M12 8 L4 18 L12 22 L12 40 L48 40 L48 22 L56 18 L48 8 L39 8 L39 4 L21 4 L21 8 Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M30 8 L30 18" stroke="currentColor" stroke-width="2"/></svg>`
+            },
+            {
+                id: 'polo',
+                name: 'คอปกโปโล (Polo)',
+                price: 40,
+                svg: `<svg viewBox="0 0 60 44" class="w-10 h-8 mx-auto"><path d="M12 8 L4 18 L12 22 L12 40 L48 40 L48 22 L56 18 L48 8 L38 8 L30 16 L22 8 Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 8 L26 15 L30 12 L34 15 L40 8 L36 4 L24 4 Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M30 16 L30 25" stroke="currentColor" stroke-width="2"/></svg>`
+            },
+            {
+                id: 'mandarin_btn',
+                name: 'คอปกจีนติดกระดุม',
+                price: 45,
+                svg: `<svg viewBox="0 0 60 44" class="w-10 h-8 mx-auto"><path d="M12 8 L4 18 L12 22 L12 40 L48 40 L48 22 L56 18 L48 8 L39 8 L39 4 L21 4 L21 8 Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M30 8 L30 24" stroke="currentColor" stroke-width="2"/><circle cx="30" cy="13" r="1.4" fill="currentColor"/><circle cx="30" cy="19" r="1.4" fill="currentColor"/></svg>`
+            }
+        ];
+
+        /**
+         * 5. ตัวเลือกความยาวแขน (SLEEVES)
+         */
+        const SLEEVES = [
+            { id: 'short', name: 'แขนสั้น', sub: 'Short Sleeve', price: 0 },
+            { id: 'long', name: 'แขนยาว', sub: 'Long Sleeve', price: 50 },
+            { id: 'sleeveless', name: 'แขนกุด', sub: 'Sleeveless', price: -20 }
+        ];
+
+        /**
+         * 6. ตัวเลือกทรงแขน (SLEEVE_CUTS)
+         */
+        const SLEEVE_CUTS = [
+            { id: 'setin', name: 'แขนธรรมดา (Set-in)', desc: 'เย็บต่อไหล่ทรงมาตรฐาน', price: 0 },
+            { id: 'raglan', name: 'แขนสโลป / แร็กแลน (Raglan)', desc: 'เย็บเฉียงจากคอ ขยับไหล่คล่องตัว', price: 0 }
+        ];
+
+        /**
+         * 7. ตัวเลือกไซซ์เสื้อ (SIZES)
+         */
+        const SIZES = [
+            { label: 'S', price: 0 },
+            { label: 'M', price: 0 },
+            { label: 'L', price: 0 },
+            { label: 'XL', price: 0 },
+            { label: '2XL', price: 20 },
+            { label: '3XL', price: 40 },
+            { label: '4XL', price: 60 },
+            { label: '5XL', price: 80 }
+        ];
+
+        /**
+         * 8. รายการสินค้า (MENU_ITEMS)
+         */
+        const MENU_ITEMS = [
+            {
+                id: 1,
+                category: 'football',
+                badge: 'ยอดนิยม',
+                name: 'เสื้อฟุตบอลพิมพ์ลายทั้งตัว (Sublimation)',
+                tags: ['Sublimation', 'ออกแบบฟรี 10 ตัว+'],
+                shortDesc: 'สีสดคมชัด ไม่หลุดลอก ซักกี่ครั้งก็ไม่ซีด เลือกเนื้อผ้า คอ แขน ยาว/สั้น ได้ครบ',
+                fullDesc: 'เสื้อฟุตบอล/ฟุตซอลสั่งผลิตลายตามใจชอบ พิมพ์ลายด้วยระบบ Sublimation หมึกซึมลงเนื้อผ้า ใส่สบาย ไม่ร้อน ระบายเหงื่อไว',
+                price: 220,
+                isApparel: true,
+                image: 'https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=700&q=80',
+                addons: [
+                    { name: 'สกรีนชื่อ + เบอร์ด้านหลัง', price: 30 },
+                    { name: 'เพิ่มโลโก้ทีม (1 จุด)', price: 0 },
+                    { name: 'เพิ่มกางเกงฟุตบอลเข้าชุด', price: 120 }
+                ]
+            },
+            {
+                id: 2,
+                category: 'football',
+                badge: 'รุ่นโปร',
+                name: 'เสื้อฟุตซอลตัดต่อทรงสปอร์ต',
+                tags: ['เกรดแข่งขัน', 'แห้งไว 2 เท่า'],
+                shortDesc: 'ทรงสปอร์ตเข้ารูปสวย เคลื่อนไหวคล่องตัว ปรับแต่งเนื้อผ้าและคอเสื้อได้ตามต้องการ',
+                fullDesc: 'รุ่นโปรสำหรับนักกีฬาฟุตซอลโดยเฉพาะ ตัดเย็บประณีต ระบายอากาศได้ดี ไม่อับชื้นขณะลงสนามแข่งขัน',
+                price: 250,
+                isApparel: true,
+                image: 'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=700&q=80',
+                addons: [
+                    { name: 'สกรีนชื่อ + เบอร์ด้านหลัง', price: 30 },
+                    { name: 'ติดอาร์มทัวร์นาเมนต์', price: 25 },
+                    { name: 'เพิ่มกางเกงเข้าชุด', price: 120 }
+                ]
+            },
+            {
+                id: 3,
+                category: 'sport',
+                badge: 'ขายดี',
+                name: 'เสื้อแบดมินตัน / วอลเลย์บอล พิมพ์ลาย',
+                tags: ['น้ำหนักเบา', 'ทรงชาย-หญิง'],
+                shortDesc: 'ยืดหยุ่นรองรับทุกจังหวะตบและกระโดด เลือกแขนกุดหรือแขนสั้นได้',
+                fullDesc: 'ออกแบบให้เหมาะกับกีฬาสายสปีดและในร่ม ลวดลายทันสมัย สีสันโดดเด่น สามารถสั่งทำได้ทั้งทรงผู้ชายและทรงผู้หญิง',
+                price: 230,
+                isApparel: true,
+                image: 'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=700&q=80',
+                addons: [
+                    { name: 'สกรีนชื่อนักกีฬา + เบอร์', price: 30 },
+                    { name: 'เพิ่มโลโก้สโมสร/ทีม', price: 20 },
+                    { name: 'เพิ่มกางเกงกีฬาเข้าชุด', price: 110 }
+                ]
+            },
+            {
+                id: 4,
+                category: 'polo',
+                badge: 'ยอดฮิตทีมงาน',
+                name: 'เสื้อโปโล / เสื้อทีมงานพิมพ์ลาย',
+                tags: ['ทรงสุภาพ', 'องค์กร/สโมสร'],
+                shortDesc: 'เหมาะสำหรับเสื้อสตาฟ เสื้อองค์กร เสื้อทีมเดินทาง ดูดีทันสมัย',
+                fullDesc: 'เสื้อโปโลพิมพ์ลายเต็มตัวหรือลายมินิมอล ใส่สบายไม่ร้อน เหมาะสำหรับออกงาน กิจกรรมบริษัท หรือเสื้อคลุมทีมกีฬา',
+                price: 260,
+                isApparel: true,
+                image: 'https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=700&q=80',
+                addons: [
+                    { name: 'ปัก/สกรีนโลโก้อกซ้าย', price: 25 },
+                    { name: 'สกรีนชื่อด้านหลัง', price: 30 },
+                    { name: 'เพิ่มกระเป๋าเสื้อ', price: 20 }
+                ]
+            },
+            {
+                id: 5,
+                category: 'running',
+                name: 'เสื้อวิ่ง / ออกกำลังกาย Light Weight',
+                tags: ['เบาพิเศษ', 'ไม่อมเหงื่อ'],
+                shortDesc: 'ผ้าบางเบา ระบายเหงื่อไว เหมาะสำหรับงานวิ่งมาราธอนและฟิตเนส',
+                fullDesc: 'เสื้อวิ่งสั่งพิมพ์ลายกราฟิกสวยงาม ใส่แล้วไม่เสียดสีผิวหนัง แห้งเร็วสุดๆ เหมาะสำหรับชมรมวิ่ง องค์กร หรือกิจกรรมบริษัท',
+                price: 190,
+                isApparel: true,
+                image: 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=700&q=80',
+                addons: [
+                    { name: 'สกรีนชื่อนักวิ่ง / กลุ่ม', price: 25 },
+                    { name: 'เพิ่มโลโก้ผู้สนับสนุน (จุดละ)', price: 15 }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // ตัวแปรระบบ (State Management)
+        // ==========================================
+        let currentCategory = 'all';
+        let searchQuery = '';
+        let cart = [];
+
+        let selectedItem = null;
+        let selectedFabricIdx = 0;
+        let selectedCollarIdx = 0;
+        let selectedSleeveIdx = 0;
+        let selectedSleeveCutIdx = 0;
+        let selectedSizeIdx = 1; // M
+        let selectedAddons = new Set();
+        let modalQty = 1;
+
+        window.onload = function () {
+            applyShopConfig();
+            renderCategories();
+            renderItems();
+            setupSearchListeners();
+            lucide.createIcons();
+        };
+
+        function applyShopConfig() {
+            document.getElementById('shop-name').textContent = SHOP_CONFIG.name;
+            document.getElementById('shop-tagline').textContent = SHOP_CONFIG.tagline;
+            document.getElementById('shop-notice-bar').textContent = SHOP_CONFIG.noticeBar;
+            document.getElementById('footer-min-order').textContent = SHOP_CONFIG.minOrderText;
+            document.getElementById('footer-lead-time').textContent = SHOP_CONFIG.leadTimeText;
+            document.getElementById('footer-contact').textContent = SHOP_CONFIG.contactText;
+            document.getElementById('info-min-order').textContent = SHOP_CONFIG.minOrderText;
+            document.getElementById('info-lead-time').textContent = SHOP_CONFIG.leadTimeText;
+            document.getElementById('info-contact').textContent = SHOP_CONFIG.contactText;
+        }
+
+        function formatPrice(amount) {
+            return `${SHOP_CONFIG.currency}${Number(amount).toLocaleString()}`;
+        }
+
+        function formatDelta(amount) {
+            if (amount === 0) return '+0';
+            return amount > 0 ? `+${formatPrice(amount)}` : `-${formatPrice(Math.abs(amount))}`;
+        }
+
+        function renderCategories() {
+            const container = document.getElementById('category-tabs');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = cat.id === currentCategory;
+                return `
+                    <button 
+                        onclick="selectCategory('${cat.id}')"
+                        class="whitespace-nowrap px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all border ${
+                            isActive 
+                                ? 'bg-sport-accent border-sport-accent text-white shadow-md shadow-sport-accent/30' 
+                                : 'bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700 hover:text-white'
+                        }"
+                    >
+                        ${cat.name}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(categoryId) {
+            currentCategory = categoryId;
+            const catObj = CATEGORIES.find(c => c.id === categoryId);
+            document.getElementById('current-category-title').textContent = 
+                categoryId === 'all' ? 'สินค้าและบริการทั้งหมด' : catObj.name;
+            renderCategories();
+            renderItems();
+        }
+
+        function setupSearchListeners() {
+            const input = document.getElementById('search-input');
+            const clearBtn = document.getElementById('clear-search');
+
+            input.addEventListener('input', (e) => {
+                searchQuery = e.target.value.trim().toLowerCase();
+                clearBtn.classList.toggle('hidden', searchQuery === '');
+                renderItems();
+            });
+
+            clearBtn.addEventListener('click', () => {
+                input.value = '';
+                searchQuery = '';
+                clearBtn.classList.add('hidden');
+                renderItems();
+                input.focus();
+            });
+        }
+
+        function renderItems() {
+            const grid = document.getElementById('items-grid');
+            const emptyState = document.getElementById('empty-state');
+            const countLabel = document.getElementById('item-count');
+
+            const filtered = MENU_ITEMS.filter(item => {
+                const matchCat = currentCategory === 'all' || item.category === currentCategory;
+                const matchSearch = 
+                    item.name.toLowerCase().includes(searchQuery) || 
+                    item.shortDesc.toLowerCase().includes(searchQuery) ||
+                    (item.tags || []).some(t => t.toLowerCase().includes(searchQuery));
+                return matchCat && matchSearch;
+            });
+
+            countLabel.textContent = `${filtered.length} รายการ`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(item => `
+                <article 
+                    onclick="openItemModal(${item.id})"
+                    class="group bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-xl hover:border-sport-accent/40 transition-all cursor-pointer flex flex-col active:scale-[0.99]"
+                >
+                    <div class="relative w-full h-48 bg-slate-900 overflow-hidden">
+                        <img 
+                            src="${item.image}" 
+                            alt="${item.name}" 
+                            loading="lazy"
+                            onerror="this.src='https://placehold.co/600x400/0f172a/ffffff?text=GD+sports'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-95"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
+                        ${item.badge ? `
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-sport-accent text-white text-[11px] font-bold shadow-md">
+                                ${item.badge}
+                            </span>
+                        ` : ''}
+                    </div>
+
+                    <div class="p-4 flex flex-col flex-1 justify-between">
+                        <div>
+                            <div class="flex flex-wrap gap-1.5 mb-2">
+                                ${(item.tags || []).map(tag => `
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-semibold border border-slate-200">${tag}</span>
+                                `).join('')}
+                            </div>
+                            <h3 class="font-bold text-slate-900 text-base line-clamp-1 mb-1">${item.name}</h3>
+                            <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed mb-4">${item.shortDesc}</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                            <div>
+                                <p class="text-[10px] text-slate-400 leading-none">เริ่มต้น</p>
+                                <span class="font-extrabold text-sport-dark text-lg">${formatPrice(item.price)}</span>
+                            </div>
+                            <button 
+                                type="button"
+                                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sport-dark group-hover:bg-sport-accent text-white text-xs font-bold transition-colors shadow-sm"
+                            >
+                                <span>เลือกสเปก</span>
+                                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // ป๊อปอัปปรับแต่งสเปก (Customization Modal)
+        // ==========================================
+        function openItemModal(itemId) {
+            selectedItem = MENU_ITEMS.find(i => i.id === itemId);
+            if (!selectedItem) return;
+
+            modalQty = 1;
+            selectedFabricIdx = 0;
+            selectedCollarIdx = selectedItem.category === 'polo' ? 4 : 0; // ถ้าเป็นโปโลเริ่มต้นที่คอปก
+            selectedSleeveIdx = 0;
+            selectedSleeveCutIdx = 0;
+            selectedSizeIdx = 1; // M
+            selectedAddons.clear();
+
+            document.getElementById('modal-image').src = selectedItem.image;
+            document.getElementById('modal-title').textContent = selectedItem.name;
+            document.getElementById('modal-base-price').textContent = `เริ่มต้น ${formatPrice(selectedItem.price)}`;
+            document.getElementById('modal-desc').textContent = selectedItem.fullDesc;
+            document.getElementById('modal-note').value = '';
+            document.getElementById('modal-qty').textContent = modalQty;
+
+            const badge = document.getElementById('modal-badge');
+            if (selectedItem.badge) {
+                badge.textContent = selectedItem.badge;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            const apparelWrapper = document.getElementById('apparel-options-wrapper');
+            if (selectedItem.isApparel) {
+                apparelWrapper.classList.remove('hidden');
+                renderFabricOptions();
+                renderCollarOptions();
+                renderSleeveOptions();
+                renderSleeveCutOptions();
+                renderSizeOptions();
+            } else {
+                apparelWrapper.classList.add('hidden');
+            }
+
+            // งานเสริม
+            const addonsContainer = document.getElementById('modal-addons-section');
+            const addonsList = document.getElementById('modal-addons-list');
+            if (selectedItem.addons && selectedItem.addons.length > 0) {
+                addonsContainer.classList.remove('hidden');
+                addonsList.innerHTML = selectedItem.addons.map((opt, index) => `
+                    <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:border-sport-accent cursor-pointer transition-colors has-[:checked]:bg-red-50/50 has-[:checked]:border-sport-accent">
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" onchange="toggleAddon(${index})" class="w-4 h-4 rounded accent-red-500">
+                            <span class="text-sm text-slate-800 font-medium">${opt.name}</span>
+                        </div>
+                        <span class="text-xs sm:text-sm font-bold ${opt.price === 0 ? 'text-emerald-600' : 'text-slate-600'}">
+                            ${opt.price === 0 ? 'ฟรี' : `+${formatPrice(opt.price)}`}
+                        </span>
+                    </label>
+                `).join('');
+            } else {
+                addonsContainer.classList.add('hidden');
+            }
+
+            updateModalPricingAndSummary();
+            document.getElementById('item-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function renderFabricOptions() {
+            const container = document.getElementById('modal-fabric-list');
+            container.innerHTML = FABRICS.map((f, idx) => {
+                const isSelected = idx === selectedFabricIdx;
+                return `
+                    <button 
+                        type="button"
+                        onclick="selectedFabricIdx=${idx}; renderFabricOptions(); updateModalPricingAndSummary();"
+                        class="w-full text-left p-3 rounded-xl border transition-all flex items-center justify-between gap-2 ${
+                            isSelected 
+                                ? 'bg-slate-900 border-slate-900 text-white shadow-sm' 
+                                : 'bg-white border-slate-200 text-slate-800 hover:border-slate-400'
+                        }"
+                    >
+                        <div class="min-w-0">
+                            <div class="text-xs sm:text-sm font-bold truncate">${f.name}</div>
+                            <div class="text-[11px] ${isSelected ? 'text-slate-300' : 'text-slate-500'} truncate">${f.desc}</div>
+                        </div>
+                        <span class="text-xs font-extrabold whitespace-nowrap px-2 py-1 rounded-lg ${
+                            isSelected 
+                                ? 'bg-sport-accent text-white' 
+                                : f.price === 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-700'
+                        }">
+                            ${formatDelta(f.price)}
+                        </span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderCollarOptions() {
+            const container = document.getElementById('modal-collar-list');
+            container.innerHTML = COLLARS.map((c, idx) => {
+                const isSelected = idx === selectedCollarIdx;
+                return `
+                    <button 
+                        type="button"
+                        onclick="selectedCollarIdx=${idx}; renderCollarOptions(); updateModalPricingAndSummary();"
+                        class="p-2.5 rounded-xl border text-center transition-all flex flex-col items-center justify-between ${
+                            isSelected 
+                                ? 'bg-slate-900 border-slate-900 text-white shadow-sm' 
+                                : 'bg-white border-slate-200 text-slate-700 hover:border-slate-400'
+                        }"
+                    >
+                        <div class="${isSelected ? 'text-sport-orange' : 'text-slate-600'} mb-1">${c.svg}</div>
+                        <div class="text-[11px] font-bold leading-tight">${c.name}</div>
+                        <div class="text-[10px] mt-1 font-semibold ${
+                            isSelected ? 'text-emerald-400' : c.price === 0 ? 'text-emerald-600' : 'text-slate-500'
+                        }">
+                            ${formatDelta(c.price)}
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderSleeveOptions() {
+            const container = document.getElementById('modal-sleeve-list');
+            container.innerHTML = SLEEVES.map((s, idx) => {
+                const isSelected = idx === selectedSleeveIdx;
+                return `
+                    <button 
+                        type="button"
+                        onclick="selectedSleeveIdx=${idx}; renderSleeveOptions(); updateModalPricingAndSummary();"
+                        class="py-2.5 px-2 rounded-xl border text-center transition-all ${
+                            isSelected 
+                                ? 'bg-slate-900 border-slate-900 text-white shadow-sm' 
+                                : 'bg-white border-slate-200 text-slate-700 hover:border-slate-400'
+                        }"
+                    >
+                        <div class="text-xs sm:text-sm font-bold leading-tight">${s.name}</div>
+                        <div class="text-[10px] ${isSelected ? 'text-slate-300' : 'text-slate-400'}">${s.sub}</div>
+                        <div class="text-[11px] font-bold mt-1 ${
+                            isSelected ? 'text-sport-orange' : s.price < 0 ? 'text-emerald-600' : 'text-slate-600'
+                        }">${formatDelta(s.price)}</div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderSleeveCutOptions() {
+            const container = document.getElementById('modal-sleeve-cut-list');
+            container.innerHTML = SLEEVE_CUTS.map((sc, idx) => {
+                const isSelected = idx === selectedSleeveCutIdx;
+                return `
+                    <button 
+                        type="button"
+                        onclick="selectedSleeveCutIdx=${idx}; renderSleeveCutOptions(); updateModalPricingAndSummary();"
+                        class="p-2.5 rounded-xl border text-left transition-all ${
+                            isSelected 
+                                ? 'bg-slate-900 border-slate-900 text-white shadow-sm' 
+                                : 'bg-white border-slate-200 text-slate-700 hover:border-slate-400'
+                        }"
+                    >
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-xs font-bold leading-tight">${sc.name}</span>
+                            <span class="text-[10px] font-bold ${isSelected ? 'text-sport-orange' : 'text-emerald-600'}">${formatDelta(sc.price)}</span>
+                        </div>
+                        <div class="text-[10px] mt-0.5 ${isSelected ? 'text-slate-300' : 'text-slate-500'}">${sc.desc}</div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderSizeOptions() {
+            const container = document.getElementById('modal-size-list');
+            container.innerHTML = SIZES.map((s, idx) => {
+                const isSelected = idx === selectedSizeIdx;
+                return `
+                    <button 
+                        type="button"
+                        onclick="selectedSizeIdx=${idx}; renderSizeOptions(); updateModalPricingAndSummary();"
+                        class="py-2 px-1 rounded-xl border text-center transition-all ${
+                            isSelected 
+                                ? 'bg-slate-900 border-slate-900 text-white font-bold shadow-sm' 
+                                : 'bg-white border-slate-200 text-slate-700 hover:border-slate-400'
+                        }"
+                    >
+                        <div class="text-sm leading-tight">${s.label}</div>
+                        <div class="text-[10px] ${isSelected ? 'text-sport-orange' : 'text-slate-400'}">${formatDelta(s.price)}</div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function toggleAddon(index) {
+            if (selectedAddons.has(index)) {
+                selectedAddons.delete(index);
+            } else {
+                selectedAddons.add(index);
+            }
+            updateModalPricingAndSummary();
+        }
+
+        function changeModalQty(delta) {
+            if (modalQty + delta >= 1) {
+                modalQty += delta;
+                document.getElementById('modal-qty').textContent = modalQty;
+                updateModalPricingAndSummary();
+            }
+        }
+
+        function updateModalPricingAndSummary() {
+            if (!selectedItem) return;
+            let extra = 0;
+            let summaryLines = [];
+
+            if (selectedItem.isApparel) {
+                const f = FABRICS[selectedFabricIdx];
+                const c = COLLARS[selectedCollarIdx];
+                const sl = SLEEVES[selectedSleeveIdx];
+                const sc = SLEEVE_CUTS[selectedSleeveCutIdx];
+                const sz = SIZES[selectedSizeIdx];
+
+                extra += f.price + c.price + sl.price + sc.price + sz.price;
+
+                summaryLines.push(`• <strong class="text-white">เนื้อผ้า:</strong> ${f.name} (${formatDelta(f.price)})`);
+                summaryLines.push(`• <strong class="text-white">คอเสื้อ:</strong> ${c.name} (${formatDelta(c.price)})`);
+                summaryLines.push(`• <strong class="text-white">แขนเสื้อ:</strong> ${sl.name} / ${sc.name} (${formatDelta(sl.price + sc.price)})`);
+                summaryLines.push(`• <strong class="text-white">ไซซ์:</strong> ${sz.label} (${formatDelta(sz.price)})`);
+            }
+
+            const chosenAddons = Array.from(selectedAddons).map(idx => selectedItem.addons[idx]);
+            chosenAddons.forEach(a => {
+                extra += a.price;
+            });
+
+            if (chosenAddons.length > 0) {
+                summaryLines.push(`• <strong class="text-white">งานเสริม:</strong> ${chosenAddons.map(a => a.name).join(', ')}`);
+            }
+
+            const unitPrice = selectedItem.price + extra;
+            const totalPrice = unitPrice * modalQty;
+
+            document.getElementById('summary-unit-price').textContent = `ราคา ${formatPrice(unitPrice)} / ตัว`;
+            document.getElementById('live-summary-content').innerHTML = summaryLines.join('<br>');
+            document.getElementById('modal-total-price').textContent = formatPrice(totalPrice);
+        }
+
+        function closeItemModal() {
+            document.getElementById('item-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+            selectedItem = null;
+        }
+
+        // ==========================================
+        // จัดการตะกร้าสินค้า (Cart Logic)
+        // ==========================================
+        function addToCartFromModal() {
+            if (!selectedItem) return;
+            const note = document.getElementById('modal-note').value.trim();
+            const chosenAddons = Array.from(selectedAddons).map(idx => selectedItem.addons[idx]);
+
+            let fabric = null, collar = null, sleeve = null, sleeveCut = null, size = null;
+            let extra = 0;
+
+            if (selectedItem.isApparel) {
+                fabric = FABRICS[selectedFabricIdx];
+                collar = COLLARS[selectedCollarIdx];
+                sleeve = SLEEVES[selectedSleeveIdx];
+                sleeveCut = SLEEVE_CUTS[selectedSleeveCutIdx];
+                size = SIZES[selectedSizeIdx];
+                extra += fabric.price + collar.price + sleeve.price + sleeveCut.price + size.price;
+            }
+
+            extra += chosenAddons.reduce((sum, a) => sum + a.price, 0);
+            const unitPrice = selectedItem.price + extra;
+
+            const addonKey = chosenAddons.map(a => a.name).sort().join('|');
+            const specKey = selectedItem.isApparel
+                ? `${fabric.id}_${collar.id}_${sleeve.id}_${sleeveCut.id}_${size.label}`
+                : 'service';
+            const cartKey = `${selectedItem.id}_${specKey}_${addonKey}_${note}`;
+
+            const existing = cart.find(c => c.cartKey === cartKey);
+            if (existing) {
+                existing.qty += modalQty;
+            } else {
+                cart.push({
+                    cartKey,
+                    id: selectedItem.id,
+                    name: selectedItem.name,
+                    fabric: fabric ? fabric.name : null,
+                    collar: collar ? collar.name : null,
+                    sleeve: sleeve ? sleeve.name : null,
+                    sleeveCut: sleeveCut ? sleeveCut.name : null,
+                    size: size ? size.label : null,
+                    addons: chosenAddons,
+                    note,
+                    unitPrice,
+                    qty: modalQty
+                });
+            }
+
+            closeItemModal();
+            updateFloatingCartBar();
+            showToast('เพิ่มรายการลงตะกร้าเรียบร้อย');
+        }
+
+        function updateFloatingCartBar() {
+            const bar = document.getElementById('floating-cart-bar');
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.unitPrice * item.qty), 0);
+
+            if (totalQty > 0) {
+                bar.classList.remove('hidden');
+                document.getElementById('bar-item-count').textContent = totalQty;
+                document.getElementById('bar-total-price').textContent = formatPrice(totalPrice);
+            } else {
+                bar.classList.add('hidden');
+            }
+        }
+
+        function openCartModal() {
+            renderCartItems();
+            document.getElementById('cart-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCartModal() {
+            document.getElementById('cart-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function renderCartItems() {
+            const list = document.getElementById('cart-items-list');
+            const totalEl = document.getElementById('cart-modal-total');
+
+            if (cart.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-10 text-slate-400">
+                        <i data-lucide="shopping-bag" class="w-10 h-10 mx-auto mb-2 opacity-40"></i>
+                        <p class="text-sm">ยังไม่มีรายการที่เลือกไว้</p>
+                    </div>
+                `;
+                totalEl.textContent = formatPrice(0);
+                lucide.createIcons();
+                return;
+            }
+
+            list.innerHTML = cart.map((item, idx) => `
+                <div class="flex items-start justify-between gap-3 pb-4 border-b border-slate-100 last:border-0 last:pb-0">
+                    <div class="flex-1 min-w-0">
+                        <p class="font-bold text-slate-900 text-sm">${item.name}</p>
+                        ${item.fabric ? `
+                            <div class="text-[11px] text-slate-600 mt-1 space-y-0.5 bg-slate-50 p-2 rounded-lg border border-slate-100">
+                                <p><span class="font-semibold text-slate-800">ผ้า:</span> ${item.fabric}</p>
+                                <p><span class="font-semibold text-slate-800">คอ:</span> ${item.collar} • <span class="font-semibold text-slate-800">ไซซ์:</span> ${item.size}</p>
+                                <p><span class="font-semibold text-slate-800">แขน:</span> ${item.sleeve} (${item.sleeveCut})</p>
+                            </div>
+                        ` : ''}
+                        ${item.addons.length > 0 ? `
+                            <p class="text-xs text-slate-500 mt-1">+ ${item.addons.map(a => a.name).join(', ')}</p>
+                        ` : ''}
+                        ${item.note ? `
+                            <p class="text-xs text-sport-accent mt-0.5 font-medium">หมายเหตุ: ${item.note}</p>
+                        ` : ''}
+                        <p class="text-sm font-extrabold text-sport-dark mt-1.5">${formatPrice(item.unitPrice * item.qty)} <span class="text-[11px] font-normal text-slate-400">(${formatPrice(item.unitPrice)}/ตัว)</span></p>
+                    </div>
+                    <div class="flex items-center bg-slate-100 rounded-lg p-1 shrink-0 border border-slate-200">
+                        <button onclick="updateCartItemQty(${idx}, -1)" class="w-7 h-7 rounded-md bg-white text-slate-700 shadow-xs flex items-center justify-center active:scale-95">
+                            <i data-lucide="${item.qty === 1 ? 'trash-2' : 'minus'}" class="w-3.5 h-3.5 ${item.qty === 1 ? 'text-rose-500' : ''}"></i>
+                        </button>
+                        <span class="w-7 text-center text-xs font-bold text-slate-900">${item.qty}</span>
+                        <button onclick="updateCartItemQty(${idx}, 1)" class="w-7 h-7 rounded-md bg-white text-slate-700 shadow-xs flex items-center justify-center active:scale-95">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            const grandTotal = cart.reduce((sum, item) => sum + (item.unitPrice * item.qty), 0);
+            totalEl.textContent = formatPrice(grandTotal);
+            lucide.createIcons();
+        }
+
+        function updateCartItemQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateFloatingCartBar();
+            renderCartItems();
+            if (cart.length === 0) closeCartModal();
+        }
+
+        function clearCart() {
+            cart = [];
+            updateFloatingCartBar();
+            closeCartModal();
+            showToast('ล้างรายการทั้งหมดแล้ว');
+        }
+
+        function copyOrderToClipboard() {
+            if (cart.length === 0) return;
+
+            const teamNote = document.getElementById('cart-team-note').value.trim();
+            let text = `🔥 รายการสั่งผลิต - ${SHOP_CONFIG.name}\n`;
+            text += `========================\n`;
+            cart.forEach((item, idx) => {
+                text += `${idx + 1}. ${item.name} (x${item.qty})\n`;
+                if (item.fabric) {
+                    text += `   - เนื้อผ้า: ${item.fabric}\n`;
+                    text += `   - คอเสื้อ: ${item.collar}\n`;
+                    text += `   - แขน: ${item.sleeve} / ${item.sleeveCut}\n`;
+                    text += `   - ไซซ์: ${item.size}\n`;
+                }
+                if (item.addons.length > 0) {
+                    text += `   - งานเสริม: ${item.addons.map(a => a.name).join(', ')}\n`;
+                }
+                if (item.note) {
+                    text += `   - รายละเอียดเพิ่มเติม: ${item.note}\n`;
+                }
+                text += `   - ราคา: ${formatPrice(item.unitPrice * item.qty)} (${formatPrice(item.unitPrice)}/ตัว)\n`;
+            });
+            const grandTotal = cart.reduce((sum, item) => sum + (item.unitPrice * item.qty), 0);
+            text += `========================\n`;
+            if (teamNote) {
+                text += `📝 ชื่อทีม/หมายเหตุรวม: ${teamNote}\n`;
+            }
+            text += `💰 ยอดประเมินรวม: ${formatPrice(grandTotal)}\n`;
+            text += `📩 รบกวนทางร้าน GD sports คอนเฟิร์มราคาและคิวผลิตด้วยครับ`;
+
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('คัดลอกรายการแล้ว! นำไปวางในแชทได้เลย');
+            } catch (err) {
+                showToast('ไม่สามารถคัดลอกได้ กรุณาลองอีกครั้ง');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function openInfoModal() {
+            document.getElementById('info-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeInfoModal() {
+            document.getElementById('info-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2600);
+        }
+    </script>
+</body>
+</html>
