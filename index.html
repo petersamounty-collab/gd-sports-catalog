@@ -94,8 +94,7 @@
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
       overflow: hidden; display: flex; flex-direction: column;
     }
-    .card img { width: 100%; height: 170px; object-fit: cover; background: #0b1220; cursor: zoom-in; }
-    .samples-aside .card img { height: 128px; }
+    .samples-aside .card img { width: 100%; height: 140px; object-fit: cover; background: #0b1220; cursor: zoom-in; }
     .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .tags { display: flex; gap: 6px; flex-wrap: wrap; font-size: 11px; }
     .tag { background: rgba(255,255,255,0.08); padding: 2px 8px; border-radius: 6px; color: var(--muted); }
@@ -207,7 +206,7 @@
 </head>
 <body>
   <div class="topbar">
-    GD sports • ຄໍໂປໂລ/ຄໍຈີນ +10,000 ₭ • ແຂນຍາວ +20,000 ₭ • ໂປຣໂມຊັນແຖມຕາມເກຣດຜ້າ
+    GD sports • ຄໍໂປໂລ/ຄໍຈີນ +10,000 ₭ • ແຂນຍາວ +20,000 ₭ • ໄຊສ໌ 3XL ຂຶ້ນໄປ +20,000 ₭
   </div>
 
   <header>
@@ -215,7 +214,7 @@
       <div class="logo">GD</div>
       <div>
         <h1 style="margin:0;font-size:24px;">GD sports <span class="badge">ເປີດຮັບອໍເດີ</span></h1>
-        <div style="color:var(--muted);font-size:14px;">ລາຄາຜ້າ ແລະ ຊຸດກິລາ 5 ລະດັບລາຄາ • ຄໍທຳມະດາບໍ່ເພີ່ມເງິນ</div>
+        <div style="color:var(--muted);font-size:14px;">ລາຄາຜ້າ ແລະ ຊຸດກິລາ 5 ລະດັບລາຄາ • 3XL–7XL +20,000 ₭/ໂຕ</div>
       </div>
     </div>
   </header>
@@ -237,7 +236,7 @@
 
     <aside class="samples-aside">
       <div class="section-head">
-        <h2 style="margin:0;font-size:17px;">ຕົວຢ່າງຊົງຄໍ ແລະ ເນື້ອຜ້າ</h2>
+        <h2 style="margin:0;font-size:17px;">ຕົວຢ່າງຊົງຄໍ</h2>
         <span style="color:var(--muted);font-size:12px;">ກົດຂະຫຍາຍໄດ້</span>
       </div>
       <div class="sample-grid" id="sampleGrid"></div>
@@ -251,7 +250,7 @@
     </div>
     <div>
       <strong style="color:var(--text);">ຄ່າປັບແຕ່ງເພີ່ມ</strong><br />
-      ຄໍທຳມະດາບໍ່ເພີ່ມເງິນ • ຄໍໂປໂລ/ຄໍຈີນ +10,000 ₭ • ແຂນຍາວ +20,000 ₭
+      ຄໍໂປໂລ/ຄໍຈີນ +10,000 ₭ • ແຂນຍາວ +20,000 ₭ • ໄຊສ໌ 3XL–7XL +20,000 ₭
     </div>
     <div>
       <strong style="color:var(--text);">ຊ່ອງທາງຕິດຕໍ່</strong><br />
@@ -273,7 +272,7 @@
     </div>
 
     <div class="section-head" style="margin-bottom:8px;">
-      <label style="font-size:13px;color:var(--muted);margin:0;">ຕາຕະລາງໄຊສ໌ S–7XL ແລະ ຈຳນວນ (ເພີ່ມແຖວແຍກສີ/ແຂນໄດ້)</label>
+      <label style="font-size:13px;color:var(--muted);margin:0;">ຕາຕະລາງໄຊສ໌ S–7XL (3XL ຂຶ້ນໄປ +20,000 ₭/ໂຕ)</label>
       <button class="btn-sm" id="addGroupBtn" type="button">+ ເພີ່ມແຖວ (ສີ/ແຂນ)</button>
     </div>
 
@@ -371,88 +370,25 @@
       qrImg: "./255b671f-92af-4802-9881-079aa33ac933.jpg",
       depositRate: 0.5
     };
-    const FALLBACK_IMG = "./13b8897e-af08-430f-b4f0-8490d2e03897.jpg";
     const SIZES = ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL"];
+    const PLUS_SIZES = new Set(["3XL", "4XL", "5XL", "6XL", "7XL"]);
+    const PLUS_SIZE_FEE = 20000;
     const COLLAR_FEES = { "ຄໍທຳມະດາ": 0, "ຄໍໂປໂລ": 10000, "ຄໍຈີນ": 10000 };
     const SLEEVE_FEES = { "ແຂນສັ້ນ": 0, "ແຂນຍາວ": 20000 };
     const CATEGORIES = ["ທັງໝົດ", "ໂລ່ງ", "ທຳມະດາ", "Player", "Office/Premium"];
 
-    // 5 ห้องหลัก แยกตามระดับราคา และเก็บตัวเลือกชนิดผ้าไว้ด้านในปุ่ม "ເລືອກສະເປກ"
     const PRODUCTS = [
-      {
-        id: 1,
-        name: "ຫ້ອງ 1 • ໂລ່ງພື້ນຖານ",
-        category: "ໂລ່ງ",
-        price: 65000,
-        tags: ["GD0016"],
-        img: "./d4ac7745-727d-4cd3-b86a-529f575dc1c4.jpg",
-        fabrics: [
-          "ຜ້າໄມໂຄລຽບ (GD0016)",
-          "QDV416 ລາຍສີ່ຫຼ່ຽມ",
-          "QAQ894"
-        ]
-      },
-      {
-        id: 2,
-        name: "ຫ້ອງ 2 • ໂລ່ງມີລາຍ",
-        category: "ໂລ່ງ",
-        price: 95000,
-        tags: ["GD0015"],
-        img: "./256f43e5-dec9-4032-ad93-199f3d160ab6.jpg",
-        fabrics: [
-          "ຜ້າໄມໂຄມີລາຍ (GD0015)",
-          "QDV416 ລາຍສີ່ຫຼ່ຽມ (144 GM/YD)",
-          "QAQ894 (148 GM/M2)"
-        ]
-      },
-      {
-        id: 3,
-        name: "ຫ້ອງ 3 • ທຳມະດາ",
-        category: "ທຳມະດາ",
-        price: 118000,
-        tags: ["GD0001", "10 ແຖມ 2"],
-        img: "./13b8897e-af08-430f-b4f0-8490d2e03897.jpg",
-        fabrics: [
-          "ຜ້າໄມໂຄທຳມະດາ (GD0001)",
-          "QDV416 ລາຍສີ່ຫຼ່ຽມ",
-          "1396 ໄມໂຄໜາ (165 GM/M2)"
-        ]
-      },
-      {
-        id: 4,
-        name: "ຫ້ອງ 4 • Player",
-        category: "Player",
-        price: 138000,
-        tags: ["GD0002–08", "ລາຍໃໝ່"],
-        img: "./a8429d33-d2f8-485b-943b-74cda8bc407f.jpg",
-        fabrics: [
-          "Player 7 ລາຍຫຼັກ (GD0002–08 • 10 ແຖມ 2)",
-          "Player ລາຍໃໝ່ 6 ລາຍ (10 ແຖມ 1)",
-          "QAQ894 (148 GM/M2)",
-          "QDV416 ລາຍສີ່ຫຼ່ຽມ (144 GM/YD)"
-        ]
-      },
-      {
-        id: 5,
-        name: "ຫ້ອງ 5 • Office & Premium",
-        category: "Office/Premium",
-        price: 158000,
-        tags: ["GD0009–14", "10 ແຖມ 1"],
-        img: "./3c213527-c6b8-4fdb-bd89-7a5a81cafb52.jpg",
-        fabrics: [
-          "Office (GD0009–10 • ໄມໂຄໜັກ/ຕາຕະລາງເງົາ)",
-          "Premium (GD0011–14 • ລາຍພິເສດ)",
-          "1396 ໄມໂຄໜາ (165 GM/M2)"
-        ]
-      }
+      { id: 1, name: "ຫ້ອງ 1 • ໂລ່ງພື້ນຖານ", category: "ໂລ່ງ", price: 65000, tags: ["GD0016"], fabrics: ["ຜ້າໄມໂຄລຽບ (GD0016)", "QDV416 ລາຍສີ່ຫຼ່ຽມ", "QAQ894"] },
+      { id: 2, name: "ຫ້ອງ 2 • ໂລ່ງມີລາຍ", category: "ໂລ່ງ", price: 95000, tags: ["GD0015"], fabrics: ["ຜ້າໄມໂຄມີລາຍ (GD0015)", "QDV416 ລາຍສີ່ຫຼ່ຽມ (144 GM/YD)", "QAQ894 (148 GM/M2)"] },
+      { id: 3, name: "ຫ້ອງ 3 • ທຳມະດາ", category: "ທຳມະດາ", price: 118000, tags: ["GD0001", "10 ແຖມ 2"], fabrics: ["ຜ້າໄມໂຄທຳມະດາ (GD0001)", "QDV416 ລາຍສີ່ຫຼ່ຽມ", "1396 ໄມໂຄໜາ (165 GM/M2)"] },
+      { id: 4, name: "ຫ້ອງ 4 • Player", category: "Player", price: 138000, tags: ["GD0002–08", "ລາຍໃໝ່"], fabrics: ["Player 7 ລາຍຫຼັກ (GD0002–08 • 10 ແຖມ 2)", "Player ລາຍໃໝ່ 6 ລາຍ (10 ແຖມ 1)", "QAQ894 (148 GM/M2)", "QDV416 ລາຍສີ່ຫຼ່ຽມ (144 GM/YD)"] },
+      { id: 5, name: "ຫ້ອງ 5 • Office & Premium", category: "Office/Premium", price: 158000, tags: ["GD0009–14", "10 ແຖມ 1"], fabrics: ["Office (GD0009–10 • ໄມໂຄໜັກ/ຕາຕະລາງເງົາ)", "Premium (GD0011–14 • ລາຍພິເສດ)", "1396 ໄມໂຄໜາ (165 GM/M2)"] }
     ];
 
-    const SAMPLE_MEDIA = [
+    // เก็บเฉพาะรูปทรงคอเสื้อ (ไม่ใส่รูปผ้า)
+    const COLLAR_MEDIA = [
       { title: "ຄໍໂປໂລ & ຄໍຈີນ (+10,000 ₭)", note: "ຕົວຢ່າງຊົງຄໍ", img: "./ceb86ec1-c009-4984-836c-d692db6e4556.jpg" },
-      { title: "ຄໍທຳມະດາ (ບໍ່ເພີ່ມ)", note: "ຕົວຢ່າງຊົງຄໍ", img: "./629928fa-793d-41ed-8d1d-ddd775af4584.jpg" },
-      { title: "QDV416 ລາຍສີ່ຫຼ່ຽມ", note: "144 GM/YD", img: "./256f43e5-dec9-4032-ad93-199f3d160ab6.jpg" },
-      { title: "QAQ894", note: "148 GM/M2", img: "./a8429d33-d2f8-485b-943b-74cda8bc407f.jpg" },
-      { title: "1396 ໄມໂຄໜາ", note: "165 GM/M2", img: "./d4ac7745-727d-4cd3-b86a-529f575dc1c4.jpg" }
+      { title: "ຄໍທຳມະດາ (ບໍ່ເພີ່ມ)", note: "ຕົວຢ່າງຊົງຄໍ", img: "./629928fa-793d-41ed-8d1d-ddd775af4584.jpg" }
     ];
 
     let activeCategory = "ທັງໝົດ";
@@ -480,19 +416,9 @@
       id: nextGroupId++, label, collar, sleeve, counts: makeEmptyCounts()
     });
 
-    const bindFallback = (img) => {
-      img.onerror = () => {
-        if (img.dataset.fb) return;
-        img.dataset.fb = "1";
-        img.src = FALLBACK_IMG;
-      };
-    };
-
     const openPreview = (title, src) => {
       document.getElementById("previewTitle").textContent = title;
-      const img = document.getElementById("previewImg");
-      img.src = src;
-      bindFallback(img);
+      document.getElementById("previewImg").src = src;
       previewDialog.showModal();
     };
 
@@ -514,7 +440,6 @@
       countLabel.textContent = `${list.length} ຫ້ອງ`;
       productGrid.innerHTML = list.map((p) => `
         <article class="card">
-          <img src="${p.img}" alt="${p.name}" loading="lazy" data-title="${p.name}" />
           <div class="card-body">
             <div class="tags">${p.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
             <h3 style="margin:0;font-size:16px;">${p.name}</h3>
@@ -525,47 +450,53 @@
           </div>
         </article>
       `).join("");
-      productGrid.querySelectorAll("img").forEach((img) => {
-        bindFallback(img);
-        img.onclick = () => openPreview(img.dataset.title, img.currentSrc || img.src);
-      });
     };
 
     const renderSamples = () => {
-      sampleGrid.innerHTML = SAMPLE_MEDIA.map((s) => `
+      sampleGrid.innerHTML = COLLAR_MEDIA.map((s) => `
         <article class="card">
           <img src="${s.img}" alt="${s.title}" loading="lazy" data-title="${s.title}" />
           <div class="card-body"><strong style="font-size:13px;">${s.title}</strong><span style="color:var(--muted);font-size:12px;">${s.note}</span></div>
         </article>
       `).join("");
       sampleGrid.querySelectorAll("img").forEach((img) => {
-        bindFallback(img);
         img.onclick = () => openPreview(img.dataset.title, img.currentSrc || img.src);
       });
     };
 
     const groupQty = (g) => SIZES.reduce((sum, s) => sum + (Number(g.counts[s]) || 0), 0);
-    const groupUnitPrice = (g) => (currentProduct ? currentProduct.price : 0) + (COLLAR_FEES[g.collar] || 0) + (SLEEVE_FEES[g.sleeve] || 0);
+    const groupPlusQty = (g) => SIZES.reduce((sum, s) => sum + (PLUS_SIZES.has(s) ? (Number(g.counts[s]) || 0) : 0), 0);
+    const groupBaseUnitPrice = (g) => (currentProduct ? currentProduct.price : 0) + (COLLAR_FEES[g.collar] || 0) + (SLEEVE_FEES[g.sleeve] || 0);
+    const groupSubtotal = (g) => {
+      const qty = groupQty(g);
+      const plusQty = groupPlusQty(g);
+      return qty * groupBaseUnitPrice(g) + plusQty * PLUS_SIZE_FEE;
+    };
 
     const getTotals = () => {
       let totalQty = 0;
+      let totalPlusQty = 0;
       let totalAmount = 0;
       const lines = orderGroups.map((g, idx) => {
         const qty = groupQty(g);
-        const subtotal = qty * groupUnitPrice(g);
+        const plusQty = groupPlusQty(g);
+        const subtotal = groupSubtotal(g);
         totalQty += qty;
+        totalPlusQty += plusQty;
         totalAmount += subtotal;
         const sizeText = SIZES.filter((s) => g.counts[s] > 0).map((s) => `${s}=${g.counts[s]}`).join(", ") || "0";
         const label = g.label.trim() || `ແຖວ ${idx + 1}`;
-        return `- ${label} (${g.collar}, ${g.sleeve}): [${sizeText}] = ${qty} ໂຕ (${formatMoney(subtotal)})`;
+        const plusNote = plusQty > 0 ? ` + 3XL↑ ${plusQty} ໂຕ (${formatMoney(plusQty * PLUS_SIZE_FEE)})` : "";
+        return `- ${label} (${g.collar}, ${g.sleeve}): [${sizeText}] = ${qty} ໂຕ (${formatMoney(subtotal)}${plusNote})`;
       });
-      return { totalQty, totalAmount, lines };
+      return { totalQty, totalPlusQty, totalAmount, lines };
     };
 
     const renderGroups = () => {
       groupsContainer.innerHTML = orderGroups.map((g, idx) => {
         const qty = groupQty(g);
-        const subtotal = qty * groupUnitPrice(g);
+        const plusQty = groupPlusQty(g);
+        const subtotal = groupSubtotal(g);
         return `
           <div class="size-group" data-gid="${g.id}">
             <div class="size-group-top">
@@ -583,7 +514,7 @@
             </div>
             <div class="size-table-wrap">
               <table class="size-table">
-                <thead><tr>${SIZES.map((s) => `<th>${s}</th>`).join("")}</tr></thead>
+                <thead><tr>${SIZES.map((s) => `<th>${s}${PLUS_SIZES.has(s) ? "<br><small>+20k</small>" : ""}</th>`).join("")}</tr></thead>
                 <tbody>
                   <tr>
                     ${SIZES.map((s) => `
@@ -600,7 +531,7 @@
               </table>
             </div>
             <div class="size-group-footer">
-              <span>ແຖວ ${idx + 1}: <strong>${qty} ໂຕ</strong> (ຕໍ່ໂຕ ${formatMoney(groupUnitPrice(g))})</span>
+              <span>ແຖວ ${idx + 1}: <strong>${qty} ໂຕ</strong> (ພື້ນຖານ ${formatMoney(groupBaseUnitPrice(g))}${plusQty ? `, 3XL↑ ${plusQty} ໂຕ +${formatMoney(plusQty * PLUS_SIZE_FEE)}` : ""})</span>
               <span>ຍອດແຖວ: <strong style="color:#fde68a;">${formatMoney(subtotal)}</strong></span>
             </div>
           </div>
@@ -638,7 +569,7 @@
       const customer = document.getElementById("customerInput").value.trim() || "-";
       const fabric = fabricSelect.value;
       const roster = document.getElementById("rosterInput").value.trim() || "-";
-      const { totalQty, totalAmount, lines } = getTotals();
+      const { totalQty, totalPlusQty, totalAmount, lines } = getTotals();
       const mode = document.getElementById("payModeSelect").value;
       const transferAmount = mode === "full" ? totalAmount : Math.round(totalAmount * PAYMENT_CONFIG.depositRate);
       const phone = document.getElementById("buyerPhoneInput").value.trim() || "-";
@@ -647,8 +578,9 @@
         `ຊະນິດຜ້າ: ${fabric}`,
         `ຊື່ທີມ/ລູກຄ້າ: ${customer}`,
         `ເບີຜູ້ສັ່ງ: ${phone}`,
-        `ລາຍລະອຽດໄຊສ໌ (S-7XL):`,
+        `ລາຍລະອຽດໄຊສ໌ (S-7XL • 3XL↑ +20,000 ₭):`,
         ...lines,
+        `ຄ່າໄຊສ໌ 3XL ຂຶ້ນໄປ: ${totalPlusQty} ໂຕ (${formatMoney(totalPlusQty * PLUS_SIZE_FEE)})`,
         `ລວມທັງໝົດ: ${totalQty} ໂຕ | ${formatMoney(totalAmount)}`,
         `ການຈ່າຍ: ${mode === "full" ? "ຊຳລະເຕັມ 100%" : "ມັດຈຳ 50%"} (${formatMoney(transferAmount)})`,
         `ບັນຊີຮັບ: ${PAYMENT_CONFIG.accountName}`,
@@ -737,9 +669,7 @@
       setTimeout(() => { btn.textContent = "ຄັດລອກລາຍລະອຽດ + ຍອດໂອນ"; }, 1500);
     };
 
-    const qrImgEl = document.getElementById("qrImage");
-    qrImgEl.onerror = () => { qrImgEl.src = FALLBACK_IMG; };
-    qrImgEl.src = PAYMENT_CONFIG.qrImg;
+    document.getElementById("qrImage").src = PAYMENT_CONFIG.qrImg;
 
     searchInput.addEventListener("input", renderProducts);
     renderFilters();
