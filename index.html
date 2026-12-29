@@ -167,25 +167,25 @@
     <div class="field">
       <label>ຊະນິດຜ້າ</label>
       <select id="fabricSelect">
-        <option value="Micro smooth" data-fee="0">Micro smooth</option>
-        <option value="QDV416 Square design" data-fee="0">QDV416 Square design</option>
+        <option value="ຜ້າໄມໂຄລຽບ" data-fee="0">ຜ້າໄມໂຄລຽບ</option>
+        <option value="QDV416 ລາຍສີ່ຫຼ່ຽມ" data-fee="0">QDV416 ລາຍສີ່ຫຼ່ຽມ</option>
         <option value="QAQ894" data-fee="0">QAQ894</option>
-        <option value="1396 Micro thick" data-fee="0">1396 Micro thick</option>
+        <option value="1396 ໄມໂຄໜາ" data-fee="0">1396 ໄມໂຄໜາ</option>
       </select>
     </div>
     <div class="field">
       <label>ຊົງຄໍເສື້ອ</label>
       <select id="collarSelect">
-        <option value="Normal collar (+0)" data-fee="0">Normal collar (+0)</option>
-        <option value="Polo collar (+10,000 K)" data-fee="10000">Polo collar (+10,000 K)</option>
-        <option value="Mandarin collar (+10,000 K)" data-fee="10000">Mandarin collar (+10,000 K)</option>
+        <option value="ຄໍທຳມະດາ (ບໍ່ເພີ່ມ)" data-fee="0">ຄໍທຳມະດາ (ບໍ່ເພີ່ມ)</option>
+        <option value="ຄໍໂປໂລ (+10,000 ₭)" data-fee="10000">ຄໍໂປໂລ (+10,000 ₭)</option>
+        <option value="ຄໍຈີນ (+10,000 ₭)" data-fee="10000">ຄໍຈີນ (+10,000 ₭)</option>
       </select>
     </div>
     <div class="field">
       <label>ຄວາມຍາວແຂນ</label>
       <select id="sleeveSelect">
-        <option value="Short sleeve (+0)" data-fee="0">Short sleeve (+0)</option>
-        <option value="Long sleeve (+20,000 K)" data-fee="20000">Long sleeve (+20,000 K)</option>
+        <option value="ແຂນສັ້ນ (ບໍ່ເພີ່ມ)" data-fee="0">ແຂນສັ້ນ (ບໍ່ເພີ່ມ)</option>
+        <option value="ແຂນຍາວ (+20,000 ₭)" data-fee="20000">ແຂນຍາວ (+20,000 ₭)</option>
       </select>
     </div>
     <div class="field">
@@ -219,27 +219,27 @@
 
   <script>
     try {
-      const SHOP_CONFIG = { currency: "K", locale: "en-US", whatsapp: "+856 20 54 722 229" };
-      const FALLBACK_IMG = "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80";
-      const CATEGORIES = ["All", "Standard", "Player", "Office", "Premium", "Tank"];
+      const SHOP_CONFIG = { currency: "₭", locale: "en-US", whatsapp: "+856 20 54 722 229" };
+      const FALLBACK_IMG = "./13b8897e-af08-430f-b4f0-8490d2e03897.jpg";
+      const CATEGORIES = ["ທັງໝົດ", "ທຳມະດາ", "Player", "Office", "Premium", "ໂລ່ງ"];
       const PRODUCTS = [
-        { id: 1, name: "GD0001 Standard Micro", category: "Standard", price: 118000, tags: ["GD0001", "10+2"], desc: "Standard micro fabric.", img: "./13b8897e-af08-430f-b4f0-8490d2e03897.jpg" },
-        { id: 2, name: "GD0002-08 Player (7 patterns)", category: "Player", price: 138000, tags: ["GD0002-0008", "10+2"], desc: "Micro thick, rain, star, square, honeycomb, grain.", img: "./a8429d33-d2f8-485b-943b-74cda8bc407f.jpg" },
-        { id: 3, name: "Player New (6 patterns)", category: "Player", price: 138000, tags: ["NEW", "10+1"], desc: "New Player patterns.", img: "./7ea0e3eb-4943-49b5-a30f-c73165935256.jpg" },
-        { id: 4, name: "GD0009-10 Office", category: "Office", price: 158000, tags: ["GD0009-0010", "10+1"], desc: "Heavy micro & glossy grid.", img: "./3c213527-c6b8-4fdb-bd89-7a5a81cafb52.jpg" },
-        { id: 5, name: "GD0011-14 Premium", category: "Premium", price: 158000, tags: ["GD0011-0014", "10+1"], desc: "Premium fabric patterns.", img: "./e30eab0b-7cff-4c32-8d3c-6cee9dd2df4f.jpg" },
-        { id: 6, name: "GD0015 Tank Pattern", category: "Tank", price: 95000, tags: ["GD0015"], desc: "Player tank with pattern.", img: "./256f43e5-dec9-4032-ad93-199f3d160ab6.jpg" },
-        { id: 7, name: "GD0016 Tank Basic", category: "Tank", price: 65000, tags: ["GD0016"], desc: "Player basic tank.", img: "./d4ac7745-727d-4cd3-b86a-529f575dc1c4.jpg" }
+        { id: 1, name: "GD0001 • ຜ້າໄມໂຄທຳມະດາ", category: "ທຳມະດາ", price: 118000, tags: ["GD0001", "10 ແຖມ 2"], desc: "ຜ້າໄມໂຄທຳມະດາ ລາຄາປະຢັດ.", img: "./13b8897e-af08-430f-b4f0-8490d2e03897.jpg" },
+        { id: 2, name: "GD0002–08 • Player (7 ລາຍຫຼັກ)", category: "Player", price: 138000, tags: ["GD0002–0008", "10 ແຖມ 2"], desc: "ໄມໂຄໜາ, ສາຍຝົນ, ດາວກະຈາຍ, ສີ່ຫຼ່ຽມ, ຮັງເຜິ້ງ, ເມັດເຂົ້າສານ.", img: "./a8429d33-d2f8-485b-943b-74cda8bc407f.jpg" },
+        { id: 3, name: "Player ລາຍໃໝ່ (6 ລາຍ)", category: "Player", price: 138000, tags: ["ໃໝ່", "10 ແຖມ 1"], desc: "ລາຍ Player ຊຸດໃໝ່.", img: "./7ea0e3eb-4943-49b5-a30f-c73165935256.jpg" },
+        { id: 4, name: "GD0009–10 • Office", category: "Office", price: 158000, tags: ["GD0009–0010", "10 ແຖມ 1"], desc: "ຜ້າໄມໂຄໜັກ ແລະ ຕາຕະລາງເງົາ.", img: "./3c213527-c6b8-4fdb-bd89-7a5a81cafb52.jpg" },
+        { id: 5, name: "GD0011–14 • Premium", category: "Premium", price: 158000, tags: ["GD0011–0014", "10 ແຖມ 1"], desc: "ລາຍ Premium ພິເສດ.", img: "./e30eab0b-7cff-4c32-8d3c-6cee9dd2df4f.jpg" },
+        { id: 6, name: "GD0015 • ໂລ່ງມີລາຍ", category: "ໂລ່ງ", price: 95000, tags: ["GD0015"], desc: "ໂລ່ງກິລາເກຣດ Player ແບບມີລາຍ.", img: "./256f43e5-dec9-4032-ad93-199f3d160ab6.jpg" },
+        { id: 7, name: "GD0016 • ໂລ່ງພື້ນຖານ", category: "ໂລ່ງ", price: 65000, tags: ["GD0016"], desc: "ໂລ່ງກິລາເກຣດ Player ລາຄາເລີ່ມຕົ້ນ.", img: "./d4ac7745-727d-4cd3-b86a-529f575dc1c4.jpg" }
       ];
       const SAMPLE_MEDIA = [
-        { title: "Polo & Mandarin Collar (+10,000)", note: "Collar styles", img: "./ceb86ec1-c009-4984-836c-d692db6e4556.jpg" },
-        { title: "Normal Collar (+0)", note: "Standard collar", img: "./629928fa-793d-41ed-8d1d-ddd775af4584.jpg" },
-        { title: "QDV416 Square design", note: "144 GM/YD", img: "./256f43e5-dec9-4032-ad93-199f3d160ab6.jpg" },
+        { title: "ຄໍໂປໂລ & ຄໍຈີນ (+10,000 ₭)", note: "ຕົວຢ່າງຊົງຄໍ", img: "./ceb86ec1-c009-4984-836c-d692db6e4556.jpg" },
+        { title: "ຄໍທຳມະດາ (ບໍ່ເພີ່ມ)", note: "ຕົວຢ່າງຊົງຄໍ", img: "./629928fa-793d-41ed-8d1d-ddd775af4584.jpg" },
+        { title: "QDV416 ລາຍສີ່ຫຼ່ຽມ", note: "144 GM/YD", img: "./256f43e5-dec9-4032-ad93-199f3d160ab6.jpg" },
         { title: "QAQ894", note: "148 GM/M2", img: "./a8429d33-d2f8-485b-943b-74cda8bc407f.jpg" },
-        { title: "1396 Micro thick", note: "165 GM/M2", img: "./d4ac7745-727d-4cd3-b86a-529f575dc1c4.jpg" }
+        { title: "1396 ໄມໂຄໜາ", note: "165 GM/M2", img: "./d4ac7745-727d-4cd3-b86a-529f575dc1c4.jpg" }
       ];
 
-      let activeCategory = "All";
+      let activeCategory = "ທັງໝົດ";
       let currentProduct = null;
       const formatMoney = (n) => `${SHOP_CONFIG.currency}${Number(n).toLocaleString(SHOP_CONFIG.locale)}`;
       const filterBar = document.getElementById("filterBar");
@@ -270,8 +270,8 @@
       };
       const renderProducts = () => {
         const q = searchInput.value.trim().toLowerCase();
-        const list = PRODUCTS.filter(p => (activeCategory === "All" || p.category === activeCategory) && (!q || `${p.name} ${p.desc} ${p.tags.join(" ")}`.toLowerCase().includes(q)));
-        countLabel.textContent = `${list.length}`;
+        const list = PRODUCTS.filter(p => (activeCategory === "ທັງໝົດ" || p.category === activeCategory) && (!q || `${p.name} ${p.desc} ${p.tags.join(" ")}`.toLowerCase().includes(q)));
+        countLabel.textContent = `${list.length} ລາຍການ`;
         productGrid.innerHTML = list.map(p => `
           <article class="card">
             <img src="${p.img}" alt="${p.name}" loading="lazy" data-title="${p.name}" />
@@ -280,8 +280,8 @@
               <h3 style="margin:0;font-size:17px;">${p.name}</h3>
               <p style="margin:0;color:var(--muted);font-size:13px;">${p.desc}</p>
               <div class="price-row">
-                <div><div style="font-size:11px;color:var(--muted);">From</div><div class="price">${formatMoney(p.price)}</div></div>
-                <button class="btn" onclick="openSpec(${p.id})">Select</button>
+                <div><div style="font-size:11px;color:var(--muted);">ເລີ່ມຕົ້ນ</div><div class="price">${formatMoney(p.price)}</div></div>
+                <button class="btn" onclick="openSpec(${p.id})">ເລືອກສະເປກ</button>
               </div>
             </div>
           </article>
@@ -303,14 +303,14 @@
         const qty = Math.max(1, Number(document.getElementById("qtyInput").value || 1));
         const unit = currentProduct.price + getFee("collarSelect") + getFee("sleeveSelect");
         return [
-          `Model: ${currentProduct.name}`,
-          `Fabric: ${document.getElementById("fabricSelect").value}`,
-          `Collar: ${document.getElementById("collarSelect").value}`,
-          `Sleeve: ${document.getElementById("sleeveSelect").value}`,
-          `Size: ${document.getElementById("sizeSelect").value}`,
-          `Qty: ${qty}`,
-          `Total: ${formatMoney(unit * qty)}`,
-          `Roster: ${document.getElementById("rosterInput").value.trim() || "-"}`,
+          `ແບບ: ${currentProduct.name}`,
+          `ຜ້າ: ${document.getElementById("fabricSelect").value}`,
+          `ຄໍ: ${document.getElementById("collarSelect").value}`,
+          `ແຂນ: ${document.getElementById("sleeveSelect").value}`,
+          `ໄຊສ໌: ${document.getElementById("sizeSelect").value}`,
+          `ຈຳນວນ: ${qty}`,
+          `ລວມ: ${formatMoney(unit * qty)}`,
+          `ລາຍຊື່: ${document.getElementById("rosterInput").value.trim() || "-"}`,
           `WhatsApp: ${SHOP_CONFIG.whatsapp}`
         ].join("\n");
       };
