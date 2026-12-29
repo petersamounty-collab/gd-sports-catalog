@@ -184,13 +184,18 @@
     dialog::backdrop { background: rgba(0,0,0,0.65); }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 13px; margin-bottom: 4px; color: var(--muted); }
-    .field select, .field input {
+    .field select, .field input, .field textarea {
       width: 100%;
       padding: 9px 10px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: #0f172a;
       color: var(--text);
+      font-family: inherit;
+    }
+    .field textarea {
+      resize: vertical;
+      min-height: 76px;
     }
     .modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
     .btn-ghost {
@@ -213,7 +218,7 @@
 </head>
 <body>
   <div class="topbar">
-    🔥 ຮັບຜະລິດບໍ່ມີຂັ້ນຕ່ຳ (1 ໂຕກໍເຮັດໄດ້) • ອອກແບບຟຣີເມື່ອສັ່ງຄົບ 10 ໂຕ • ຜະລິດດ່ວນ 5–7 ມື້ເຮັດການ
+    🔥 GD sports • ຄໍໂປໂລ/ຄໍຈີນ +10,000 ₭ • ແຂນຍາວ +20,000 ₭ • ໂປຣໂມຊັນແຖມຕາມເກຣດຜ້າ
   </div>
 
   <header>
@@ -221,19 +226,19 @@
       <div class="logo">GD</div>
       <div>
         <h1 style="margin:0;font-size:24px;">GD sports <span class="badge">ເປີດຮັບອໍເດີ</span></h1>
-        <div style="color:var(--muted);font-size:14px;">ຮັບອອກແບບ ແລະ ພິມລາຍເສື້ອກິລາຄົບວົງຈອນ (Sublimation / DTF)</div>
+        <div style="color:var(--muted);font-size:14px;">ລາຄາຜ້າ ແລະ ຊຸດກິລາ GD0001–GD0016 • ຄໍທຳມະດາບໍ່ເພີ່ມເງິນ</div>
       </div>
     </div>
   </header>
 
   <section class="controls">
-    <input id="searchInput" type="search" placeholder="ຄົ້ນຫາປະເພດເສື້ອ, ຊະນິດຜ້າ, ວຽກສະກຣີນ..." />
+    <input id="searchInput" type="search" placeholder="ຄົ້ນຫາລະຫັດ GD, ຊື່ລາຍ, ເກຣດຜ້າ (Player / Office / Premium), ໂລ່ງ..." />
     <div class="filters" id="filterBar"></div>
   </section>
 
   <main>
     <div class="section-head">
-      <h2 style="margin:0;font-size:18px;">ສິນຄ້າ ແລະ ບໍລິການທັງໝົດ</h2>
+      <h2 style="margin:0;font-size:18px;">ລາຍການສິນຄ້າ ແລະ ລາຄາ</h2>
       <span id="countLabel" style="color:var(--muted);font-size:13px;"></span>
     </div>
     <div class="grid" id="productGrid"></div>
@@ -241,43 +246,43 @@
 
   <footer>
     <div>
-      <strong style="color:var(--text);">ຂັ້ນຕ່ຳການສັ່ງຜະລິດ</strong><br />
-      ບໍ່ມີຂັ້ນຕ່ຳ 1 ໂຕກໍສັ່ງໄດ້ (ສັ່ງທີມ 10 ໂຕຂຶ້ນໄປ ຟຣີຄ່າອອກແບບ)
+      <strong style="color:var(--text);">ເງື່ອນໄຂແຖມ</strong><br />
+      GD0001–08: 10 ແຖມ 2 • Player ລາຍໃໝ່ / Office / Premium: 10 ແຖມ 1
     </div>
     <div>
-      <strong style="color:var(--text);">ໄລຍະເວລາຜະລິດ</strong><br />
-      ປະມານ 5–7 ມື້ເຮັດການ ຫຼັງຢືນຢັນແບບ ແລະ ໂອນເງິນ
+      <strong style="color:var(--text);">ຄ່າປັບແຕ່ງເພີ່ມ</strong><br />
+      ຄໍທຳມະດາບໍ່ເພີ່ມເງິນ • ຄໍໂປໂລ/ຄໍຈີນ +10,000 ₭ • ແຂນຍາວ +20,000 ₭
     </div>
     <div>
       <strong style="color:var(--text);">ຊ່ອງທາງຕິດຕໍ່</strong><br />
-      Facebook: GD sports / WhatsApp: +856 20 xxxx xxxx / ໂທ: 020 xxxx xxxx
+      WhatsApp: +856 20 54 722 229 (GD sports)
     </div>
   </footer>
 
   <dialog id="specDialog">
     <h3 id="dialogTitle" style="margin-top:0;">ເລືອກສະເປກເສື້ອ</h3>
     <div class="field">
-      <label>ຊະນິດຜ້າ</label>
+      <label>ຊະນິດຜ້າ (ອ້າງອີງຕົວຢ່າງຮ້ານ)</label>
       <select id="fabricSelect">
-        <option value="Micro Polyester (ນ້ຳໜັກເບົາ ລະບາຍອາກາດດີ)">Micro Polyester (ນ້ຳໜັກເບົາ ລະບາຍອາກາດດີ)</option>
-        <option value="Dry-Tech Pro (ແຫ້ງໄວ ຍືດຢຸ່ນ)">Dry-Tech Pro (ແຫ້ງໄວ ຍືດຢຸ່ນ)</option>
-        <option value="Jacquard Sport (ລາຍທໍພິເສດ)">Jacquard Sport (ລາຍທໍພິເສດ)</option>
+        <option value="ໄມໂຄລຽບທຳມະດາ (1380 ໄມໂຄໜາ)" data-fee="0">ໄມໂຄລຽບທຳມະດາ (1380 ໄມໂຄໜາ)</option>
+        <option value="QDV416 Square design (ຕາຕະລາງ)" data-fee="0">QDV416 Square design (ຕາຕະລາງ)</option>
+        <option value="QAQ894 ດາວກະຈາຍໃນໂຄຣ" data-fee="0">QAQ894 ດາວກະຈາຍໃນໂຄຣ</option>
+        <option value="1396 ໄມໂຄໜາ" data-fee="0">1396 ໄມໂຄໜາ</option>
       </select>
     </div>
     <div class="field">
       <label>ຊົງຄໍເສື້ອ</label>
       <select id="collarSelect">
-        <option value="ຄໍກົມ (Crew Neck)">ຄໍກົມ (Crew Neck)</option>
-        <option value="ຄໍວີ (V-Neck)">ຄໍວີ (V-Neck)</option>
-        <option value="ຄໍປົກ (Polo Collar)">ຄໍປົກ (Polo Collar)</option>
+        <option value="ຄໍທຳມະດາ (ບໍ່ເພີ່ມເງິນ)" data-fee="0">ຄໍທຳມະດາ (ບໍ່ເພີ່ມເງິນ)</option>
+        <option value="ຄໍໂປໂລ (+10,000 ₭)" data-fee="10000">ຄໍໂປໂລ (+10,000 ₭)</option>
+        <option value="ຄໍຈີນ (+10,000 ₭)" data-fee="10000">ຄໍຈີນ (+10,000 ₭)</option>
       </select>
     </div>
     <div class="field">
       <label>ຄວາມຍາວແຂນ</label>
       <select id="sleeveSelect">
-        <option value="ແຂນສັ້ນ">ແຂນສັ້ນ</option>
-        <option value="ແຂນຍາວ">ແຂນຍາວ</option>
-        <option value="ແຂນກຸດ">ແຂນກຸດ</option>
+        <option value="ແຂນສັ້ນ (ບໍ່ເພີ່ມເງິນ)" data-fee="0">ແຂນສັ້ນ (ບໍ່ເພີ່ມເງິນ)</option>
+        <option value="ແຂນຍາວ (+20,000 ₭)" data-fee="20000">ແຂນຍາວ (+20,000 ₭)</option>
       </select>
     </div>
     <div class="field">
@@ -290,6 +295,10 @@
       <label>ຈຳນວນ (ໂຕ)</label>
       <input id="qtyInput" type="number" min="1" value="1" />
     </div>
+    <div class="field">
+      <label>ໝາຍເຫດ / ລາຍຊື່-ເບີ (ຖ້າມີ)</label>
+      <textarea id="rosterInput" placeholder="ວາງລາຍຊື່ເປັນແຖວລະຄົນ ເຊັ່ນ: SOMCHAI 10 L&#10;ຫຼື ຂຽນວ່າ: ມີຊື່-ເບີ 12 ຄົນ ດຽວສົ່ງໄຟລ໌ໃນແຊັດ"></textarea>
+    </div>
     <pre id="summaryBox"></pre>
     <div class="modal-actions">
       <button class="btn-ghost" id="closeDialogBtn" type="button">ປິດ</button>
@@ -300,57 +309,75 @@
   <script>
     const SHOP_CONFIG = {
       currency: "₭",
-      locale: "en-US"
+      locale: "en-US",
+      whatsapp: "+856 20 54 722 229"
     };
 
-    const CATEGORIES = ["ທັງໝົດ", "ເສື້ອບານ", "ເສື້ອແບດມິນຕັນ/ກິລາ", "ເສື້ອໂປໂລ/ທີມງານ", "ເສື້ອແລ່ນ"];
+    const CATEGORIES = ["ທັງໝົດ", "ເກຣດທຳມະດາ", "ເກຣດ Player", "ເກຣດ Office", "ເກຣດ Premium", "ໂລ່ງກິລາ"];
 
-    // ປ່ຽນຕົວເລກລາຄາ (LAK) ໃຫ້ກົງກັບລາຄາຈິງຂອງຮ້ານກ່ອນສົ່ງລູກຄ້າ
     const PRODUCTS = [
       {
         id: 1,
-        name: "ເສື້ອບານພິມລາຍທັງໂຕ (Sublimation)",
-        category: "ເສື້ອບານ",
-        price: 110000,
-        tags: ["ຍອດນິຍົມ", "Sublimation", "ອອກແບບຟຣີ 10 ໂຕ+"],
-        desc: "ສີສົດຄົມຊັດ ບໍ່ຫຼຸດລອກ ຊັກຫຼາຍເທື່ອກໍບໍ່ຈືດ ເລືອກຜ້າ ຄໍ ແລະ ແຂນໄດ້ຄົບ.",
+        name: "GD0001 • ເສື້ອກິລາຜ້າໄມໂຄທຳມະດາ",
+        category: "ເກຣດທຳມະດາ",
+        price: 118000,
+        tags: ["GD0001", "10 ແຖມ 2"],
+        desc: "ຜ້າໄມໂຄທຳມະດາ ລາຄາປະຢັດ ເໝາະສຳລັບທີມທົ່ວໄປ.",
         img: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80"
       },
       {
         id: 2,
-        name: "ເສື້ອຟຸດຊໍຕັດຕໍ່ຊົງສະປອດ",
-        category: "ເສື້ອບານ",
-        price: 125000,
-        tags: ["ລຸ້ນໂປຣ", "ເກຣດແຂ່ງຂັນ", "ແຫ້ງໄວ 2 ເທົ່າ"],
-        desc: "ຊົງສະປອດເຂົ້າຮູບງາມ ເຄື່ອນໄຫວຄ່ອງຕົວ ປັບແຕ່ງຜ້າ ແລະ ຄໍເສື້ອໄດ້.",
+        name: "GD0002–08 • ເສື້ອກິລາເກຣດ Player (7 ລາຍຫຼັກ)",
+        category: "ເກຣດ Player",
+        price: 138000,
+        tags: ["GD0002–0008", "10 ແຖມ 2"],
+        desc: "ໄມໂຄໜາ, ລາຍສາຍຝົນ, ລາຍດາວກະຈາຍ, ລາຍສີ່ລ່ຽມ, ລາຍຮັງເຜິ້ງ, ລາຍເມັດເຂົ້າສານ, ລາຍເມັດສາລີ.",
         img: "https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=900&q=80"
       },
       {
         id: 3,
-        name: "ເສື້ອແບດມິນຕັນ / ວານເລ່ຍບານ ພິມລາຍ",
-        category: "ເສື້ອແບດມິນຕັນ/ກິລາ",
-        price: 115000,
-        tags: ["ຂາຍດີ", "ນ້ຳໜັກເບົາ", "ຊາຍ-ຍິງ"],
-        desc: "ຢືດຢຸ່ນຮອງຮັບທຸກຈັງຫວະຕົບ ແລະ ກະໂດດ ເລືອກແຂນກຸດ ຫຼື ແຂນສັ້ນໄດ້.",
+        name: "Player ລາຍໃໝ່ (6 ລາຍ)",
+        category: "ເກຣດ Player",
+        price: 138000,
+        tags: ["ໃໝ່", "10 ແຖມ 1"],
+        desc: "ລາຍຮິກບ໋ອກເງົາ, ລາຍລິ້ວ3ເສັ້ນ, ລາຍລິ້ວເງົາ, ລາຍໜານອກ, ລາຍລິ້ວຕຶງ, ລາຍຕື້ນເງົາA82.",
         img: "https://images.unsplash.com/photo-1626224583764-f8789066d21d?auto=format&fit=crop&w=900&q=80"
       },
       {
         id: 4,
-        name: "ເສື້ອໂປໂລ / ເສື້ອທີມງານ ພິມລາຍ",
-        category: "ເສື້ອໂປໂລ/ທີມງານ",
-        price: 130000,
-        tags: ["ຍອດຮິດທີມງານ", "ຊົງສຸພາບ", "ອົງກອນ/ສະໂມສອນ"],
-        desc: "ເໝາະສຳລັບເສື້ອສະຕາຟ ເສື້ອອົງກອນ ເສື້ອທີມເດີນທາງ ເບິ່ງດີທັນສະໄໝ.",
+        name: "GD0009–10 • ເສື້ອກິລາເກຣດ Office",
+        category: "ເກຣດ Office",
+        price: 158000,
+        tags: ["GD0009–0010", "10 ແຖມ 1"],
+        desc: "ຜ້າໄມໂຄໜັກ ແລະ ຜ້າສີ່ຫຼ່ຽມເງົາ ເໝາະສຳລັບອົງກອນ ແລະ ທີມງານ.",
         img: "https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=900&q=80"
       },
       {
         id: 5,
-        name: "ເສື້ອແລ່ນ / ອອກກຳລັງກາຍ Light Weight",
-        category: "ເສື້ອແລ່ນ",
-        price: 95000,
-        tags: ["ເບົາພິເສດ", "ບໍ່ອົມເຫື່ອ"],
-        desc: "ຜ້າບາງເບົາ ລະບາຍເຫື່ອໄວ ເໝາະສຳລັບງານແລ່ນມາລາທອນ ແລະ ຟິດເນສ.",
+        name: "GD0011–14 • ເສື້ອກິລາເກຣດ Premium",
+        category: "ເກຣດ Premium",
+        price: 158000,
+        tags: ["GD0011–0014", "10 ແຖມ 1"],
+        desc: "ລາຍ ທິຄ໋ອບ, ລາຍ ລິ້ວ, ລາຍ ແຟມຊີ, ລາຍ ແຈັກກາກA71 (ໃໝ່).",
         img: "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: 6,
+        name: "GD0015 • ໂລ່ງກິລາ ເກຣດ Player ມີລາຍ",
+        category: "ໂລ່ງກິລາ",
+        price: 95000,
+        tags: ["GD0015", "ໂລ່ງມີລາຍ"],
+        desc: "ເສື້ອກ້າມ/ໂລ່ງກິລາເກຣດ Player ແບບມີລາຍ.",
+        img: "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: 7,
+        name: "GD0016 • ໂລ່ງກິລາ ເກຣດ Player",
+        category: "ໂລ່ງກິລາ",
+        price: 65000,
+        tags: ["GD0016", "ໂລ່ງພື້ນຖານ"],
+        desc: "ເສື້ອກ້າມ/ໂລ່ງກິລາເກຣດ Player ລາຄາເລີ່ມຕົ້ນ.",
+        img: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80"
       }
     ];
 
@@ -406,10 +433,18 @@
       `).join("");
     }
 
+    function getSelectedFee(selectId) {
+      const el = document.getElementById(selectId);
+      const opt = el.options[el.selectedIndex];
+      return Number(opt?.dataset?.fee || 0);
+    }
+
     function buildSummary() {
       if (!currentProduct) return "";
       const qty = Math.max(1, Number(document.getElementById("qtyInput").value || 1));
-      const total = currentProduct.price * qty;
+      const unitPrice = currentProduct.price + getSelectedFee("collarSelect") + getSelectedFee("sleeveSelect");
+      const total = unitPrice * qty;
+      const roster = document.getElementById("rosterInput").value.trim() || "ບໍ່ມີ / ສົ່ງໃນແຊັດ";
       return [
         "ສັ່ງເຮັດເສື້ອ GD sports",
         `ແບບ: ${currentProduct.name}`,
@@ -418,7 +453,11 @@
         `ແຂນ: ${document.getElementById("sleeveSelect").value}`,
         `ໄຊສ໌: ${document.getElementById("sizeSelect").value}`,
         `ຈຳນວນ: ${qty} ໂຕ`,
-        `ລາຄາປະເມີນ: ${formatMoney(total)}`
+        `ລາຄາຕໍ່ໂຕ: ${formatMoney(unitPrice)}`,
+        `ລາຄາປະເມີນ: ${formatMoney(total)}`,
+        `ລາຍຊື່-ເບີ: ${roster}`,
+        "ຢືນຢັນແບບ: ລໍຖ້າກວດແບບຮ່າງທາງແຊັດກ່ອນຜະລິດ",
+        `ຕິດຕໍ່: WhatsApp ${SHOP_CONFIG.whatsapp}`
       ].join("\n");
     }
 
@@ -427,11 +466,12 @@
       if (!currentProduct) return;
       document.getElementById("dialogTitle").textContent = currentProduct.name;
       document.getElementById("qtyInput").value = 1;
+      document.getElementById("rosterInput").value = "";
       document.getElementById("summaryBox").textContent = buildSummary();
       dialog.showModal();
     };
 
-    ["fabricSelect", "collarSelect", "sleeveSelect", "sizeSelect", "qtyInput"].forEach(id => {
+    ["fabricSelect", "collarSelect", "sleeveSelect", "sizeSelect", "qtyInput", "rosterInput"].forEach(id => {
       document.getElementById(id).addEventListener("input", () => {
         document.getElementById("summaryBox").textContent = buildSummary();
       });
