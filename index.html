@@ -91,9 +91,9 @@
       background: var(--accent);
       border-color: var(--accent);
     }
-    main {
+    main, .samples-section {
       max-width: 1120px;
-      margin: 18px auto 36px;
+      margin: 18px auto 32px;
       padding: 0 16px;
     }
     .section-head {
@@ -101,11 +101,18 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 16px;
+    }
+    .sample-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
     }
     .card {
       background: var(--card);
@@ -120,6 +127,7 @@
       height: 185px;
       object-fit: cover;
       background: #0b1220;
+      cursor: zoom-in;
     }
     .card-body {
       padding: 14px;
@@ -174,14 +182,14 @@
       font-size: 14px;
     }
     dialog {
-      width: min(520px, 94vw);
+      width: min(560px, 94vw);
       border: 1px solid var(--border);
       border-radius: 14px;
       background: var(--card);
       color: var(--text);
       padding: 18px;
     }
-    dialog::backdrop { background: rgba(0,0,0,0.65); }
+    dialog::backdrop { background: rgba(0,0,0,0.72); }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 13px; margin-bottom: 4px; color: var(--muted); }
     .field select, .field input, .field textarea {
@@ -214,6 +222,13 @@
       font-size: 13px;
       border: 1px solid var(--border);
     }
+    #previewImg {
+      width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #0b1220;
+    }
   </style>
 </head>
 <body>
@@ -244,6 +259,14 @@
     <div class="grid" id="productGrid"></div>
   </main>
 
+  <section class="samples-section">
+    <div class="section-head">
+      <h2 style="margin:0;font-size:18px;">ຕົວຢ່າງຊົງຄໍ ແລະ ເນື້ອຜ້າ (ກົດຂະຫຍາຍໄດ້)</h2>
+      <span style="color:var(--muted);font-size:13px;">ຄໍໂປໂລ/ຄໍຈີນ • ຄໍທຳມະດາ • QDV416 • QAQ894 • 1396</span>
+    </div>
+    <div class="sample-grid" id="sampleGrid"></div>
+  </section>
+
   <footer>
     <div>
       <strong style="color:var(--text);">ເງື່ອນໄຂແຖມ</strong><br />
@@ -264,10 +287,11 @@
     <div class="field">
       <label>ຊະນິດຜ້າ (ອ້າງອີງຕົວຢ່າງຮ້ານ)</label>
       <select id="fabricSelect">
-        <option value="ໄມໂຄລຽບທຳມະດາ (1380 ໄມໂຄໜາ)" data-fee="0">ໄມໂຄລຽບທຳມະດາ (1380 ໄມໂຄໜາ)</option>
-        <option value="QDV416 Square design (ຕາຕະລາງ)" data-fee="0">QDV416 Square design (ຕາຕະລາງ)</option>
-        <option value="QAQ894 ດາວກະຈາຍໃນໂຄຣ" data-fee="0">QAQ894 ດາວກະຈາຍໃນໂຄຣ</option>
-        <option value="1396 ໄມໂຄໜາ" data-fee="0">1396 ໄມໂຄໜາ</option>
+        <option value="ຜ້າໄມໂຄລຽບ (ຕົວຢ່າງ)" data-fee="0">ຜ້າໄມໂຄລຽບ (ຕົວຢ່າງ)</option>
+        <option value="QDV416 Square design (144 GM/YD)" data-fee="0">QDV416 Square design (144 GM/YD)</option>
+        <option value="QAQ894 ດາວກະຈາຍໃນໂຄຣ (148 GM/M2)" data-fee="0">QAQ894 ດາວກະຈາຍໃນໂຄຣ (148 GM/M2)</option>
+        <option value="1396 ໄມໂຄໜາ (165 GM/M2)" data-fee="0">1396 ໄມໂຄໜາ (165 GM/M2)</option>
+        <option value="ລາຍທາງ 3 ເສັ້ນ / ລາຍຕາຕະລາງ" data-fee="0">ລາຍທາງ 3 ເສັ້ນ / ລາຍຕາຕະລາງ</option>
       </select>
     </div>
     <div class="field">
@@ -300,196 +324,4 @@
       <textarea id="rosterInput" placeholder="ວາງລາຍຊື່ເປັນແຖວລະຄົນ ເຊັ່ນ: SOMCHAI 10 L&#10;ຫຼື ຂຽນວ່າ: ມີຊື່-ເບີ 12 ຄົນ ດຽວສົ່ງໄຟລ໌ໃນແຊັດ"></textarea>
     </div>
     <pre id="summaryBox"></pre>
-    <div class="modal-actions">
-      <button class="btn-ghost" id="closeDialogBtn" type="button">ປິດ</button>
-      <button class="btn" id="copyOrderBtn" type="button">ຄັດລອກຂໍ້ຄວາມສັ່ງຊື້</button>
-    </div>
-  </dialog>
-
-  <script>
-    const SHOP_CONFIG = {
-      currency: "₭",
-      locale: "en-US",
-      whatsapp: "+856 20 54 722 229"
-    };
-
-    const CATEGORIES = ["ທັງໝົດ", "ເກຣດທຳມະດາ", "ເກຣດ Player", "ເກຣດ Office", "ເກຣດ Premium", "ໂລ່ງກິລາ"];
-
-    const PRODUCTS = [
-      {
-        id: 1,
-        name: "GD0001 • ເສື້ອກິລາຜ້າໄມໂຄທຳມະດາ",
-        category: "ເກຣດທຳມະດາ",
-        price: 118000,
-        tags: ["GD0001", "10 ແຖມ 2"],
-        desc: "ຜ້າໄມໂຄທຳມະດາ ລາຄາປະຢັດ ເໝາະສຳລັບທີມທົ່ວໄປ.",
-        img: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        id: 2,
-        name: "GD0002–08 • ເສື້ອກິລາເກຣດ Player (7 ລາຍຫຼັກ)",
-        category: "ເກຣດ Player",
-        price: 138000,
-        tags: ["GD0002–0008", "10 ແຖມ 2"],
-        desc: "ໄມໂຄໜາ, ລາຍສາຍຝົນ, ລາຍດາວກະຈາຍ, ລາຍສີ່ລ່ຽມ, ລາຍຮັງເຜິ້ງ, ລາຍເມັດເຂົ້າສານ, ລາຍເມັດສາລີ.",
-        img: "https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        id: 3,
-        name: "Player ລາຍໃໝ່ (6 ລາຍ)",
-        category: "ເກຣດ Player",
-        price: 138000,
-        tags: ["ໃໝ່", "10 ແຖມ 1"],
-        desc: "ລາຍຮິກບ໋ອກເງົາ, ລາຍລິ້ວ3ເສັ້ນ, ລາຍລິ້ວເງົາ, ລາຍໜານອກ, ລາຍລິ້ວຕຶງ, ລາຍຕື້ນເງົາA82.",
-        img: "https://images.unsplash.com/photo-1626224583764-f8789066d21d?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        id: 4,
-        name: "GD0009–10 • ເສື້ອກິລາເກຣດ Office",
-        category: "ເກຣດ Office",
-        price: 158000,
-        tags: ["GD0009–0010", "10 ແຖມ 1"],
-        desc: "ຜ້າໄມໂຄໜັກ ແລະ ຜ້າສີ່ຫຼ່ຽມເງົາ ເໝາະສຳລັບອົງກອນ ແລະ ທີມງານ.",
-        img: "https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        id: 5,
-        name: "GD0011–14 • ເສື້ອກິລາເກຣດ Premium",
-        category: "ເກຣດ Premium",
-        price: 158000,
-        tags: ["GD0011–0014", "10 ແຖມ 1"],
-        desc: "ລາຍ ທິຄ໋ອບ, ລາຍ ລິ້ວ, ລາຍ ແຟມຊີ, ລາຍ ແຈັກກາກA71 (ໃໝ່).",
-        img: "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        id: 6,
-        name: "GD0015 • ໂລ່ງກິລາ ເກຣດ Player ມີລາຍ",
-        category: "ໂລ່ງກິລາ",
-        price: 95000,
-        tags: ["GD0015", "ໂລ່ງມີລາຍ"],
-        desc: "ເສື້ອກ້າມ/ໂລ່ງກິລາເກຣດ Player ແບບມີລາຍ.",
-        img: "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        id: 7,
-        name: "GD0016 • ໂລ່ງກິລາ ເກຣດ Player",
-        category: "ໂລ່ງກິລາ",
-        price: 65000,
-        tags: ["GD0016", "ໂລ່ງພື້ນຖານ"],
-        desc: "ເສື້ອກ້າມ/ໂລ່ງກິລາເກຣດ Player ລາຄາເລີ່ມຕົ້ນ.",
-        img: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80"
-      }
-    ];
-
-    let activeCategory = "ທັງໝົດ";
-    let currentProduct = null;
-
-    const formatMoney = (num) =>
-      `${SHOP_CONFIG.currency}${Number(num).toLocaleString(SHOP_CONFIG.locale)}`;
-
-    const filterBar = document.getElementById("filterBar");
-    const searchInput = document.getElementById("searchInput");
-    const productGrid = document.getElementById("productGrid");
-    const countLabel = document.getElementById("countLabel");
-    const dialog = document.getElementById("specDialog");
-
-    function renderFilters() {
-      filterBar.innerHTML = CATEGORIES.map(cat => `
-        <button class="filter-btn ${cat === activeCategory ? "active" : ""}" data-cat="${cat}">${cat}</button>
-      `).join("");
-      filterBar.querySelectorAll("button").forEach(btn => {
-        btn.onclick = () => {
-          activeCategory = btn.dataset.cat;
-          renderFilters();
-          renderProducts();
-        };
-      });
-    }
-
-    function renderProducts() {
-      const q = searchInput.value.trim().toLowerCase();
-      const list = PRODUCTS.filter(p => {
-        const matchCat = activeCategory === "ທັງໝົດ" || p.category === activeCategory;
-        const hay = `${p.name} ${p.desc} ${p.category} ${p.tags.join(" ")}`.toLowerCase();
-        return matchCat && (!q || hay.includes(q));
-      });
-      countLabel.textContent = `${list.length} ລາຍການ`;
-      productGrid.innerHTML = list.map(p => `
-        <article class="card">
-          <img src="${p.img}" alt="${p.name}" loading="lazy" />
-          <div class="card-body">
-            <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
-            <h3 style="margin:0;font-size:17px;">${p.name}</h3>
-            <p style="margin:0;color:var(--muted);font-size:13px;">${p.desc}</p>
-            <div class="price-row">
-              <div>
-                <div style="font-size:11px;color:var(--muted);">ເລີ່ມຕົ້ນ</div>
-                <div class="price">${formatMoney(p.price)}</div>
-              </div>
-              <button class="btn" onclick="openSpec(${p.id})">ເລືອກສະເປກ</button>
-            </div>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    function getSelectedFee(selectId) {
-      const el = document.getElementById(selectId);
-      const opt = el.options[el.selectedIndex];
-      return Number(opt?.dataset?.fee || 0);
-    }
-
-    function buildSummary() {
-      if (!currentProduct) return "";
-      const qty = Math.max(1, Number(document.getElementById("qtyInput").value || 1));
-      const unitPrice = currentProduct.price + getSelectedFee("collarSelect") + getSelectedFee("sleeveSelect");
-      const total = unitPrice * qty;
-      const roster = document.getElementById("rosterInput").value.trim() || "ບໍ່ມີ / ສົ່ງໃນແຊັດ";
-      return [
-        "ສັ່ງເຮັດເສື້ອ GD sports",
-        `ແບບ: ${currentProduct.name}`,
-        `ຜ້າ: ${document.getElementById("fabricSelect").value}`,
-        `ຄໍ: ${document.getElementById("collarSelect").value}`,
-        `ແຂນ: ${document.getElementById("sleeveSelect").value}`,
-        `ໄຊສ໌: ${document.getElementById("sizeSelect").value}`,
-        `ຈຳນວນ: ${qty} ໂຕ`,
-        `ລາຄາຕໍ່ໂຕ: ${formatMoney(unitPrice)}`,
-        `ລາຄາປະເມີນ: ${formatMoney(total)}`,
-        `ລາຍຊື່-ເບີ: ${roster}`,
-        "ຢືນຢັນແບບ: ລໍຖ້າກວດແບບຮ່າງທາງແຊັດກ່ອນຜະລິດ",
-        `ຕິດຕໍ່: WhatsApp ${SHOP_CONFIG.whatsapp}`
-      ].join("\n");
-    }
-
-    window.openSpec = (id) => {
-      currentProduct = PRODUCTS.find(p => p.id === id);
-      if (!currentProduct) return;
-      document.getElementById("dialogTitle").textContent = currentProduct.name;
-      document.getElementById("qtyInput").value = 1;
-      document.getElementById("rosterInput").value = "";
-      document.getElementById("summaryBox").textContent = buildSummary();
-      dialog.showModal();
-    };
-
-    ["fabricSelect", "collarSelect", "sleeveSelect", "sizeSelect", "qtyInput", "rosterInput"].forEach(id => {
-      document.getElementById(id).addEventListener("input", () => {
-        document.getElementById("summaryBox").textContent = buildSummary();
-      });
-    });
-
-    document.getElementById("closeDialogBtn").onclick = () => dialog.close();
-    document.getElementById("copyOrderBtn").onclick = async () => {
-      const text = buildSummary();
-      await navigator.clipboard.writeText(text);
-      document.getElementById("copyOrderBtn").textContent = "ຄັດລອກແລ້ວ ✓";
-      setTimeout(() => {
-        document.getElementById("copyOrderBtn").textContent = "ຄັດລອກຂໍ້ຄວາມສັ່ງຊື້";
-      }, 1500);
-    };
-
-    searchInput.addEventListener("input", renderProducts);
-    renderFilters();
-    renderProducts();
-  </script>
-</body>
-</html>
+    <div
