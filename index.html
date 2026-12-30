@@ -5,119 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>GD sports | ລາຍການຮັບອອກແບບ ແລະ ພິມລາຍເສື້ອກິລາ</title>
   <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-2: #0b1220;
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --accent: #ef4444;
-      --accent-2: #38bdf8;
-      --ok: #22c55e;
-      --border: rgba(255,255,255,0.12);
-    }
+    :root { --bg: #0f172a; --card: #1e293b; --card-2: #0b1220; --text: #f8fafc; --muted: #cbd5e1; --accent: #ef4444; --accent-2: #38bdf8; --ok: #22c55e; --border: rgba(255,255,255,0.12); }
     * { box-sizing: border-box; }
     html, body { max-width: 100%; overflow-x: hidden; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Noto Sans Lao", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-      -webkit-tap-highlight-color: transparent;
-    }
+    body { margin: 0; font-family: system-ui, -apple-system, "Noto Sans Lao", sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; -webkit-tap-highlight-color: transparent; }
     a { color: var(--accent-2); }
-    .topbar {
-      background: #111827; color: #fde68a; text-align: center;
-      padding: 7px 10px; font-size: 12px; border-bottom: 1px solid var(--border);
-      white-space: nowrap; overflow-x: auto;
-    }
+    .topbar { background: #111827; color: #fde68a; text-align: center; padding: 7px 10px; font-size: 12px; border-bottom: 1px solid var(--border); white-space: nowrap; overflow-x: auto; }
     .container { max-width: 1200px; margin: 0 auto; padding: 0 12px; }
     header { padding: 12px 0 6px; }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .logo {
-      width: 38px; height: 38px; border-radius: 10px;
-      background: var(--accent); display: grid; place-items: center;
-      font-weight: 800; font-size: 15px; flex: 0 0 auto;
-    }
-    .badge {
-      background: rgba(56,189,248,0.18); color: var(--accent-2);
-      padding: 2px 8px; border-radius: 999px; font-size: 11px; vertical-align: middle;
-    }
+    .logo { width: 38px; height: 38px; border-radius: 10px; background: var(--accent); display: grid; place-items: center; font-weight: 800; font-size: 15px; flex: 0 0 auto; }
+    .badge { background: rgba(56,189,248,0.18); color: var(--accent-2); padding: 2px 8px; border-radius: 999px; font-size: 11px; vertical-align: middle; }
     .sub { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
-
     .controls { display: grid; gap: 8px; margin: 10px 0 12px; }
-    input[type="search"] {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 14px;
-    }
+    input[type="search"] { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 14px; }
     .filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
     .filters::-webkit-scrollbar { display: none; }
-    .filter-btn {
-      flex: 0 0 auto; border: 1px solid var(--border); background: var(--card);
-      color: var(--text); padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 12.5px;
-    }
+    .filter-btn { flex: 0 0 auto; border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 12.5px; }
     .filter-btn.active { background: var(--accent); border-color: var(--accent); font-weight: 700; }
-
     .workspace { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(270px, 1fr); gap: 16px; align-items: start; }
     .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
     .section-head h2 { margin: 0; font-size: 16px; }
-
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      overflow: hidden; display: flex; flex-direction: column; min-width: 0;
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
     .card-body { padding: 11px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .card h3 { margin: 0; font-size: 14.5px; }
     .tags { display: flex; gap: 4px; flex-wrap: wrap; font-size: 10.5px; }
     .tag { background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 6px; color: var(--muted); }
-    .price-row {
-      margin-top: auto; display: flex; justify-content: space-between; align-items: center;
-      gap: 6px; padding-top: 8px; border-top: 1px solid var(--border);
-    }
+    .price-row { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 6px; padding-top: 8px; border-top: 1px solid var(--border); }
     .price { font-size: 15px; font-weight: 800; color: #fde68a; }
-
-    .samples-aside {
-      background: rgba(30,41,59,0.55); border: 1px solid var(--border);
-      border-radius: 12px; padding: 11px; position: sticky; top: 10px;
-    }
+    .samples-aside { background: rgba(30,41,59,0.55); border: 1px solid var(--border); border-radius: 12px; padding: 11px; position: sticky; top: 10px; }
     .sample-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     .samples-aside .card img { width: 100%; height: 125px; object-fit: cover; background: var(--card-2); cursor: zoom-in; }
-
-    .btn {
-      background: var(--accent-2); color: #0f172a; border: none;
-      padding: 7px 10px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 12.5px; white-space: nowrap;
-    }
-    .btn-ok {
-      background: var(--ok); color: #052e16; border: none;
-      padding: 11px 14px; border-radius: 10px; font-weight: 800; cursor: pointer; width: 100%; font-size: 14px;
-    }
+    .btn { background: var(--accent-2); color: #0f172a; border: none; padding: 7px 10px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 12.5px; white-space: nowrap; }
+    .btn-ok { background: var(--ok); color: #052e16; border: none; padding: 11px 14px; border-radius: 10px; font-weight: 800; cursor: pointer; width: 100%; font-size: 14px; }
     .btn-ok:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-ghost {
-      background: transparent; color: var(--text); border: 1px solid var(--border);
-      padding: 8px 11px; border-radius: 8px; cursor: pointer; font-size: 13px;
-    }
-    .btn-sm {
-      background: rgba(56,189,248,0.18); color: var(--accent-2);
-      border: 1px solid rgba(56,189,248,0.35); padding: 6px 9px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 700;
-    }
-    .btn-danger {
-      background: rgba(239,68,68,0.18); color: #fca5a5;
-      border: 1px solid rgba(239,68,68,0.4); padding: 6px 8px; border-radius: 8px; cursor: pointer; font-size: 12px;
-    }
-
-    .repeat-banner {
-      display: none; align-items: center; justify-content: space-between; gap: 8px;
-      background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35);
-      border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; font-size: 12.5px; flex-wrap: wrap;
-    }
-
-    footer {
-      margin: 22px 0 32px; padding-top: 14px; border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; color: var(--muted); font-size: 12.5px;
-    }
-
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); padding: 8px 11px; border-radius: 8px; cursor: pointer; font-size: 13px; }
+    .btn-sm { background: rgba(56,189,248,0.18); color: var(--accent-2); border: 1px solid rgba(56,189,248,0.35); padding: 6px 9px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 700; }
+    .btn-danger { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); padding: 6px 8px; border-radius: 8px; cursor: pointer; font-size: 12px; }
+    .repeat-banner { display: none; align-items: center; justify-content: space-between; gap: 8px; background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35); border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; font-size: 12.5px; flex-wrap: wrap; }
+    footer { margin: 22px 0 32px; padding-top: 14px; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; color: var(--muted); font-size: 12.5px; }
     @media (max-width: 959px) {
       .workspace { display: flex; flex-direction: column; gap: 14px; }
       .workspace > main { order: 1; width: 100%; }
@@ -129,44 +56,24 @@
       .samples-aside .card { flex: 0 0 68%; scroll-snap-align: start; }
       .samples-aside .card img { height: 115px; }
     }
-
-    dialog {
-      width: min(860px, 96vw); max-width: 96vw; max-height: 92dvh; overflow-y: auto; overflow-x: hidden;
-      border: 1px solid var(--border); border-radius: 14px; background: var(--card); color: var(--text); padding: 14px;
-    }
+    dialog { width: min(860px, 96vw); max-width: 96vw; max-height: 92dvh; overflow-y: auto; overflow-x: hidden; border: 1px solid var(--border); border-radius: 14px; background: var(--card); color: var(--text); padding: 14px; }
     dialog::backdrop { background: rgba(0,0,0,0.75); }
     .field { margin-bottom: 10px; min-width: 0; }
     .field label { display: block; font-size: 12.5px; margin-bottom: 4px; color: var(--muted); }
-    .field select, .field input, .field textarea {
-      width: 100%; padding: 9px 10px; border-radius: 8px;
-      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; font-size: 14px;
-    }
+    .field select, .field input, .field textarea { width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; font-size: 14px; }
     .row-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
     .size-groups { display: grid; gap: 10px; margin-bottom: 10px; }
     .size-group { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px; min-width: 0; }
     .size-group-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr auto; gap: 6px; margin-bottom: 8px; align-items: center; }
-    .size-group-top input, .size-group-top select {
-      width: 100%; min-width: 0; padding: 7px 8px; border-radius: 8px;
-      border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 13px;
-    }
+    .size-group-top input, .size-group-top select { width: 100%; min-width: 0; padding: 7px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 13px; }
     .size-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .size-table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: center; }
     .size-table th, .size-table td { border: 1px solid var(--border); padding: 4px; min-width: 64px; }
     .size-table th { background: var(--card); color: #fde68a; }
     .qty-cell { display: flex; align-items: center; justify-content: center; gap: 3px; }
-    .qty-btn {
-      width: 24px; height: 28px; border: 1px solid var(--border); border-radius: 6px;
-      background: var(--card); color: var(--text); cursor: pointer; font-weight: 700; flex: 0 0 auto;
-    }
-    .qty-input {
-      width: 34px; height: 28px; text-align: center; border-radius: 6px;
-      border: 1px solid var(--border); background: #020617; color: var(--text); font-size: 13px;
-    }
-    .size-group-footer {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-top: 8px; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; gap: 6px;
-    }
-
+    .qty-btn { width: 24px; height: 28px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--text); cursor: pointer; font-weight: 700; flex: 0 0 auto; }
+    .qty-input { width: 34px; height: 28px; text-align: center; border-radius: 6px; border: 1px solid var(--border); background: #020617; color: var(--text); font-size: 13px; }
+    .size-group-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; gap: 6px; }
     @media (max-width: 720px) {
       dialog { width: 96vw; max-width: 96vw; padding: 12px; overflow-x: hidden; }
       .size-group-top { grid-template-columns: 1fr; gap: 8px; }
@@ -174,48 +81,27 @@
       .size-table, .size-table thead, .size-table tbody, .size-table tr { display: block; width: 100%; }
       .size-table thead { display: none; }
       .size-table tbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-      .size-table td {
-        display: flex; align-items: center; justify-content: space-between; gap: 6px;
-        min-width: 0; padding: 6px 8px; border-radius: 8px; background: var(--card);
-      }
-      .size-table td::before {
-        content: attr(data-size); font-weight: 700; color: #fde68a; font-size: 12px; white-space: nowrap;
-      }
+      .size-table td { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; padding: 6px 8px; border-radius: 8px; background: var(--card); }
+      .size-table td::before { content: attr(data-size); font-weight: 700; color: #fde68a; font-size: 12px; white-space: nowrap; }
       .qty-cell { gap: 4px; }
       .qty-btn { width: 28px; height: 30px; }
       .qty-input { width: 38px; height: 30px; }
     }
-
     .modal-actions { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; margin-top: 10px; }
-    pre {
-      background: var(--card-2); padding: 10px; border-radius: 8px;
-      white-space: pre-wrap; font-size: 12px; border: 1px solid var(--border); margin: 0;
-    }
+    pre { background: var(--card-2); padding: 10px; border-radius: 8px; white-space: pre-wrap; font-size: 12.5px; border: 1px solid var(--border); margin: 0; }
     #previewImg { width: 100%; max-height: 70dvh; object-fit: contain; border-radius: 10px; background: var(--card-2); }
-    .pay-head {
-      background: #2563eb; color: #fff; margin: -14px -14px 12px;
-      padding: 10px 14px; border-radius: 14px 14px 0 0; display: flex; justify-content: space-between; align-items: center;
-    }
+    .pay-head { background: #2563eb; color: #fff; margin: -14px -14px 12px; padding: 10px 14px; border-radius: 14px 14px 0 0; display: flex; justify-content: space-between; align-items: center; }
     .pay-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
     .pay-amount { font-size: 24px; font-weight: 800; color: #fde68a; margin: 2px 0; }
-    .timer-pill {
-      display: inline-block; background: rgba(245,158,11,0.16); color: #fbbf24;
-      border: 1px solid rgba(245,158,11,0.35); padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 12.5px;
-    }
+    .timer-pill { display: inline-block; background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35); padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 12.5px; }
     .qr-box { width: 220px; max-width: 100%; margin: 10px auto; padding: 8px; background: #dc2626; border-radius: 12px; color: #fff; }
     .qr-box img { width: 100%; border-radius: 8px; background: #fff; display: block; }
     .pay-meta { text-align: left; margin-top: 10px; border-top: 1px solid var(--border); padding-top: 8px; font-size: 12.5px; }
     .pay-meta-row { display: flex; justify-content: space-between; padding: 3px 0; gap: 10px; }
-    .slip-preview {
-      margin-top: 8px; max-height: 180px; width: 100%; object-fit: contain;
-      border-radius: 8px; border: 1px solid var(--border); background: var(--card-2); display: none;
-    }
+    .slip-preview { margin-top: 8px; max-height: 180px; width: 100%; object-fit: contain; border-radius: 8px; border: 1px solid var(--border); background: var(--card-2); display: none; }
     .pay-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
     .submit-box { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; text-align: left; }
-    .err-box {
-      background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.45);
-      color: #fecaca; padding: 8px 10px; border-radius: 10px; font-size: 12.5px; display: none;
-    }
+    .err-box { background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.45); color: #fecaca; padding: 8px 10px; border-radius: 10px; font-size: 12.5px; display: none; }
   </style>
 </head>
 <body>
@@ -230,13 +116,11 @@
         </div>
       </div>
     </header>
-
     <section class="controls">
       <div id="errBox" class="err-box"></div>
       <input id="searchInput" type="search" placeholder="ຄົ້ນຫາລາຄາ, ລະຫັດ GD, Player / Office / Premium, ໂລ່ງ..." />
       <div class="filters" id="filterBar"></div>
     </section>
-
     <div class="workspace">
       <main>
         <div class="section-head">
@@ -253,7 +137,6 @@
         <div class="sample-grid" id="sampleGrid"></div>
       </aside>
     </div>
-
     <footer>
       <div><strong style="color:var(--text);">ເງື່ອນໄຂແຖມ</strong><br />GD0001–08: 10 ແຖມ 2 • Player ລາຍໃໝ່ / Office / Premium: 10 ແຖມ 1</div>
       <div><strong style="color:var(--text);">ຄ່າປັບແຕ່ງເພີ່ມ</strong><br />ຄໍໂປໂລ/ຄໍຈີນ +10,000 ₭ • ແຂນຍາວ +20,000 ₭ • 3XL–7XL +20,000 ₭</div>
@@ -268,24 +151,15 @@
       <button class="btn-sm" id="applyLastOrderBtn" type="button">ໃຊ້ຂໍ້ມູນ/ອໍເດີເກົ່າ</button>
     </div>
     <div class="row-2">
-      <div class="field">
-        <label>ຊະນິດຜ້າ / ລາຍ</label>
-        <select id="fabricSelect"></select>
-      </div>
-      <div class="field">
-        <label>ຊື່ທີມ / ລູກຄ້າ</label>
-        <input id="customerInput" type="text" placeholder="ເຊັ່ນ: JAZMINE / INV903" />
-      </div>
+      <div class="field"><label>ຊະນິດຜ້າ / ລາຍ</label><select id="fabricSelect"></select></div>
+      <div class="field"><label>ຊື່ທີມ / ລູກຄ້າ</label><input id="customerInput" type="text" placeholder="ເຊັ່ນ: JAZMINE / INV903" /></div>
     </div>
     <div class="section-head" style="margin-bottom:6px;">
       <label style="font-size:12.5px;color:var(--muted);margin:0;">ໄຊສ໌ S–7XL (3XL↑ +20,000 ₭)</label>
       <button class="btn-sm" id="addGroupBtn" type="button">+ ເພີ່ມແຖວ</button>
     </div>
     <div class="size-groups" id="sizeGroupsContainer"></div>
-    <div class="field">
-      <label>ລາຍຊື່-ເບີ / ໝາຍເຫດ</label>
-      <textarea id="rosterInput" rows="2" placeholder="ເຊັ່ນ: ສັ່ງເພີ່ມ 4 ໂຕ / SOMCHAI 10 L"></textarea>
-    </div>
+    <div class="field"><label>ລາຍຊື່-ເບີ / ໝາຍເຫດ</label><textarea id="rosterInput" rows="2" placeholder="ເຊັ່ນ: ສັ່ງເພີ່ມ 4 ໂຕ / SOMCHAI 10 L"></textarea></div>
     <pre id="summaryBox"></pre>
     <div class="modal-actions">
       <button class="btn-ghost" id="closeDialogBtn" type="button">ປິດ</button>
@@ -357,7 +231,6 @@
       const box = document.getElementById("errBox");
       if (box) { box.style.display = "block"; box.textContent = "JS Error: " + (ev.message || "unknown"); }
     });
-
     const ORDER_API_URL = "https://script.google.com/macros/s/AKfycbzcAbmiSJxbVSSbTXxd4Mh4SnEa4dwrfEkdxqc7vGr5mK_28GmLeab2q6kD_CZvSPi3Iw/exec";
     const STORAGE_KEY = "gd_sports_last_customer_v1";
     const SHOP_CONFIG = { currency: "₭", locale: "en-US", whatsapp: "+856 20 54 722 229" };
@@ -382,10 +255,11 @@
 
     let activeCategory = "ທັງໝົດ", currentProduct = null, orderGroups = [], nextGroupId = 1;
     let slipFile = null, slipFileName = "", timerInterval = null, remainingSeconds = 600;
-    let orderSubmitted = false;
+    let orderSubmitted = false, lastOrderId = "ລໍຖ້າອອກເລກ";
 
     const sanitizePhone = (raw) => String(raw || "").replace(/[^\d+]/g, "");
-    const formatMoney = (n) => `${SHOP_CONFIG.currency}${Number(n).toLocaleString(SHOP_CONFIG.locale)}`;
+    const formatMoney = (n) => `${SHOP_CONFIG.currency}${Number(n || 0).toLocaleString(SHOP_CONFIG.locale)}`;
+
     const filterBar = document.getElementById("filterBar");
     const searchInput = document.getElementById("searchInput");
     const productGrid = document.getElementById("productGrid");
@@ -399,17 +273,10 @@
     const phoneInput = document.getElementById("buyerPhoneInput");
     const submitBtnEl = document.getElementById("submitOrderBtn");
 
-    const loadSavedCustomer = () => {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch { return null; }
-    };
-    const saveCustomerOrder = (data) => {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...data, saved_at: new Date().toISOString() })); } catch {}
-    };
-
+    const loadSavedCustomer = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch { return null; } };
+    const saveCustomerOrder = (data) => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...data, saved_at: new Date().toISOString() })); } catch {} };
     const makeEmptyCounts = () => Object.fromEntries(SIZES.map((s) => [s, 0]));
-    const createGroup = (label = "", collar = "ຄໍທຳມະດາ", sleeve = "ແຂນສັ້ນ", counts = null) => ({
-      id: nextGroupId++, label, collar, sleeve, counts: { ...makeEmptyCounts(), ...(counts || {}) }
-    });
+    const createGroup = (label = "", collar = "ຄໍທຳມະດາ", sleeve = "ແຂນສັ້ນ", counts = null) => ({ id: nextGroupId++, label, collar, sleeve, counts: { ...makeEmptyCounts(), ...(counts || {}) } });
     const openPreview = (title, src) => { document.getElementById("previewTitle").textContent = title; document.getElementById("previewImg").src = src; previewDialog.showModal(); };
 
     const renderFilters = () => {
@@ -463,6 +330,55 @@
       return { totalQty, totalPlusQty, totalAmount, lines };
     };
 
+    const getPayInfo = () => {
+      const { totalQty, totalPlusQty, totalAmount, lines } = getTotals();
+      const mode = document.getElementById("payModeSelect").value;
+      const transferAmount = mode === "full" ? totalAmount : Math.round(totalAmount * PAYMENT_CONFIG.depositRate);
+      return { totalQty, totalPlusQty, totalAmount, lines, mode, transferAmount };
+    };
+
+    // ใบเสร็จสั้นสำหรับลูกค้าใช้ตอนรับของ
+    const buildReceipt = (orderId = lastOrderId) => {
+      if (!currentProduct) return "";
+      const { totalQty, totalAmount, mode, transferAmount } = getPayInfo();
+      const team = document.getElementById("customerInput").value.trim() || "-";
+      const paid = slipFile ? transferAmount : 0;
+      const balance = Math.max(totalAmount - paid, 0);
+      return [
+        "ໃບຮັບເຄື່ອງ / ໃບເສັດ GD sports",
+        `ເລກອໍເດີ: ${orderId}`,
+        `ຫ້ອງ: ${currentProduct.name}`,
+        `ທີມ/ລູກຄ້າ: ${team}`,
+        `ຈຳນວນ: ${totalQty} ໂຕ | ລວມ: ${formatMoney(totalAmount)}`,
+        `ຈ່າຍແລ້ວ (${mode === "full" ? "100%" : "ມັດຈຳ 50%"}): ${formatMoney(paid)}`,
+        `ຄົງເຫຼືອຈ່າຍຕອນຮັບເຄື່ອງ: ${formatMoney(balance)}`,
+        `ສະລິບ: ${slipFileName || "ຍັງບໍ່ໄດ້ແນບ"}`,
+        `ຕິດຕໍ່: ${SHOP_CONFIG.whatsapp}`
+      ].join("\n");
+    };
+
+    // รายละเอียดเต็มส่งให้แอดมิน/โรงงานในชีต orders
+    const buildAdminSummary = () => {
+      if (!currentProduct) return "";
+      const customer = document.getElementById("customerInput").value.trim() || "-";
+      const fabric = fabricSelect.value;
+      const roster = document.getElementById("rosterInput").value.trim() || "-";
+      const { totalQty, totalPlusQty, totalAmount, lines, mode, transferAmount } = getPayInfo();
+      const phone = sanitizePhone(phoneInput.value) || "-";
+      return [
+        `ຫ້ອງ/ລາຄາ: ${currentProduct.name} (${formatMoney(currentProduct.price)})`,
+        `ຊະນິດຜ້າ: ${fabric}`,
+        `ຊື່ທີມ/ລູກຄ້າ: ${customer}`,
+        `ເບີຜູ້ສັ່ງ: ${phone}`,
+        ...lines,
+        `3XL↑: ${totalPlusQty} ໂຕ (${formatMoney(totalPlusQty * PLUS_SIZE_FEE)})`,
+        `ລວມ: ${totalQty} ໂຕ | ${formatMoney(totalAmount)}`,
+        `ຈ່າຍ: ${mode === "full" ? "100%" : "ມັດຈຳ 50%"} (${formatMoney(transferAmount)})`,
+        `ສະລິບ: ${slipFileName || "-"}`,
+        `ໝາຍເຫດ: ${roster}`
+      ].join("\n");
+    };
+
     const renderGroups = () => {
       groupsContainer.innerHTML = orderGroups.map((g, idx) => {
         const qty = groupQty(g), plusQty = groupPlusQty(g), subtotal = groupSubtotal(g);
@@ -497,6 +413,7 @@
           </div>
         `;
       }).join("");
+
       groupsContainer.querySelectorAll(".size-group").forEach((el) => {
         const gid = Number(el.dataset.gid);
         const group = orderGroups.find((item) => item.id === gid);
@@ -510,37 +427,6 @@
         el.querySelectorAll(".inc-btn").forEach((btn) => { btn.onclick = () => { const sz = btn.dataset.size; group.counts[sz] = (Number(group.counts[sz]) || 0) + 1; renderGroups(); updateSummaryOnly(); }; });
         el.querySelectorAll(".qty-input").forEach((inp) => { inp.addEventListener("input", () => { const sz = inp.dataset.size; group.counts[sz] = Math.max(0, parseInt(inp.value, 10) || 0); updateSummaryOnly(); }); });
       });
-    };
-
-    const getPayInfo = () => {
-      const { totalQty, totalPlusQty, totalAmount, lines } = getTotals();
-      const mode = document.getElementById("payModeSelect").value;
-      const transferAmount = mode === "full" ? totalAmount : Math.round(totalAmount * PAYMENT_CONFIG.depositRate);
-      return { totalQty, totalPlusQty, totalAmount, lines, mode, transferAmount };
-    };
-
-    const buildSummary = () => {
-      if (!currentProduct) return "";
-      const customer = document.getElementById("customerInput").value.trim() || "-";
-      const fabric = fabricSelect.value;
-      const roster = document.getElementById("rosterInput").value.trim() || "-";
-      const { totalQty, totalPlusQty, totalAmount, lines, mode, transferAmount } = getPayInfo();
-      const phone = sanitizePhone(phoneInput.value) || "-";
-      return [
-        `ຫ້ອງ/ລາຄາ: ${currentProduct.name} (${formatMoney(currentProduct.price)})`,
-        `ຊະນິດຜ້າ: ${fabric}`,
-        `ຊື່ທີມ/ລູກຄ້າ: ${customer}`,
-        `ເບີຜູ້ສັ່ງ: ${phone}`,
-        `ລາຍລະອຽດໄຊສ໌ (S-7XL • 3XL↑ +20,000 ₭):`,
-        ...lines,
-        `ຄ່າໄຊສ໌ 3XL ຂຶ້ນໄປ: ${totalPlusQty} ໂຕ (${formatMoney(totalPlusQty * PLUS_SIZE_FEE)})`,
-        `ລວມທັງໝົດ: ${totalQty} ໂຕ | ${formatMoney(totalAmount)}`,
-        `ການຈ່າຍ: ${mode === "full" ? "ຊຳລະເຕັມ 100%" : "ມັດຈຳ 50%"} (${formatMoney(transferAmount)})`,
-        `ບັນຊີຮັບ: ${PAYMENT_CONFIG.accountName}`,
-        `ໃບໂອນ: ${slipFileName || "ຍັງບໍ່ໄດ້ແນບ"}`,
-        `ລາຍຊື່-ເບີ/ໝາຍເຫດ: ${roster}`,
-        `WhatsApp: ${SHOP_CONFIG.whatsapp}`
-      ].join("\n");
     };
 
     const updatePayView = () => {
@@ -565,12 +451,16 @@
       timerInterval = setInterval(renderTimer, 1000);
     };
 
-    const updateSummaryOnly = () => { document.getElementById("summaryBox").textContent = buildSummary(); updatePayView(); };
+    const updateSummaryOnly = () => {
+      document.getElementById("summaryBox").textContent = buildReceipt();
+      updatePayView();
+    };
 
     window.openSpec = (id) => {
       currentProduct = PRODUCTS.find((p) => p.id === id);
       if (!currentProduct) return;
       orderSubmitted = false;
+      lastOrderId = "ລໍຖ້າອອກເລກ";
       submitBtnEl.disabled = false;
       submitBtnEl.textContent = "ຢືນຢັນການໂອນເງິນ (ສົ່ງອໍເດີ + ສະລິບ)";
       document.getElementById("dialogTitle").textContent = `${currentProduct.name} • ${formatMoney(currentProduct.price)}`;
@@ -581,7 +471,6 @@
       document.getElementById("rosterInput").value = "";
       document.getElementById("submitStatusText").textContent = "";
       orderGroups = [createGroup("ຊຸດຫຼັກ", "ຄໍທຳມະດາ", "ແຂນສັ້ນ")];
-
       const banner = document.getElementById("repeatBanner");
       if (saved && saved.phone) {
         banner.style.display = "flex";
@@ -651,11 +540,13 @@
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
+            action: "create_order",
             room_name: currentProduct.name,
             fabric: fabricSelect.value,
             team_name: teamName,
             phone,
-            summary_text: buildSummary(),
+            summary_text: buildAdminSummary(),
+            receipt_text: buildReceipt(),
             total_qty: totalQty,
             total_amount: totalAmount,
             pay_mode: mode,
@@ -668,16 +559,11 @@
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || "submit_failed");
         orderSubmitted = true;
-        saveCustomerOrder({
-          phone,
-          team_name: teamName,
-          fabric: fabricSelect.value,
-          roster,
-          groups: orderGroups.map((g) => ({ label: g.label, collar: g.collar, sleeve: g.sleeve, counts: g.counts })),
-          last_order_id: data.order_id
-        });
+        lastOrderId = data.order_id || "GD-NEW";
+        saveCustomerOrder({ phone, team_name: teamName, fabric: fabricSelect.value, roster, groups: orderGroups.map((g) => ({ label: g.label, collar: g.collar, sleeve: g.sleeve, counts: g.counts })), last_order_id: lastOrderId });
+        updateSummaryOnly();
         submitBtnEl.textContent = "ສົ່ງແລ້ວ";
-        statusEl.innerHTML = `ສົ່ງສຳເລັດ! ເລກອໍເດີ: <strong style="color:#4ade80;">${data.order_id}</strong> (PENDING)`;
+        statusEl.innerHTML = `ສົ່ງສຳເລັດ! ເລກອໍເດີ: <strong style="color:#4ade80;">${lastOrderId}</strong> (PENDING)`;
       } catch (err) {
         submitBtnEl.disabled = false;
         submitBtnEl.textContent = "ຢືນຢັນການໂອນເງິນ (ສົ່ງອໍເດີ + ສະລິບ)";
@@ -710,7 +596,9 @@
     document.getElementById("slipFileInput").onchange = (e) => handleSlipChange(e.target.files?.[0]);
     document.getElementById("qrImage").src = PAYMENT_CONFIG.qrImg;
     searchInput.addEventListener("input", renderProducts);
-    renderFilters(); renderProducts(); renderSamples();
+    renderFilters();
+    renderProducts();
+    renderSamples();
   </script>
 </body>
 </html>
