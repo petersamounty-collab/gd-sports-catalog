@@ -27,7 +27,7 @@
     .REJECTED { background:rgba(239,68,68,0.2); color:#fca5a5; }
     .slip-thumb { width:110px; height:145px; object-fit:cover; border-radius:8px; border:1px solid var(--border); background:#0b1220; cursor:zoom-in; display:block; }
     .slip-fallback { display:none; color:#38bdf8; font-size:13px; text-decoration:underline; }
-    pre { background:#0b1220; padding:10px; border-radius:8px; white-space:pre-wrap; font-size:12.5px; border:1px solid var(--border); margin:10px 0 0; }
+    pre { background:#0b1220; padding:10px; border-radius:8px; white-space:pre-wrap; font-size:12.5px; border:1px solid var(--border); margin:10px 0 0; max-height:160px; overflow:auto; }
     .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
     .note-input { flex:1; min-width:200px; }
     .meta { color:var(--muted); font-size:12.5px; margin-top:6px; }
@@ -157,7 +157,7 @@
     window.updateStatus = async (orderId, status, btn) => {
       const card = btn.closest(".order-card");
       const note = card.querySelector(".note-input").value.trim();
-      if (status === "REJECTED" && !note) return alert("ກະລຸນາໃສ່ເຫດຜົນກ່ອນປະຕິເສດ");
+      if (status === "REJECTED" && !confirm("ປະຕິເສດຈະລົບອໍເດີ ແລະ ສະລິບນີ້ຖາວອນ ແນ່ໃຈບໍ່?")) return;
       btn.disabled = true;
       try {
         const res = await fetch(apiInput.value.trim(), {
