@@ -5,210 +5,78 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GD sports | ລາຍການຮັບອອກແບບ ແລະ ພິມລາຍເສື້ອກິລາ</title>
   <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --accent: #ef4444;
-      --accent-2: #38bdf8;
-      --border: rgba(255,255,255,0.12);
-    }
+    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #cbd5e1; --accent: #ef4444; --accent-2: #38bdf8; --border: rgba(255,255,255,0.12); }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Noto Sans Lao", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-    .topbar {
-      background: #111827;
-      color: #fde68a;
-      text-align: center;
-      padding: 8px 12px;
-      font-size: 13px;
-      border-bottom: 1px solid var(--border);
-    }
-    header, .controls, .workspace, footer {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
+    body { margin: 0; font-family: system-ui, -apple-system, "Noto Sans Lao", sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .topbar { background: #111827; color: #fde68a; text-align: center; padding: 8px 12px; font-size: 13px; border-bottom: 1px solid var(--border); }
+    header, .controls, .workspace, footer { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
     header { margin-top: 18px; margin-bottom: 10px; }
     .brand { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .logo {
-      width: 42px; height: 42px; border-radius: 10px;
-      background: var(--accent); display: grid; place-items: center; font-weight: 800;
-    }
-    .badge {
-      background: rgba(56,189,248,0.16); color: var(--accent-2);
-      padding: 3px 10px; border-radius: 999px; font-size: 12px;
-    }
+    .logo { width: 42px; height: 42px; border-radius: 10px; background: var(--accent); display: grid; place-items: center; font-weight: 800; }
+    .badge { background: rgba(56,189,248,0.16); color: var(--accent-2); padding: 3px 10px; border-radius: 999px; font-size: 12px; }
     .controls { margin: 14px auto; display: grid; gap: 10px; }
-    input[type="search"] {
-      width: 100%; padding: 12px 14px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 15px;
-    }
+    input[type="search"] { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 15px; }
     .filters { display: flex; gap: 8px; flex-wrap: wrap; }
-    .filter-btn {
-      border: 1px solid var(--border); background: var(--card); color: var(--text);
-      padding: 7px 14px; border-radius: 999px; cursor: pointer; font-size: 13px;
-    }
+    .filter-btn { border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 7px 14px; border-radius: 999px; cursor: pointer; font-size: 13px; }
     .filter-btn.active { background: var(--accent); border-color: var(--accent); }
-
-    .workspace {
-      display: grid;
-      grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
-      gap: 20px;
-      align-items: start;
-      margin-top: 18px;
-      margin-bottom: 32px;
-    }
-    @media (max-width: 960px) {
-      .workspace { grid-template-columns: 1fr; }
-    }
-    .section-head {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 14px; gap: 10px; flex-wrap: wrap;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 14px;
-    }
-    .samples-aside {
-      background: rgba(30,41,59,0.55);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      position: sticky;
-      top: 14px;
-    }
-    .sample-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      overflow: hidden; display: flex; flex-direction: column;
-    }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr); gap: 20px; align-items: start; margin-top: 18px; margin-bottom: 32px; }
+    @media (max-width: 960px) { .workspace { grid-template-columns: 1fr; } }
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+    .samples-aside { background: rgba(30,41,59,0.55); border: 1px solid var(--border); border-radius: 14px; padding: 14px; position: sticky; top: 14px; }
+    .sample-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
     .samples-aside .card img { width: 100%; height: 140px; object-fit: cover; background: #0b1220; cursor: zoom-in; }
     .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .tags { display: flex; gap: 6px; flex-wrap: wrap; font-size: 11px; }
     .tag { background: rgba(255,255,255,0.08); padding: 2px 8px; border-radius: 6px; color: var(--muted); }
-    .price-row {
-      margin-top: auto; display: flex; justify-content: space-between; align-items: center;
-      padding-top: 10px; border-top: 1px solid var(--border);
-    }
+    .price-row { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--border); }
     .price { font-size: 19px; font-weight: 800; color: #fde68a; }
-    .btn {
-      background: var(--accent-2); color: #0f172a; border: none;
-      padding: 8px 12px; border-radius: 8px; font-weight: 700; cursor: pointer;
-    }
-    footer {
-      margin-bottom: 40px; padding-top: 18px; padding-bottom: 18px;
-      border-top: 1px solid var(--border); display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;
-      color: var(--muted); font-size: 14px;
-    }
-    dialog {
-      width: min(860px, 96vw); border: 1px solid var(--border); border-radius: 14px;
-      background: var(--card); color: var(--text); padding: 18px;
-    }
+    .btn { background: var(--accent-2); color: #0f172a; border: none; padding: 8px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .btn-ok { background: #22c55e; color: #052e16; border: none; padding: 10px 14px; border-radius: 8px; font-weight: 800; cursor: pointer; width: 100%; }
+    .btn-ok:disabled { opacity: 0.6; cursor: not-allowed; }
+    footer { margin-bottom: 40px; padding-top: 18px; padding-bottom: 18px; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; color: var(--muted); font-size: 14px; }
+    dialog { width: min(860px, 96vw); border: 1px solid var(--border); border-radius: 14px; background: var(--card); color: var(--text); padding: 18px; }
     dialog::backdrop { background: rgba(0,0,0,0.72); }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 13px; margin-bottom: 4px; color: var(--muted); }
-    .field select, .field input, .field textarea {
-      width: 100%; padding: 9px 10px; border-radius: 8px;
-      border: 1px solid var(--border); background: #0f172a; color: var(--text); font-family: inherit;
-    }
+    .field select, .field input, .field textarea { width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border); background: #0f172a; color: var(--text); font-family: inherit; }
     .row-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
     .size-groups { display: grid; gap: 12px; margin-bottom: 12px; }
-    .size-group {
-      background: #0f172a; border: 1px solid var(--border); border-radius: 12px; padding: 12px;
-    }
-    .size-group-top {
-      display: grid; grid-template-columns: 1.4fr 1fr 1fr auto; gap: 8px; margin-bottom: 10px; align-items: center;
-    }
+    .size-group { background: #0f172a; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .size-group-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr auto; gap: 8px; margin-bottom: 10px; align-items: center; }
     @media (max-width: 640px) { .size-group-top { grid-template-columns: 1fr 1fr; } }
-    .size-group-top input, .size-group-top select {
-      width: 100%; padding: 7px 9px; border-radius: 8px;
-      border: 1px solid var(--border); background: #1e293b; color: var(--text); font-size: 13px;
-    }
+    .size-group-top input, .size-group-top select { width: 100%; padding: 7px 9px; border-radius: 8px; border: 1px solid var(--border); background: #1e293b; color: var(--text); font-size: 13px; }
     .size-table-wrap { overflow-x: auto; }
     .size-table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: center; }
     .size-table th, .size-table td { border: 1px solid var(--border); padding: 5px 4px; min-width: 58px; }
     .size-table th { background: #1e293b; color: #fde68a; }
     .qty-cell { display: flex; align-items: center; justify-content: center; gap: 2px; }
-    .qty-btn {
-      width: 18px; height: 24px; border: 1px solid var(--border); border-radius: 4px;
-      background: #1e293b; color: var(--text); cursor: pointer; font-weight: 700; line-height: 1;
-    }
-    .qty-input {
-      width: 34px; text-align: center; padding: 3px 2px; border-radius: 4px;
-      border: 1px solid var(--border); background: #020617; color: var(--text); font-size: 12px;
-    }
-    .size-group-footer {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-top: 8px; font-size: 13px; color: var(--muted); flex-wrap: wrap; gap: 8px;
-    }
-    .btn-sm {
-      background: rgba(56,189,248,0.18); color: var(--accent-2); border: 1px solid rgba(56,189,248,0.35);
-      padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 700;
-    }
-    .btn-danger {
-      background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4);
-      padding: 6px 9px; border-radius: 8px; cursor: pointer; font-size: 12px;
-    }
+    .qty-btn { width: 18px; height: 24px; border: 1px solid var(--border); border-radius: 4px; background: #1e293b; color: var(--text); cursor: pointer; font-weight: 700; line-height: 1; }
+    .qty-input { width: 34px; text-align: center; padding: 3px 2px; border-radius: 4px; border: 1px solid var(--border); background: #020617; color: var(--text); font-size: 12px; }
+    .size-group-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 13px; color: var(--muted); flex-wrap: wrap; gap: 8px; }
+    .btn-sm { background: rgba(56,189,248,0.18); color: var(--accent-2); border: 1px solid rgba(56,189,248,0.35); padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 700; }
+    .btn-danger { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); padding: 6px 9px; border-radius: 8px; cursor: pointer; font-size: 12px; }
     .modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
-    .btn-ghost {
-      background: transparent; color: var(--text); border: 1px solid var(--border);
-      padding: 8px 12px; border-radius: 8px; cursor: pointer;
-    }
-    pre {
-      background: #0b1220; padding: 10px; border-radius: 8px;
-      white-space: pre-wrap; font-size: 13px; border: 1px solid var(--border);
-    }
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); padding: 8px 12px; border-radius: 8px; cursor: pointer; }
+    pre { background: #0b1220; padding: 10px; border-radius: 8px; white-space: pre-wrap; font-size: 13px; border: 1px solid var(--border); }
     #previewImg { width: 100%; max-height: 72vh; object-fit: contain; border-radius: 10px; background: #0b1220; }
-    .pay-head {
-      background: #2b6cb0; color: #fff; margin: -18px -18px 14px; padding: 12px 18px;
-      border-radius: 14px 14px 0 0; display: flex; justify-content: space-between; align-items: center;
-    }
-    .pay-card {
-      background: #0f172a; border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: center;
-    }
+    .pay-head { background: #2b6cb0; color: #fff; margin: -18px -18px 14px; padding: 12px 18px; border-radius: 14px 14px 0 0; display: flex; justify-content: space-between; align-items: center; }
+    .pay-card { background: #0f172a; border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: center; }
     .pay-amount { font-size: 26px; font-weight: 800; color: #fde68a; margin: 4px 0; }
-    .timer-pill {
-      display: inline-block; background: rgba(245,158,11,0.16); color: #fbbf24;
-      border: 1px solid rgba(245,158,11,0.35); padding: 4px 12px; border-radius: 999px; font-weight: 700;
-    }
-    .qr-box {
-      width: 260px; max-width: 100%; margin: 12px auto; padding: 10px;
-      background: #dc2626; border-radius: 12px; color: #fff;
-    }
+    .timer-pill { display: inline-block; background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35); padding: 4px 12px; border-radius: 999px; font-weight: 700; }
+    .qr-box { width: 260px; max-width: 100%; margin: 12px auto; padding: 10px; background: #dc2626; border-radius: 12px; color: #fff; }
     .qr-box img { width: 100%; border-radius: 8px; background: #fff; display: block; }
-    .pay-meta {
-      text-align: left; margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; font-size: 13px;
-    }
+    .pay-meta { text-align: left; margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; font-size: 13px; }
     .pay-meta-row { display: flex; justify-content: space-between; padding: 4px 0; gap: 12px; }
-    .slip-preview {
-      margin-top: 10px; max-height: 200px; width: 100%; object-fit: contain;
-      border-radius: 8px; border: 1px solid var(--border); background: #0b1220; display: none;
-    }
+    .slip-preview { margin-top: 10px; max-height: 200px; width: 100%; object-fit: contain; border-radius: 8px; border: 1px solid var(--border); background: #0b1220; display: none; }
     .pay-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-    .err-box {
-      background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.45);
-      color: #fecaca; padding: 10px 12px; border-radius: 10px; font-size: 13px; margin-bottom: 12px; display: none;
-    }
+    .submit-box { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; text-align: left; }
+    .err-box { background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.45); color: #fecaca; padding: 10px 12px; border-radius: 10px; font-size: 13px; margin-bottom: 12px; display: none; }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    GD sports • ຄໍໂປໂລ/ຄໍຈີນ +10,000 ₭ • ແຂນຍາວ +20,000 ₭ • ໄຊສ໌ 3XL ຂຶ້ນໄປ +20,000 ₭
-  </div>
-
+  <div class="topbar">GD sports • ຄໍໂປໂລ/ຄໍຈີນ +10,000 ₭ • ແຂນຍາວ +20,000 ₭ • ໄຊສ໌ 3XL ຂຶ້ນໄປ +20,000 ₭</div>
   <header>
     <div class="brand">
       <div class="logo">GD</div>
@@ -218,13 +86,11 @@
       </div>
     </div>
   </header>
-
   <section class="controls">
     <div id="errBox" class="err-box"></div>
     <input id="searchInput" type="search" placeholder="ຄົ້ນຫາລາຄາ, ລະຫັດ GD, ເກຣດຜ້າ (Player / Office / Premium), ໂລ່ງ..." />
     <div class="filters" id="filterBar"></div>
   </section>
-
   <div class="workspace">
     <main>
       <div class="section-head">
@@ -233,7 +99,6 @@
       </div>
       <div class="grid" id="productGrid"></div>
     </main>
-
     <aside class="samples-aside">
       <div class="section-head">
         <h2 style="margin:0;font-size:17px;">ຕົວຢ່າງຊົງຄໍ</h2>
@@ -242,20 +107,10 @@
       <div class="sample-grid" id="sampleGrid"></div>
     </aside>
   </div>
-
   <footer>
-    <div>
-      <strong style="color:var(--text);">ເງື່ອນໄຂແຖມ</strong><br />
-      GD0001–08: 10 ແຖມ 2 • Player ລາຍໃໝ່ / Office / Premium: 10 ແຖມ 1
-    </div>
-    <div>
-      <strong style="color:var(--text);">ຄ່າປັບແຕ່ງເພີ່ມ</strong><br />
-      ຄໍໂປໂລ/ຄໍຈີນ +10,000 ₭ • ແຂນຍາວ +20,000 ₭ • ໄຊສ໌ 3XL–7XL +20,000 ₭
-    </div>
-    <div>
-      <strong style="color:var(--text);">ຊ່ອງທາງຕິດຕໍ່</strong><br />
-      WhatsApp: +856 20 54 722 229 (GD sports)
-    </div>
+    <div><strong style="color:var(--text);">ເງື່ອນໄຂແຖມ</strong><br />GD0001–08: 10 ແຖມ 2 • Player ລາຍໃໝ່ / Office / Premium: 10 ແຖມ 1</div>
+    <div><strong style="color:var(--text);">ຄ່າປັບແຕ່ງເພີ່ມ</strong><br />ຄໍໂປໂລ/ຄໍຈີນ +10,000 ₭ • ແຂນຍາວ +20,000 ₭ • ໄຊສ໌ 3XL–7XL +20,000 ₭</div>
+    <div><strong style="color:var(--text);">ຊ່ອງທາງຕິດຕໍ່</strong><br />WhatsApp: +856 20 54 722 229 (GD sports)</div>
   </footer>
 
   <dialog id="specDialog">
@@ -270,14 +125,11 @@
         <input id="customerInput" type="text" placeholder="ເຊັ່ນ: JAZMINE / INV903" />
       </div>
     </div>
-
     <div class="section-head" style="margin-bottom:8px;">
       <label style="font-size:13px;color:var(--muted);margin:0;">ຕາຕະລາງໄຊສ໌ S–7XL (3XL ຂຶ້ນໄປ +20,000 ₭/ໂຕ)</label>
       <button class="btn-sm" id="addGroupBtn" type="button">+ ເພີ່ມແຖວ (ສີ/ແຂນ)</button>
     </div>
-
     <div class="size-groups" id="sizeGroupsContainer"></div>
-
     <div class="field">
       <label>ລາຍຊື່-ເບີ / ໝາຍເຫດ</label>
       <textarea id="rosterInput" placeholder="ເຊັ່ນ: ສັ່ງເພີ່ມ 4 ໂຕ / SOMCHAI 10 L"></textarea>
@@ -294,7 +146,6 @@
       <strong>ໂອນເງິນ ແລະ ແນບໃບໂອນ</strong>
       <button class="btn-ghost" id="closePayBtn" type="button" style="border-color:rgba(255,255,255,0.35);">ປິດ</button>
     </div>
-
     <div class="row-2" style="margin-bottom:10px;">
       <div class="field" style="margin-bottom:0;">
         <label>ຮູບແບບການຈ່າຍ</label>
@@ -308,37 +159,35 @@
         <input id="buyerPhoneInput" type="text" placeholder="020 xxxxxxxx" />
       </div>
     </div>
-
     <div class="pay-card">
       <div style="font-size:13px;color:var(--muted);">ຍອດທີ່ຕ້ອງໂອນ</div>
       <div class="pay-amount" id="payAmountText">₭0</div>
       <div class="timer-pill" id="payTimerText">10 : 00</div>
       <div style="font-size:12px;color:var(--muted);margin-top:6px;">ສົ່ງໃບໂອນເງິນກ່ອນໝົດເວລາ</div>
-
       <div class="qr-box">
         <div style="font-size:12px;font-weight:700;margin-bottom:6px;">BCEL ONE PAY • LAO QR</div>
         <img id="qrImage" src="./255b671f-92af-4802-9881-079aa33ac933.jpg" alt="QR โอนเงิน GD sports" />
         <div style="font-size:11px;margin-top:6px;">GDSportsເສື້ອກິລາພິມລາຍ (Somchan Silisouk)</div>
       </div>
-
       <div class="pay-meta">
         <div class="pay-meta-row"><span>ທະນາຄານ</span><strong id="payBankText">BCEL (OnePay)</strong></div>
         <div class="pay-meta-row"><span>ຊື່ບັນຊີ</span><strong id="payAccountNameText">GDSportsເສື້ອກິລາພິມລາຍ (Somchan Silisouk)</strong></div>
         <div class="pay-meta-row"><span>ປະເພດ</span><strong id="payAccountNoText">OnePay Lao QR (ສະແກນ QR)</strong></div>
         <div class="pay-meta-row"><span>ຕິດຕໍ່</span><strong id="payWhatsappText">+856 20 54 722 229</strong></div>
       </div>
-
       <input id="slipCameraInput" type="file" accept="image/*" capture="environment" style="display:none;" />
       <input id="slipFileInput" type="file" accept="image/*" style="display:none;" />
-
       <div class="pay-actions">
         <button class="btn-ghost" id="takeSlipPhotoBtn" type="button">ຖ່າຍຮູບ</button>
         <button class="btn" id="attachSlipBtn" type="button">ແນບໃບໂອນເງິນ</button>
       </div>
       <img id="slipPreview" class="slip-preview" alt="ตัวอย่างสลิปโอนเงิน" />
       <div id="slipStatusText" style="font-size:12px;color:var(--muted);margin-top:8px;">ຍັງບໍ່ໄດ້ແນບໃບໂອນເງິນ</div>
+      <div class="submit-box">
+        <button class="btn-ok" id="submitOrderBtn" type="button">ຢືນຢັນການໂອນເງິນ (ສົ່ງອໍເດີ + ສະລິບ)</button>
+        <div id="submitStatusText" style="font-size:13px;color:var(--muted);"></div>
+      </div>
     </div>
-
     <div class="modal-actions" style="margin-top:12px;">
       <button class="btn-ghost" id="backToSpecBtn" type="button">ກັບໄປແກ້ໄຂໄຊສ໌</button>
       <button class="btn" id="copyPaySummaryBtn" type="button">ຄັດລອກລາຍລະອຽດ + ຍອດໂອນ</button>
@@ -356,27 +205,18 @@
   <script>
     window.addEventListener("error", (ev) => {
       const box = document.getElementById("errBox");
-      if (box) {
-        box.style.display = "block";
-        box.textContent = "JS Error: " + (ev.message || "unknown");
-      }
+      if (box) { box.style.display = "block"; box.textContent = "JS Error: " + (ev.message || "unknown"); }
     });
 
+    const ORDER_API_URL = "https://script.google.com/macros/s/AKfycbzcAbmiSJxbVSSbTXxd4Mh4SnEa4dwrfEkdxqc7vGr5mK_28GmLeab2q6kD_CZvSPi3Iw/exec";
     const SHOP_CONFIG = { currency: "₭", locale: "en-US", whatsapp: "+856 20 54 722 229" };
-    const PAYMENT_CONFIG = {
-      bank: "BCEL (OnePay)",
-      accountName: "GDSportsເສື້ອກິລາພິມລາຍ (Somchan Silisouk)",
-      accountNo: "OnePay Lao QR (ສະແກນ QR)",
-      qrImg: "./255b671f-92af-4802-9881-079aa33ac933.jpg",
-      depositRate: 0.5
-    };
+    const PAYMENT_CONFIG = { bank: "BCEL (OnePay)", accountName: "GDSportsເສື້ອກິລາພິມລາຍ (Somchan Silisouk)", accountNo: "OnePay Lao QR (ສະແກນ QR)", qrImg: "./255b671f-92af-4802-9881-079aa33ac933.jpg", depositRate: 0.5 };
     const SIZES = ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL"];
     const PLUS_SIZES = new Set(["3XL", "4XL", "5XL", "6XL", "7XL"]);
     const PLUS_SIZE_FEE = 20000;
     const COLLAR_FEES = { "ຄໍທຳມະດາ": 0, "ຄໍໂປໂລ": 10000, "ຄໍຈີນ": 10000 };
     const SLEEVE_FEES = { "ແຂນສັ້ນ": 0, "ແຂນຍາວ": 20000 };
     const CATEGORIES = ["ທັງໝົດ", "ໂລ່ງ", "ທຳມະດາ", "Player", "Office/Premium"];
-
     const PRODUCTS = [
       { id: 1, name: "ຫ້ອງ 1 • ໂລ່ງພື້ນຖານ", category: "ໂລ່ງ", price: 65000, tags: ["GD0016"], fabrics: ["ຜ້າໄມໂຄລຽບ (GD0016)", "QDV416 ລາຍສີ່ຫຼ່ຽມ", "QAQ894"] },
       { id: 2, name: "ຫ້ອງ 2 • ໂລ່ງມີລາຍ", category: "ໂລ່ງ", price: 95000, tags: ["GD0015"], fabrics: ["ຜ້າໄມໂຄມີລາຍ (GD0015)", "QDV416 ລາຍສີ່ຫຼ່ຽມ (144 GM/YD)", "QAQ894 (148 GM/M2)"] },
@@ -384,8 +224,6 @@
       { id: 4, name: "ຫ້ອງ 4 • Player", category: "Player", price: 138000, tags: ["GD0002–08", "ລາຍໃໝ່"], fabrics: ["Player 7 ລາຍຫຼັກ (GD0002–08 • 10 ແຖມ 2)", "Player ລາຍໃໝ່ 6 ລາຍ (10 ແຖມ 1)", "QAQ894 (148 GM/M2)", "QDV416 ລາຍສີ່ຫຼ່ຽມ (144 GM/YD)"] },
       { id: 5, name: "ຫ້ອງ 5 • Office & Premium", category: "Office/Premium", price: 158000, tags: ["GD0009–14", "10 ແຖມ 1"], fabrics: ["Office (GD0009–10 • ໄມໂຄໜັກ/ຕາຕະລາງເງົາ)", "Premium (GD0011–14 • ລາຍພິເສດ)", "1396 ໄມໂຄໜາ (165 GM/M2)"] }
     ];
-
-    // เก็บเฉพาะรูปทรงคอเสื้อ (ไม่ใส่รูปผ้า)
     const COLLAR_MEDIA = [
       { title: "ຄໍໂປໂລ & ຄໍຈີນ (+10,000 ₭)", note: "ຕົວຢ່າງຊົງຄໍ", img: "./ceb86ec1-c009-4984-836c-d692db6e4556.jpg" },
       { title: "ຄໍທຳມະດາ (ບໍ່ເພີ່ມ)", note: "ຕົວຢ່າງຊົງຄໍ", img: "./629928fa-793d-41ed-8d1d-ddd775af4584.jpg" }
@@ -395,6 +233,7 @@
     let currentProduct = null;
     let orderGroups = [];
     let nextGroupId = 1;
+    let slipFile = null;
     let slipFileName = "";
     let timerInterval = null;
     let remainingSeconds = 600;
@@ -412,31 +251,17 @@
     const fabricSelect = document.getElementById("fabricSelect");
 
     const makeEmptyCounts = () => Object.fromEntries(SIZES.map((s) => [s, 0]));
-    const createGroup = (label = "", collar = "ຄໍທຳມະດາ", sleeve = "ແຂນສັ້ນ") => ({
-      id: nextGroupId++, label, collar, sleeve, counts: makeEmptyCounts()
-    });
-
-    const openPreview = (title, src) => {
-      document.getElementById("previewTitle").textContent = title;
-      document.getElementById("previewImg").src = src;
-      previewDialog.showModal();
-    };
+    const createGroup = (label = "", collar = "ຄໍທຳມະດາ", sleeve = "ແຂນສັ້ນ") => ({ id: nextGroupId++, label, collar, sleeve, counts: makeEmptyCounts() });
+    const openPreview = (title, src) => { document.getElementById("previewTitle").textContent = title; document.getElementById("previewImg").src = src; previewDialog.showModal(); };
 
     const renderFilters = () => {
-      filterBar.innerHTML = CATEGORIES.map((c) =>
-        `<button type="button" class="filter-btn ${c === activeCategory ? "active" : ""}" data-cat="${c}">${c}</button>`
-      ).join("");
-      filterBar.querySelectorAll("button").forEach((b) => {
-        b.onclick = () => { activeCategory = b.dataset.cat; renderFilters(); renderProducts(); };
-      });
+      filterBar.innerHTML = CATEGORIES.map((c) => `<button type="button" class="filter-btn ${c === activeCategory ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
+      filterBar.querySelectorAll("button").forEach((b) => { b.onclick = () => { activeCategory = b.dataset.cat; renderFilters(); renderProducts(); }; });
     };
 
     const renderProducts = () => {
       const q = searchInput.value.trim().toLowerCase();
-      const list = PRODUCTS.filter((p) =>
-        (activeCategory === "ທັງໝົດ" || p.category === activeCategory) &&
-        (!q || `${p.name} ${p.price} ${p.tags.join(" ")} ${p.fabrics.join(" ")}`.toLowerCase().includes(q))
-      );
+      const list = PRODUCTS.filter((p) => (activeCategory === "ທັງໝົດ" || p.category === activeCategory) && (!q || `${p.name} ${p.price} ${p.tags.join(" ")} ${p.fabrics.join(" ")}`.toLowerCase().includes(q)));
       countLabel.textContent = `${list.length} ຫ້ອງ`;
       productGrid.innerHTML = list.map((p) => `
         <article class="card">
@@ -459,31 +284,19 @@
           <div class="card-body"><strong style="font-size:13px;">${s.title}</strong><span style="color:var(--muted);font-size:12px;">${s.note}</span></div>
         </article>
       `).join("");
-      sampleGrid.querySelectorAll("img").forEach((img) => {
-        img.onclick = () => openPreview(img.dataset.title, img.currentSrc || img.src);
-      });
+      sampleGrid.querySelectorAll("img").forEach((img) => { img.onclick = () => openPreview(img.dataset.title, img.currentSrc || img.src); });
     };
 
     const groupQty = (g) => SIZES.reduce((sum, s) => sum + (Number(g.counts[s]) || 0), 0);
     const groupPlusQty = (g) => SIZES.reduce((sum, s) => sum + (PLUS_SIZES.has(s) ? (Number(g.counts[s]) || 0) : 0), 0);
     const groupBaseUnitPrice = (g) => (currentProduct ? currentProduct.price : 0) + (COLLAR_FEES[g.collar] || 0) + (SLEEVE_FEES[g.sleeve] || 0);
-    const groupSubtotal = (g) => {
-      const qty = groupQty(g);
-      const plusQty = groupPlusQty(g);
-      return qty * groupBaseUnitPrice(g) + plusQty * PLUS_SIZE_FEE;
-    };
+    const groupSubtotal = (g) => groupQty(g) * groupBaseUnitPrice(g) + groupPlusQty(g) * PLUS_SIZE_FEE;
 
     const getTotals = () => {
-      let totalQty = 0;
-      let totalPlusQty = 0;
-      let totalAmount = 0;
+      let totalQty = 0, totalPlusQty = 0, totalAmount = 0;
       const lines = orderGroups.map((g, idx) => {
-        const qty = groupQty(g);
-        const plusQty = groupPlusQty(g);
-        const subtotal = groupSubtotal(g);
-        totalQty += qty;
-        totalPlusQty += plusQty;
-        totalAmount += subtotal;
+        const qty = groupQty(g), plusQty = groupPlusQty(g), subtotal = groupSubtotal(g);
+        totalQty += qty; totalPlusQty += plusQty; totalAmount += subtotal;
         const sizeText = SIZES.filter((s) => g.counts[s] > 0).map((s) => `${s}=${g.counts[s]}`).join(", ") || "0";
         const label = g.label.trim() || `ແຖວ ${idx + 1}`;
         const plusNote = plusQty > 0 ? ` + 3XL↑ ${plusQty} ໂຕ (${formatMoney(plusQty * PLUS_SIZE_FEE)})` : "";
@@ -494,9 +307,7 @@
 
     const renderGroups = () => {
       groupsContainer.innerHTML = orderGroups.map((g, idx) => {
-        const qty = groupQty(g);
-        const plusQty = groupPlusQty(g);
-        const subtotal = groupSubtotal(g);
+        const qty = groupQty(g), plusQty = groupPlusQty(g), subtotal = groupSubtotal(g);
         return `
           <div class="size-group" data-gid="${g.id}">
             <div class="size-group-top">
@@ -515,19 +326,7 @@
             <div class="size-table-wrap">
               <table class="size-table">
                 <thead><tr>${SIZES.map((s) => `<th>${s}${PLUS_SIZES.has(s) ? "<br><small>+20k</small>" : ""}</th>`).join("")}</tr></thead>
-                <tbody>
-                  <tr>
-                    ${SIZES.map((s) => `
-                      <td>
-                        <div class="qty-cell">
-                          <button type="button" class="qty-btn dec-btn" data-size="${s}">-</button>
-                          <input type="number" min="0" class="qty-input" data-size="${s}" value="${g.counts[s]}" />
-                          <button type="button" class="qty-btn inc-btn" data-size="${s}">+</button>
-                        </div>
-                      </td>
-                    `).join("")}
-                  </tr>
-                </tbody>
+                <tbody><tr>${SIZES.map((s) => `<td><div class="qty-cell"><button type="button" class="qty-btn dec-btn" data-size="${s}">-</button><input type="number" min="0" class="qty-input" data-size="${s}" value="${g.counts[s]}" /><button type="button" class="qty-btn inc-btn" data-size="${s}">+</button></div></td>`).join("")}</tr></tbody>
               </table>
             </div>
             <div class="size-group-footer">
@@ -537,7 +336,6 @@
           </div>
         `;
       }).join("");
-
       groupsContainer.querySelectorAll(".size-group").forEach((el) => {
         const gid = Number(el.dataset.gid);
         const group = orderGroups.find((item) => item.id === gid);
@@ -546,22 +344,18 @@
         el.querySelector(".group-collar").addEventListener("change", (e) => { group.collar = e.target.value; renderGroups(); updateSummaryOnly(); });
         el.querySelector(".group-sleeve").addEventListener("change", (e) => { group.sleeve = e.target.value; renderGroups(); updateSummaryOnly(); });
         const removeBtn = el.querySelector(".remove-group-btn");
-        if (removeBtn) {
-          removeBtn.onclick = () => {
-            orderGroups = orderGroups.filter((item) => item.id !== gid);
-            renderGroups(); updateSummaryOnly();
-          };
-        }
-        el.querySelectorAll(".dec-btn").forEach((btn) => {
-          btn.onclick = () => { const sz = btn.dataset.size; group.counts[sz] = Math.max(0, (Number(group.counts[sz]) || 0) - 1); renderGroups(); updateSummaryOnly(); };
-        });
-        el.querySelectorAll(".inc-btn").forEach((btn) => {
-          btn.onclick = () => { const sz = btn.dataset.size; group.counts[sz] = (Number(group.counts[sz]) || 0) + 1; renderGroups(); updateSummaryOnly(); };
-        });
-        el.querySelectorAll(".qty-input").forEach((inp) => {
-          inp.addEventListener("input", () => { const sz = inp.dataset.size; group.counts[sz] = Math.max(0, parseInt(inp.value, 10) || 0); updateSummaryOnly(); });
-        });
+        if (removeBtn) removeBtn.onclick = () => { orderGroups = orderGroups.filter((item) => item.id !== gid); renderGroups(); updateSummaryOnly(); };
+        el.querySelectorAll(".dec-btn").forEach((btn) => { btn.onclick = () => { const sz = btn.dataset.size; group.counts[sz] = Math.max(0, (Number(group.counts[sz]) || 0) - 1); renderGroups(); updateSummaryOnly(); }; });
+        el.querySelectorAll(".inc-btn").forEach((btn) => { btn.onclick = () => { const sz = btn.dataset.size; group.counts[sz] = (Number(group.counts[sz]) || 0) + 1; renderGroups(); updateSummaryOnly(); }; });
+        el.querySelectorAll(".qty-input").forEach((inp) => { inp.addEventListener("input", () => { const sz = inp.dataset.size; group.counts[sz] = Math.max(0, parseInt(inp.value, 10) || 0); updateSummaryOnly(); }); });
       });
+    };
+
+    const getPayInfo = () => {
+      const { totalQty, totalPlusQty, totalAmount, lines } = getTotals();
+      const mode = document.getElementById("payModeSelect").value;
+      const transferAmount = mode === "full" ? totalAmount : Math.round(totalAmount * PAYMENT_CONFIG.depositRate);
+      return { totalQty, totalPlusQty, totalAmount, lines, mode, transferAmount };
     };
 
     const buildSummary = () => {
@@ -569,9 +363,7 @@
       const customer = document.getElementById("customerInput").value.trim() || "-";
       const fabric = fabricSelect.value;
       const roster = document.getElementById("rosterInput").value.trim() || "-";
-      const { totalQty, totalPlusQty, totalAmount, lines } = getTotals();
-      const mode = document.getElementById("payModeSelect").value;
-      const transferAmount = mode === "full" ? totalAmount : Math.round(totalAmount * PAYMENT_CONFIG.depositRate);
+      const { totalQty, totalPlusQty, totalAmount, lines, mode, transferAmount } = getPayInfo();
       const phone = document.getElementById("buyerPhoneInput").value.trim() || "-";
       return [
         `ຫ້ອງ/ລາຄາ: ${currentProduct.name} (${formatMoney(currentProduct.price)})`,
@@ -591,10 +383,8 @@
     };
 
     const updatePayView = () => {
-      const { totalAmount } = getTotals();
-      const mode = document.getElementById("payModeSelect").value;
-      const amount = mode === "full" ? totalAmount : Math.round(totalAmount * PAYMENT_CONFIG.depositRate);
-      document.getElementById("payAmountText").textContent = formatMoney(amount);
+      const { transferAmount } = getPayInfo();
+      document.getElementById("payAmountText").textContent = formatMoney(transferAmount);
       document.getElementById("payBankText").textContent = PAYMENT_CONFIG.bank;
       document.getElementById("payAccountNameText").textContent = PAYMENT_CONFIG.accountName;
       document.getElementById("payAccountNoText").textContent = PAYMENT_CONFIG.accountNo;
@@ -614,10 +404,7 @@
       timerInterval = setInterval(renderTimer, 1000);
     };
 
-    const updateSummaryOnly = () => {
-      document.getElementById("summaryBox").textContent = buildSummary();
-      updatePayView();
-    };
+    const updateSummaryOnly = () => { document.getElementById("summaryBox").textContent = buildSummary(); updatePayView(); };
 
     window.openSpec = (id) => {
       currentProduct = PRODUCTS.find((p) => p.id === id);
@@ -626,21 +413,78 @@
       fabricSelect.innerHTML = currentProduct.fabrics.map((f) => `<option value="${f}">${f}</option>`).join("");
       document.getElementById("customerInput").value = "";
       document.getElementById("rosterInput").value = "";
+      document.getElementById("submitStatusText").textContent = "";
       orderGroups = [createGroup("ຊຸດຫຼັກ", "ຄໍທຳມະດາ", "ແຂນສັ້ນ")];
       renderGroups();
       updateSummaryOnly();
       dialog.showModal();
     };
 
-    document.getElementById("addGroupBtn").onclick = () => {
-      orderGroups.push(createGroup("", "ຄໍໂປໂລ", "ແຂນຍາວ"));
-      renderGroups(); updateSummaryOnly();
+    function fileToCompressedBase64(file, maxWidth = 1280, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL("image/jpeg", quality);
+            resolve({ base64: dataUrl.split(",")[1], mime: "image/jpeg", name: (file.name || "slip").replace(/\.[^.]+$/, "") + ".jpg" });
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("submitOrderBtn").onclick = async () => {
+      const statusEl = document.getElementById("submitStatusText");
+      const btn = document.getElementById("submitOrderBtn");
+      const phone = document.getElementById("buyerPhoneInput").value.trim();
+      const { totalQty, totalAmount, mode, transferAmount } = getPayInfo();
+      if (!currentProduct || totalQty <= 0) { statusEl.textContent = "ກະລຸນາເລືອກຈຳນວນເສື້ອກ່ອນ"; return; }
+      if (!phone) { statusEl.textContent = "ກະລຸນາໃສ່ເບີຕິດຕໍ່ຜູ້ສັ່ງ"; return; }
+      if (!slipFile) { statusEl.textContent = "ກະລຸນາແນບໃບໂອນເງິນກ່ອນສົ່ງ"; return; }
+
+      btn.disabled = true;
+      statusEl.textContent = "ກຳລັງອັບໂຫຼດສະລິບ ແລະ ບັນທຶກອໍເດີ...";
+      try {
+        const slip = await fileToCompressedBase64(slipFile);
+        const res = await fetch(ORDER_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            room_name: currentProduct.name,
+            fabric: fabricSelect.value,
+            team_name: document.getElementById("customerInput").value.trim() || "-",
+            phone,
+            summary_text: buildSummary(),
+            total_qty: totalQty,
+            total_amount: totalAmount,
+            pay_mode: mode,
+            transfer_amount: transferAmount,
+            slip_base64: slip.base64,
+            slip_mime: slip.mime,
+            slip_name: slip.name
+          })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "submit_failed");
+        statusEl.innerHTML = `ສົ່ງສຳເລັດ! ເລກອໍເດີ: <strong style="color:#4ade80;">${data.order_id}</strong> (PENDING)`;
+      } catch (err) {
+        statusEl.textContent = "ສົ່ງບໍ່ສຳເລັດ: " + (err.message || err);
+      } finally {
+        btn.disabled = false;
+      }
     };
 
-    ["fabricSelect", "customerInput", "rosterInput", "payModeSelect", "buyerPhoneInput"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", updateSummaryOnly);
-    });
-
+    document.getElementById("addGroupBtn").onclick = () => { orderGroups.push(createGroup("", "ຄໍໂປໂລ", "ແຂນຍາວ")); renderGroups(); updateSummaryOnly(); };
+    ["fabricSelect", "customerInput", "rosterInput", "payModeSelect", "buyerPhoneInput"].forEach((id) => { document.getElementById(id).addEventListener("input", updateSummaryOnly); });
     document.getElementById("openPayBtn").onclick = () => { updatePayView(); startTimer(); payDialog.showModal(); };
     document.getElementById("backToSpecBtn").onclick = () => payDialog.close();
     document.getElementById("closePayBtn").onclick = () => payDialog.close();
@@ -649,6 +493,7 @@
 
     const handleSlipChange = (file) => {
       if (!file) return;
+      slipFile = file;
       slipFileName = file.name;
       const preview = document.getElementById("slipPreview");
       preview.src = URL.createObjectURL(file);
@@ -656,25 +501,19 @@
       document.getElementById("slipStatusText").textContent = `ແນບແລ້ວ: ${file.name}`;
       updateSummaryOnly();
     };
-
     document.getElementById("takeSlipPhotoBtn").onclick = () => document.getElementById("slipCameraInput").click();
     document.getElementById("attachSlipBtn").onclick = () => document.getElementById("slipFileInput").click();
     document.getElementById("slipCameraInput").onchange = (e) => handleSlipChange(e.target.files?.[0]);
     document.getElementById("slipFileInput").onchange = (e) => handleSlipChange(e.target.files?.[0]);
-
     document.getElementById("copyPaySummaryBtn").onclick = async () => {
       await navigator.clipboard.writeText(buildSummary());
       const btn = document.getElementById("copyPaySummaryBtn");
       btn.textContent = "ຄັດລອກແລ້ວ";
       setTimeout(() => { btn.textContent = "ຄັດລອກລາຍລະອຽດ + ຍອດໂອນ"; }, 1500);
     };
-
     document.getElementById("qrImage").src = PAYMENT_CONFIG.qrImg;
-
     searchInput.addEventListener("input", renderProducts);
-    renderFilters();
-    renderProducts();
-    renderSamples();
+    renderFilters(); renderProducts(); renderSamples();
   </script>
 </body>
 </html>
