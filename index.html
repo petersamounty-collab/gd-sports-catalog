@@ -28,14 +28,9 @@
     }
     a { color: var(--accent-2); }
     .topbar {
-      background: #111827;
-      color: #fde68a;
-      text-align: center;
-      padding: 7px 10px;
-      font-size: 12px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-      overflow-x: auto;
+      background: #111827; color: #fde68a; text-align: center;
+      padding: 7px 10px; font-size: 12px; border-bottom: 1px solid var(--border);
+      white-space: nowrap; overflow-x: auto;
     }
     .container { max-width: 1200px; margin: 0 auto; padding: 0 12px; }
     header { padding: 12px 0 6px; }
@@ -56,10 +51,7 @@
       width: 100%; padding: 10px 12px; border-radius: 10px;
       border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 14px;
     }
-    .filters {
-      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
-      scrollbar-width: none;
-    }
+    .filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
     .filters::-webkit-scrollbar { display: none; }
     .filter-btn {
       flex: 0 0 auto; border: 1px solid var(--border); background: var(--card);
@@ -95,8 +87,7 @@
 
     .btn {
       background: var(--accent-2); color: #0f172a; border: none;
-      padding: 7px 10px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 12.5px;
-      white-space: nowrap;
+      padding: 7px 10px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 12.5px; white-space: nowrap;
     }
     .btn-ok {
       background: var(--ok); color: #052e16; border: none;
@@ -109,8 +100,7 @@
     }
     .btn-sm {
       background: rgba(56,189,248,0.18); color: var(--accent-2);
-      border: 1px solid rgba(56,189,248,0.35); padding: 6px 9px; border-radius: 8px;
-      cursor: pointer; font-size: 12px; font-weight: 700;
+      border: 1px solid rgba(56,189,248,0.35); padding: 6px 9px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 700;
     }
     .btn-danger {
       background: rgba(239,68,68,0.18); color: #fca5a5;
@@ -119,11 +109,9 @@
 
     footer {
       margin: 22px 0 32px; padding-top: 14px; border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px; color: var(--muted); font-size: 12.5px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; color: var(--muted); font-size: 12.5px;
     }
 
-    /* Mobile layout optimizations */
     @media (max-width: 959px) {
       .workspace { display: flex; flex-direction: column; gap: 14px; }
       .workspace > main { order: 1; width: 100%; }
@@ -131,19 +119,17 @@
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .price-row { flex-direction: column; align-items: stretch; }
       .price-row .btn { width: 100%; text-align: center; padding: 7px 8px; }
-      .sample-grid {
-        display: flex; overflow-x: auto; gap: 10px; scroll-snap-type: x mandatory; padding-bottom: 4px;
-      }
+      .sample-grid { display: flex; overflow-x: auto; gap: 10px; scroll-snap-type: x mandatory; padding-bottom: 4px; }
       .samples-aside .card { flex: 0 0 68%; scroll-snap-align: start; }
       .samples-aside .card img { height: 115px; }
     }
 
     dialog {
-      width: min(860px, 96vw); max-height: 92dvh; overflow-y: auto;
+      width: min(860px, 96vw); max-width: 96vw; max-height: 92dvh; overflow-y: auto; overflow-x: hidden;
       border: 1px solid var(--border); border-radius: 14px; background: var(--card); color: var(--text); padding: 14px;
     }
     dialog::backdrop { background: rgba(0,0,0,0.75); }
-    .field { margin-bottom: 10px; }
+    .field { margin-bottom: 10px; min-width: 0; }
     .field label { display: block; font-size: 12.5px; margin-bottom: 4px; color: var(--muted); }
     .field select, .field input, .field textarea {
       width: 100%; padding: 9px 10px; border-radius: 8px;
@@ -151,11 +137,10 @@
     }
     .row-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
     .size-groups { display: grid; gap: 10px; margin-bottom: 10px; }
-    .size-group { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
+    .size-group { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px; min-width: 0; }
     .size-group-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr auto; gap: 6px; margin-bottom: 8px; align-items: center; }
-    @media (max-width: 640px) { .size-group-top { grid-template-columns: 1fr 1fr; } }
     .size-group-top input, .size-group-top select {
-      width: 100%; padding: 7px 8px; border-radius: 8px;
+      width: 100%; min-width: 0; padding: 7px 8px; border-radius: 8px;
       border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 13px;
     }
     .size-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -165,7 +150,7 @@
     .qty-cell { display: flex; align-items: center; justify-content: center; gap: 3px; }
     .qty-btn {
       width: 24px; height: 28px; border: 1px solid var(--border); border-radius: 6px;
-      background: var(--card); color: var(--text); cursor: pointer; font-weight: 700;
+      background: var(--card); color: var(--text); cursor: pointer; font-weight: 700; flex: 0 0 auto;
     }
     .qty-input {
       width: 34px; height: 28px; text-align: center; border-radius: 6px;
@@ -175,6 +160,26 @@
       display: flex; justify-content: space-between; align-items: center;
       margin-top: 8px; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; gap: 6px;
     }
+
+    @media (max-width: 720px) {
+      dialog { width: 96vw; max-width: 96vw; padding: 12px; overflow-x: hidden; }
+      .size-group-top { grid-template-columns: 1fr; gap: 8px; }
+      .size-table-wrap { overflow-x: visible; }
+      .size-table, .size-table thead, .size-table tbody, .size-table tr { display: block; width: 100%; }
+      .size-table thead { display: none; }
+      .size-table tbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      .size-table td {
+        display: flex; align-items: center; justify-content: space-between; gap: 6px;
+        min-width: 0; padding: 6px 8px; border-radius: 8px; background: var(--card);
+      }
+      .size-table td::before {
+        content: attr(data-size); font-weight: 700; color: #fde68a; font-size: 12px; white-space: nowrap;
+      }
+      .qty-cell { gap: 4px; }
+      .qty-btn { width: 28px; height: 30px; }
+      .qty-input { width: 38px; height: 30px; }
+    }
+
     .modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 10px; }
     pre {
       background: var(--card-2); padding: 10px; border-radius: 8px;
@@ -456,11 +461,14 @@
             <div class="size-table-wrap">
               <table class="size-table">
                 <thead><tr>${SIZES.map((s) => `<th>${s}${PLUS_SIZES.has(s) ? "<br><small>+20k</small>" : ""}</th>`).join("")}</tr></thead>
-                <tbody><tr>${SIZES.map((s) => `<td><div class="qty-cell"><button type="button" class="qty-btn dec-btn" data-size="${s}">-</button><input type="number" min="0" class="qty-input" data-size="${s}" value="${g.counts[s]}" /><button type="button" class="qty-btn inc-btn" data-size="${s}">+</button></div></td>`).join("")}</tr></tbody>
+                <tbody><tr>${SIZES.map((s) => {
+                  const tag = PLUS_SIZES.has(s) ? `${s} (+20k)` : s;
+                  return `<td data-size="${tag}"><div class="qty-cell"><button type="button" class="qty-btn dec-btn" data-size="${s}">-</button><input type="number" min="0" class="qty-input" data-size="${s}" value="${g.counts[s]}" /><button type="button" class="qty-btn inc-btn" data-size="${s}">+</button></div></td>`;
+                }).join("")}</tr></tbody>
               </table>
             </div>
             <div class="size-group-footer">
-              <span>ແຖວ ${idx + 1}: <strong>${qty} ໂຕ</strong></span>
+              <span>ແຖວ ${idx + 1}: <strong>${qty} ໂຕ</strong>${plusQty ? ` • 3XL↑ ${plusQty} ໂຕ` : ""}</span>
               <span>ຍອດ: <strong style="color:#fde68a;">${formatMoney(subtotal)}</strong></span>
             </div>
           </div>
@@ -500,12 +508,15 @@
         `ຊະນິດຜ້າ: ${fabric}`,
         `ຊື່ທີມ/ລູກຄ້າ: ${customer}`,
         `ເບີຜູ້ສັ່ງ: ${phone}`,
-        `ໄຊສ໌:`,
+        `ລາຍລະອຽດໄຊສ໌ (S-7XL • 3XL↑ +20,000 ₭):`,
         ...lines,
-        `ລວມ: ${totalQty} ໂຕ | ${formatMoney(totalAmount)}`,
-        `ການຈ່າຍ: ${mode === "full" ? "100%" : "ມັດຈຳ 50%"} (${formatMoney(transferAmount)})`,
+        `ຄ່າໄຊສ໌ 3XL ຂຶ້ນໄປ: ${totalPlusQty} ໂຕ (${formatMoney(totalPlusQty * PLUS_SIZE_FEE)})`,
+        `ລວມທັງໝົດ: ${totalQty} ໂຕ | ${formatMoney(totalAmount)}`,
+        `ການຈ່າຍ: ${mode === "full" ? "ຊຳລະເຕັມ 100%" : "ມັດຈຳ 50%"} (${formatMoney(transferAmount)})`,
+        `ບັນຊີຮັບ: ${PAYMENT_CONFIG.accountName}`,
         `ໃບໂອນ: ${slipFileName || "ຍັງບໍ່ໄດ້ແນບ"}`,
-        `ໝາຍເຫດ: ${roster}`
+        `ລາຍຊື່-ເບີ/ໝາຍເຫດ: ${roster}`,
+        `WhatsApp: ${SHOP_CONFIG.whatsapp}`
       ].join("\n");
     };
 
