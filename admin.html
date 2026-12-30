@@ -5,97 +5,184 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GD sports Admin | ກວດສອບການໂອນເງິນ</title>
   <style>
-    body { margin:0; font-family:system-ui,-apple-system,"Noto Sans Lao",sans-serif; background:#0f172a; color:#f8fafc; padding:16px; }
-    .wrap { max-width:1100px; margin:0 auto; }
-    .panel { background:#1e293b; border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:14px; margin-bottom:14px; }
-    .grid { display:grid; grid-template-columns:1fr 220px auto; gap:8px; }
-    @media (max-width:720px) { .grid { grid-template-columns:1fr; } }
-    input, select, button { padding:9px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); font-size:14px; }
-    input, select { background:#0f172a; color:#f8fafc; }
-    button { background:#38bdf8; color:#0f172a; font-weight:700; cursor:pointer; }
-    .btn-ok { background:#22c55e; color:#052e16; }
-    .btn-no { background:#ef4444; color:#fff; }
-    .order { background:#0f172a; border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:12px; margin-bottom:10px; }
-    .row { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; align-items:center; }
-    pre { white-space:pre-wrap; background:#020617; padding:10px; border-radius:8px; font-size:12px; }
-    a { color:#38bdf8; }
-    .pill { padding:3px 10px; border-radius:999px; font-size:12px; font-weight:700; }
-    .PENDING { background:#f59e0b22; color:#fbbf24; }
-    .CONFIRMED { background:#22c55e22; color:#4ade80; }
-    .REJECTED { background:#ef444422; color:#fca5a5; }
+    :root { --bg:#0f172a; --card:#1e293b; --text:#f8fafc; --muted:#cbd5e1; --border:rgba(255,255,255,0.12); --ok:#22c55e; --bad:#ef4444; --accent:#38bdf8; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Noto Sans Lao",sans-serif; background:var(--bg); color:var(--text); padding:14px; }
+    .wrap { max-width:1040px; margin:0 auto; }
+    .panel, .order-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:12px; }
+    .row { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px; margin-bottom:8px; }
+    input, button { padding:10px 12px; border-radius:8px; border:1px solid var(--border); background:#0f172a; color:var(--text); font-size:14px; }
+    button { cursor:pointer; font-weight:700; }
+    .btn-load { background:var(--accent); color:#0f172a; border:none; }
+    .btn-ok { background:var(--ok); color:#052e16; border:none; }
+    .btn-bad { background:var(--bad); color:#fff; border:none; }
+    .btn-ghost { background:transparent; }
+    .filters { display:flex; gap:6px; flex-wrap:wrap; }
+    .chip { padding:6px 12px; border-radius:999px; border:1px solid var(--border); background:#0f172a; font-size:13px; }
+    .chip.active { background:var(--accent); color:#0f172a; border-color:var(--accent); }
+    .order-top { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; flex-wrap:wrap; }
+    .badge { padding:2px 9px; border-radius:999px; font-size:12px; font-weight:800; }
+    .PENDING { background:rgba(245,158,11,0.2); color:#fbbf24; }
+    .CONFIRMED { background:rgba(34,197,94,0.2); color:#4ade80; }
+    .REJECTED { background:rgba(239,68,68,0.2); color:#fca5a5; }
+    .slip-thumb { width:110px; height:145px; object-fit:cover; border-radius:8px; border:1px solid var(--border); background:#0b1220; cursor:zoom-in; display:block; }
+    .slip-fallback { display:none; color:#38bdf8; font-size:13px; text-decoration:underline; }
+    pre { background:#0b1220; padding:10px; border-radius:8px; white-space:pre-wrap; font-size:12.5px; border:1px solid var(--border); margin:10px 0 0; }
+    .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+    .note-input { flex:1; min-width:200px; }
+    .meta { color:var(--muted); font-size:12.5px; margin-top:6px; }
+    dialog { width:min(540px,92vw); background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:12px; padding:14px; }
+    dialog::backdrop { background:rgba(0,0,0,0.75); }
+    #slipDialogImg { width:100%; max-height:75dvh; object-fit:contain; border-radius:8px; background:#0b1220; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <h1 style="margin:0 0 12px;">GD sports Admin — ຢືນຢັນການໂອນເງິນ</h1>
+    <h1 style="margin:0 0 12px;font-size:21px;">GD sports Admin — ກວດສອບການໂອນເງິນ</h1>
     <div class="panel">
-      <div class="grid">
-        <input id="apiUrl" type="url" placeholder="วาง Web App URL (.../exec)" />
-        <input id="adminKey" type="password" placeholder="รหัสลับแอดมิน (ADMIN_KEY)" />
-        <button id="loadBtn" type="button">ໂຫຼດລາຍການ</button>
+      <div class="row">
+        <input id="apiUrl" type="url" value="https://script.google.com/macros/s/AKfycbzcAbmiSJxbVSSbTXxd4Mh4SnEa4dwrfEkdxqc7vGr5mK_28GmLeab2q6kD_CZvSPi3Iw/exec" placeholder="Apps Script /exec URL" />
+        <input id="adminKey" type="password" placeholder="ລະຫັດແອັດມິນ (ADMIN_KEY)" />
+        <button id="loadBtn" class="btn-load" type="button">ໂຫຼດລາຍການ</button>
       </div>
-      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-        <select id="statusFilter">
-          <option value="ALL">ທັງໝົດ</option>
-          <option value="PENDING" selected>ລໍຖ້າກວດ (PENDING)</option>
-          <option value="CONFIRMED">ຢືນຢັນແລ້ວ (CONFIRMED)</option>
-          <option value="REJECTED">ປະຕິເສດ (REJECTED)</option>
-        </select>
-        <span id="statusMsg" style="color:#cbd5e1;font-size:13px;align-self:center;"></span>
+      <div class="row" style="margin-bottom:8px;">
+        <input id="searchBox" type="search" placeholder="ຄົ້ນຫາເລກ GD, ຊື່ທີມ, ເບີໂທ, ຜູ້ກວດ..." />
+      </div>
+      <div class="filters" id="statusFilters">
+        <button class="chip active" data-status="ALL" type="button">ທັງໝົດ</button>
+        <button class="chip" data-status="PENDING" type="button">PENDING</button>
+        <button class="chip" data-status="CONFIRMED" type="button">CONFIRMED</button>
+        <button class="chip" data-status="REJECTED" type="button">REJECTED</button>
       </div>
     </div>
+    <div id="listMeta" class="meta"></div>
     <div id="ordersList"></div>
   </div>
+
+  <dialog id="slipDialog">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <strong id="slipDialogTitle">ສະລິບ</strong>
+      <button type="button" class="btn-ghost" onclick="document.getElementById('slipDialog').close()">ປິດ</button>
+    </div>
+    <img id="slipDialogImg" alt="ສະລິບຂະຫຍາຍ" />
+  </dialog>
+
   <script>
+    const KEY_STORAGE = "gd_admin_key_v1";
     const apiInput = document.getElementById("apiUrl");
     const keyInput = document.getElementById("adminKey");
-    const filterSel = document.getElementById("statusFilter");
-    const msgEl = document.getElementById("statusMsg");
-    const listEl = document.getElementById("ordersList");
-    apiInput.value = sessionStorage.getItem("gd_api_url") || "";
-    keyInput.value = sessionStorage.getItem("gd_admin_key") || "";
+    const ordersList = document.getElementById("ordersList");
+    const listMeta = document.getElementById("listMeta");
+    keyInput.value = localStorage.getItem(KEY_STORAGE) || "";
+
+    let allOrders = [];
+    let activeStatus = "ALL";
+
+    const driveId = (url) => {
+      const m = String(url || "").match(/\/d\/([a-zA-Z0-9_-]+)/) || String(url || "").match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      return m ? m[1] : "";
+    };
+    const slipThumb = (url) => {
+      const id = driveId(url);
+      return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w1000` : (url || "");
+    };
+
+    window.openSlipModal = (url, orderId) => {
+      document.getElementById("slipDialogTitle").textContent = `ສະລິບ ${orderId}`;
+      document.getElementById("slipDialogImg").src = slipThumb(url);
+      document.getElementById("slipDialog").showModal();
+    };
+
+    document.querySelectorAll("#statusFilters .chip").forEach((chip) => {
+      chip.onclick = () => {
+        document.querySelectorAll("#statusFilters .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeStatus = chip.dataset.status;
+        renderOrders();
+      };
+    });
 
     async function loadOrders() {
-      const url = apiInput.value.trim(), key = keyInput.value.trim();
-      if (!url || !key) { msgEl.textContent = "กรอก Web App URL และ ADMIN_KEY ก่อน"; return; }
-      sessionStorage.setItem("gd_api_url", url);
-      sessionStorage.setItem("gd_admin_key", key);
-      msgEl.textContent = "กำลังโหลด...";
-      const res = await fetch(`${url}?key=${encodeURIComponent(key)}`);
-      const data = await res.json();
-      if (!data.ok) { msgEl.textContent = "ผิดพลาด: " + (data.error || "load_failed"); return; }
-      const f = filterSel.value;
-      const items = (data.orders || []).filter(o => f === "ALL" || o.status === f);
-      msgEl.textContent = `พบ ${items.length} รายการ`;
-      listEl.innerHTML = items.map(o => `
-        <div class="order">
-          <div class="row"><strong>${o.order_id}</strong><span class="pill ${o.status}">${o.status}</span></div>
-          <div style="margin:6px 0;font-size:14px;">${o.room_name} • ${o.team_name} • เบอร์: ${o.phone} • ยอดโอน: <strong style="color:#fde68a;">₭${Number(o.transfer_amount || 0).toLocaleString()}</strong></div>
-          <div style="margin-bottom:8px;">${o.slip_url ? `<a href="${o.slip_url}" target="_blank" rel="noopener">เปิดดูสลิปใน Google Drive</a>` : "ไม่มีลิงก์สลิป"}</div>
+      const apiUrl = apiInput.value.trim();
+      const adminKey = keyInput.value.trim();
+      if (!apiUrl || !adminKey) return alert("ກະລຸນາໃສ່ URL ແລະ ລະຫັດແອັດມິນ");
+      localStorage.setItem(KEY_STORAGE, adminKey);
+      listMeta.textContent = "ກຳລັງໂຫຼດ...";
+      try {
+        const res = await fetch(`${apiUrl}?action=list&admin_key=${encodeURIComponent(adminKey)}`);
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "load_failed");
+        allOrders = data.orders || [];
+        renderOrders();
+      } catch (err) {
+        listMeta.textContent = "ໂຫຼດບໍ່ສຳເລັດ: " + (err.message || err);
+      }
+    }
+
+    function renderOrders() {
+      const q = document.getElementById("searchBox").value.trim().toLowerCase();
+      const rows = allOrders.filter((o) => {
+        const okStatus = activeStatus === "ALL" || o.status === activeStatus;
+        const hay = `${o.order_id} ${o.team_name} ${o.phone} ${o.room_name} ${o.reviewed_by || ""}`.toLowerCase();
+        return okStatus && (!q || hay.includes(q));
+      });
+      listMeta.textContent = `ພົບ ${rows.length} ລາຍການ`;
+      ordersList.innerHTML = rows.map((o) => `
+        <div class="order-card" data-id="${o.order_id}">
+          <div class="order-top">
+            <div>
+              <strong>${o.order_id}</strong>
+              <span class="badge ${o.status || "PENDING"}">${o.status || "PENDING"}</span>
+              <div class="meta">${o.room_name || ""} • ${o.team_name || "-"} • ເບີ: ${o.phone || "-"} • ຍອດໂອນ: <strong>₭${Number(o.transfer_amount || 0).toLocaleString("en-US")}</strong></div>
+              <div class="meta">ຜູ້ກວດ: <strong>${o.reviewed_by || "-"}</strong> • ເວລາ: ${o.confirmed_at || "-"} • ໝາຍເຫດ: ${o.review_note || "-"}</div>
+            </div>
+            ${o.slip_url ? `
+              <div style="text-align:right;">
+                <img class="slip-thumb" src="${slipThumb(o.slip_url)}" alt="ສະລິບ ${o.order_id}" loading="lazy" onclick="openSlipModal('${o.slip_url}', '${o.order_id}')" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block';" />
+                <a class="slip-fallback" href="${o.slip_url}" target="_blank" rel="noopener">ເປີດໃນ Drive</a>
+              </div>
+            ` : ""}
+          </div>
           <pre>${o.summary_text || ""}</pre>
-          <div style="display:flex;gap:8px;margin-top:8px;">
-            <button class="btn-ok" onclick="setStatus('${o.order_id}','CONFIRMED')">ຢືນຢັນການໂອນ</button>
-            <button class="btn-no" onclick="setStatus('${o.order_id}','REJECTED')">ປະຕິເສດ</button>
+          <div class="actions">
+            <input class="note-input" type="text" placeholder="ໝາຍເຫດ / ເຫດຜົນ" value="${o.review_note || ""}" />
+            <button class="btn-ok" type="button" onclick="updateStatus('${o.order_id}', 'CONFIRMED', this)">ຢືນຢັນການໂອນ</button>
+            <button class="btn-bad" type="button" onclick="updateStatus('${o.order_id}', 'REJECTED', this)">ປະຕິເສດ</button>
+            <button class="btn-ghost" type="button" onclick="copyOrder('${o.order_id}')">ຄັດລອກສົ່ງໂຮງງານ</button>
           </div>
         </div>
       `).join("");
     }
 
-    window.setStatus = async function(orderId, status) {
-      const url = apiInput.value.trim(), key = keyInput.value.trim();
-      msgEl.textContent = `กำลังอัปเดต ${orderId}...`;
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "update_status", key, order_id: orderId, status })
-      });
-      const data = await res.json();
-      if (data.ok) loadOrders();
-      else msgEl.textContent = "อัปเดตไม่สำเร็จ: " + (data.error || "");
+    window.updateStatus = async (orderId, status, btn) => {
+      const card = btn.closest(".order-card");
+      const note = card.querySelector(".note-input").value.trim();
+      if (status === "REJECTED" && !note) return alert("ກະລຸນາໃສ່ເຫດຜົນກ່ອນປະຕິເສດ");
+      btn.disabled = true;
+      try {
+        const res = await fetch(apiInput.value.trim(), {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "update_status", order_id: orderId, status, note, admin_key: keyInput.value.trim() })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "update_failed");
+        await loadOrders();
+      } catch (err) {
+        alert("ອັບເດດບໍ່ສຳເລັດ: " + (err.message || err));
+        btn.disabled = false;
+      }
+    };
+
+    window.copyOrder = async (orderId) => {
+      const o = allOrders.find((x) => x.order_id === orderId);
+      if (!o) return;
+      await navigator.clipboard.writeText(o.summary_text || orderId);
+      alert("ຄັດລອກແລ້ວ");
     };
 
     document.getElementById("loadBtn").onclick = loadOrders;
-    filterSel.onchange = loadOrders;
+    document.getElementById("searchBox").oninput = renderOrders;
   </script>
 </body>
 </html>
